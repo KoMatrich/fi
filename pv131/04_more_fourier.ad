@@ -3,8 +3,8 @@
 [.question]
 Odvoďte časovou složitost 2D DFT pro obraz velikosti M x N.
 
-2D DFT je 1D DFT aplikovaná dvakrát. Pokud složitost vnitřní DFT je stem:[O(N^2)] pak složitost vnější DFT bude
-stem:[O(M^2*N^2)].
+Přímo podle definice je každý z stem:[M*N] koeficientů součtem přes všech stem:[M*N] pixelů, složitost je tedy
+stem:[O(M^2*N^2)]. (Při využití separability, tj. 1D DFT po řádcích a pak po sloupcích, jen stem:[O(M*N*(M+N))].)
 
 [.question]
 Vysvětlete, proč se při zobrazení amplitud ve Fourierově doméně používá logaritmická škála.
@@ -21,7 +21,7 @@ Dokažte, že 2D diskrétní Fourierova transformace je separabilní.
 Znázorněte 1D frekvenční doménu digitálního signálu délky N. Popište osy a následně nakreslete 1D nízkofrekvenční box
 filtr, který odstraní K nejvyšších frekvencí.
 
-Nakresli krabici s hranou stem:[2 * (N - K)] "položenou" na počátku.
+Nakresli krabici s hranou stem:[2 * (N/2 - K)] "položenou" na počátku.
 
 [.question]
 Znázorněte 2D frekvenční doménu digitálního obrazu velikosti N x N. Popište osy a následně nakreslete 2D

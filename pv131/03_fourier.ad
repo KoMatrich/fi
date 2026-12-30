@@ -20,10 +20,11 @@ Formálně nadefinujte 1D diskrétní Fourierovu transformaci a rozhodněte, zda
 podložte formálním důkazem.
 
 Lineární operátor stem:[f]::
++
 [stem]
-====
-f(I * J) = f(I) * f(J )
-====
+++++
+f(a \cdot I + b \cdot J) = a \cdot f(I) + b \cdot f(J)
+++++
 
 [.question]
 Jaká operace ve frekvenční doméně odpovídá konvoluci v obrazové doméně?
