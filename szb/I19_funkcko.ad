@@ -19,7 +19,7 @@ Typ funkce (typová signatura funkce)::
 Udává, s jakými objekty funkce pracuje a jaký má tvar její výsledek.
 
 Skládání funkcí::
-stem:[(f \circ g)(n) = g(f(n))]. Čteme ,,stem:[f] po stem:[g]''.
+stem:[(f \circ g)(n) = f(g(n))]. Čteme ,,stem:[f] po stem:[g]''.
 
 Funkce vyšších řádů::
 Alespoň jeden argument a nebo výsledek je funkce. Například:
@@ -31,6 +31,7 @@ map f [] = []
 map f (x:xs) = f x : map f xs
 
 filter :: (a -> Bool) -> [a] -> [a]
+filter f [] = []
 filter f (x:xs)
     | f x = x : filter f xs
     | otherwise = filter f xs
@@ -140,10 +141,10 @@ a vrátí
 
 == Haskell
 
-Funkcionální programovací jazyk. Používá _normální redukční strategii_, ale zastaví už v _weak head normal form_ (WHNF) -- formě která sice zjednodušit jde, ale nejvnějšnější výraz je konstruktor nebo lambda.
+Funkcionální programovací jazyk. Používá _línou redukční strategii_, ale zastaví už v _weak head normal form_ (WHNF) -- formě která sice zjednodušit jde, ale nejvnějšnější výraz je konstruktor nebo lambda.
 
 Základní datové typy::
-`Int`, `Float`, `Fractional`, `Char`, `String`, `Bool`.
+`Int`, `Float`, `Double`, `Char`, `String`, `Bool`.
 
 Deklarace a definice funkce::
 +

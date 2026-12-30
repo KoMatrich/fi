@@ -124,11 +124,11 @@ H = a, T= [b, c].
 ?-length([a, b, c], X).
 X = 3.
 
-?-islist([a, b, c]).
+?-is_list([a, b, c]).
 true.
 
-member(X, [X|]).
-member(X, [|T]) :- member(X, T).
+member(X, [X|_]).
+member(X, [_|T]) :- member(X, T).
 ----
 
 Anonymní proměnná::
