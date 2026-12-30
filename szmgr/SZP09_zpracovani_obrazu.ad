@@ -55,7 +55,7 @@ Bodové transformace, které *nezávisí* na pozici pixelu v obraze. Je definov�
 --
 
 ==== Lineární transformace
-Převodní funkce je lineární, definována, jako stem:[f(a) = ka + q].
+Převodní funkce je lineární, definována jako stem:[f(a) = ka + q].
 
 - Identita: stem:[k = 1, q = 0]
 - Inverze intenzit (negativ): stem:[k = -1, q = a_{max}]
@@ -81,12 +81,12 @@ Přemapování rozsahu intenzit stem:[(a_\text{low}, a_\text{high})] na rozsah s
 +
 [stem]
 ++++
-f(x) = \frac{a_\text{max} - a_\text{min}}{a_\text{high}-a_\text{low}} \cdot (x - a_\text{min}) + a_\text{min}
+f(x) = \frac{a_\text{max} - a_\text{min}}{a_\text{high}-a_\text{low}} \cdot (x - a_\text{low}) + a_\text{min}
 ++++
 +
 kde stem:[a_\text{low}] je nejnižší hodnota a stem:[a_\text{high}] nejvyšší hodnota v obraze. Obvykle stem:[a_\text{min} = 0] a stem:[a_\text{max} = 255].
 +
-Alternativně lze použít *percentilové roztažení*, které převede stem:[p] procent nejnižších a nejvyšších hodnot na stem:[a_\text{min}] a stem:[a_\text{max}] (tedy "uřízne" extrémy). není striktně řečeno lineární.
+Alternativně lze použít *percentilové roztažení*, které převede stem:[p] procent nejnižších a nejvyšších hodnot na stem:[a_\text{min}] a stem:[a_\text{max}] (tedy "uřízne" extrémy). Není striktně řečeno lineární.
 
 ==== Nelineární transformace
 Převod nelze vyjádřit v lineárním tvaru
@@ -126,7 +126,7 @@ Prahování se pořádně věnuje otázka link:../analyza-rastroveho-obrazu/[Ana
 --
 
 Paleta::
-Můžeme použít funkci či vyhledávácí tabulku pro přemapování existujících hodnot v obrazu na jiné (viz barevné škály u vizualizací).
+Můžeme použít funkci či vyhledávací tabulku pro přemapování existujících hodnot v obrazu na jiné (viz barevné škály u vizualizací).
 
 === Nehomogenní
 
@@ -141,7 +141,7 @@ Bodové transformace, které *závisí* na pozici pixelu v obraze. Je definován
 
 == Histogramy
 
-Histogram kvantifikuje množství a frekvenci barev obsažených v obraze. Ve statické terminologii je to aproximace hustoty pravděpodobnosti.
+Histogram kvantifikuje množství a frekvenci barev obsažených v obraze. Ve statistické terminologii je to aproximace hustoty pravděpodobnosti.
 
 --
 * Hodnota histogramu stem:[H] v indexu stem:[i] odpovídá počtu pixelů v obraze s intenzitou stem:[i].
@@ -149,7 +149,7 @@ Histogram kvantifikuje množství a frekvenci barev obsažených v obraze. Ve st
 --
 
 Kumulativní histogram::
-Kumulativní histogram stem:[\mathbb{H}] bbsahuje množství pixelů s intenzitou *menší nebo rovnou* než stem:[i]. Ve statické terminologii je to aproximace distribuční funkce.
+Kumulativní histogram stem:[\mathbb{H}] obsahuje množství pixelů s intenzitou *menší nebo rovnou* než stem:[i]. Ve statistické terminologii je to aproximace distribuční funkce.
 +
 [stem]
 ++++
@@ -159,7 +159,7 @@ Kumulativní histogram stem:[\mathbb{H}] bbsahuje množství pixelů s intenzito
 Vyrovnání histogramu / histogram equalization::
 Změna obrazu tak, aby jeho kumulativní histogram měl konkrétní tvar, obvykle aby byl lineární. <<histogram-eq>>
 +
-Typicky k tomu využíváme funkci stem:[f(x) = \mathbb{H}[x\] \cdot \frac{a_{\text{max}}}{w \cdot h}], kde stem:[\text{cumhist}] je kumulativní histogram pro barvu v bodě x, stem:[a_{\text{max}}] je maximální intenzita a stem:[w \cdot h] je velikost obrazu.
+Typicky k tomu využíváme funkci stem:[f(x) = \mathbb{H}[x\] \cdot \frac{a_{\text{max}}}{w \cdot h}], kde stem:[\mathbb{H}] je kumulativní histogram pro barvu v bodě x, stem:[a_{\text{max}}] je maximální intenzita a stem:[w \cdot h] je velikost obrazu.
 +
 ====
 
@@ -192,7 +192,7 @@ Z histogramu lze vysledovat řadu věcí jak manuálně tak automaticky. Často 
 == Konvoluční filtry
 
 Filtr::
-Filtr je termín ze zpracování signálů (kterýmžto obraz z jisté perspektivy je). Je to zařízení, postup, či transformace, která ze signálu odstraňuje nechtěnné informace. <<filter>>
+Filtr je termín ze zpracování signálů (kterýmžto obraz z jisté perspektivy je). Je to zařízení, postup, či transformace, která ze signálu odstraňuje nechtěné informace. <<filter>>
 
 Šum / noise::
 Šum je informace, která v obrazu vznikla kvůli nedokonalosti snímače, přenosu, uložení dat, atd. Ač někdy může vypadat docela cool, obvykle je to nechtěná informace. Podle frekvenční charakteristiky se dělí na:
@@ -209,10 +209,10 @@ Matematická operace, která vezme dvě funkce stem:[f] a stem:[g] a produkuje t
 +
 [stem]
 ++++
-(f * g)(t) = \int_{-\infty}^{\infty} \cdot f(\tau) g(t - \tau) d\tau
+(f * g)(t) = \int_{-\infty}^{\infty} f(\tau) g(t - \tau) d\tau
 ++++
 +
-Pokud jsou funkce stem:[f] a stem:[g] diskrétní a stem:[g] navíc je doména (množina povolených vstupů) stem:[g] konečná a je třeba stem:[\{ -M, -M+1, ..., M-1, M \}], pak se používá _diskrétní konvoluce_:
+Pokud jsou funkce stem:[f] a stem:[g] diskrétní a navíc je doména (množina povolených vstupů) stem:[g] konečná a je třeba stem:[\{ -M, -M+1, ..., M-1, M \}], pak se používá _diskrétní konvoluce_:
 +
 [stem]
 ++++
@@ -223,12 +223,12 @@ Obrazy však mají dvě dimenze, takže se používá dvourozměrná diskrétní
 +
 [stem]
 ++++
-(f * g) \lbrack x, y \rbrack = \sum_{m = -k}^k \sum_{n = -k}^k f \lbrack x - m, x - n \rbrack \cdot g \lbrack m, n \rbrack
+(f * g) \lbrack x, y \rbrack = \sum_{m = -k}^k \sum_{n = -k}^k f \lbrack x - m, y - n \rbrack \cdot g \lbrack m, n \rbrack
 ++++
 +
-kde stem:[h] je _kernel / konvoluční jádro_ dáno jako matice velikosti stem:[(2k + 1) \times (2k + 1)].
+kde stem:[g] je _kernel / konvoluční jádro_ dáno jako matice velikosti stem:[(2k + 1) \times (2k + 1)].
 +
-WARNING: Všimni si, že kvůli stem:[f \lbrack x - m, x - n \rbrack] se jádro při aplikaci na obraz překlápí. Kdyby to bylo stem:[f \lbrack x + m, x + n \rbrack], tak jde o *korelaci*, ne o konvoluci.
+WARNING: Všimni si, že kvůli stem:[f \lbrack x - m, y - n \rbrack] se jádro při aplikaci na obraz překlápí. Kdyby to bylo stem:[f \lbrack x + m, y + n \rbrack], tak jde o *korelaci*, ne o konvoluci.
 +
 Konvoluce má složitost stem:[O(MNKL)], kde stem:[M \times N] je velikost obrazu a stem:[K \times L] je velikost jádra. Pro velká jádra se složitost blíží stem:[O(M^2 N^2)].
 +
@@ -301,11 +301,11 @@ Nelineární filtry jsou takové filtry, které nejsou lineární. (_Duh._) Tedy
 
 == Detekce hran
 
-Proces, kdy hledání _hran_ v obraze. Hrana je křivka, podél níž pixely výrazně mění intenzitu -- výrazně se mění gradient.
+Proces hledání _hran_ v obraze. Hrana je křivka, podél níž pixely výrazně mění intenzitu -- výrazně se mění gradient.
 
 --
 * Detekce hran je důležitá při identifikaci objektů a počítačovém vidění.
-* Bývá implementováná pomocí (první, druhé) derivace (resp. numerické diferenciace).
+* Bývá implementována pomocí (první, druhé) derivace (resp. numerické diferenciace).
 * Hrany lze detekovat pomocí konvoluce.
 --
 
@@ -326,8 +326,8 @@ Které se dají odseparovat na:
 +
 [stem]
 ++++
-P_x = \begin{bmatrix} -1 \\ 0 \\ 1 \end{bmatrix} \cdot \begin{bmatrix} 1 & 1 & 1 \end{bmatrix} \qquad
-P_y = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} \cdot \begin{bmatrix} -1 & 0 & 1 \end{bmatrix}
+P_x = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} \cdot \begin{bmatrix} -1 & 0 & 1 \end{bmatrix} \qquad
+P_y = \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix} \cdot \begin{bmatrix} 1 & 1 & 1 \end{bmatrix}
 ++++
 +
 Aproximace je pak dána jako:
@@ -341,7 +341,7 @@ kde stem:[I] je vstupní obraz.
 +
 [NOTE]
 ====
-Všimni si podobnosti s Sobelovým operátorem. Jen místo Gaussovského rozmazání používá box filtr.
+Všimni si podobnosti se Sobelovým operátorem. Jen místo Gaussovského rozmazání používá box filtr.
 ====
 
 Sobelův operátor::
@@ -357,13 +357,13 @@ Tato jádra se dají odseparovat na:
 +
 [stem]
 ++++
-G_x = \begin{bmatrix} -1 \\ 0 \\ 1 \end{bmatrix} \cdot \begin{bmatrix} 1 & 2 & 1 \end{bmatrix} \qquad
-G_y = \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix} \cdot \begin{bmatrix} -1 & 0 & 1 \end{bmatrix}
+G_x = \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix} \cdot \begin{bmatrix} -1 & 0 & 1 \end{bmatrix} \qquad
+G_y = \begin{bmatrix} 1 \\ 0 \\ -1 \end{bmatrix} \cdot \begin{bmatrix} 1 & 2 & 1 \end{bmatrix}
 ++++
 +
 [NOTE]
 --
-Všimni si, že jeden kernel je Gaussovo rozmázání a druhý jsou centrální diference.
+Všimni si, že jeden kernel je Gaussovo rozmazání a druhý jsou centrální diference.
 --
 +
 Aproximace je pak dána jako:
@@ -383,7 +383,7 @@ Aproximuje velikost gradientu pomocí konečných diferencí. Detekuje předevš
 \lvert \nabla f(m, n) \rvert \approx \textcolor{red}{\lvert f(m, n) - f(m + 1, n + 1) \rvert} + \textcolor{blue}{\lvert f(m + 1, n) - f(m, n + 1) \rvert}
 ++++
 +
-kde barevné výrazy získa dvěma konvolucemi s jádry:
+kde barevné výrazy získáme dvěma konvolucemi s jádry:
 +
 [stem]
 ++++
@@ -391,8 +391,8 @@ kde barevné výrazy získa dvěma konvolucemi s jádry:
 \textcolor{blue}{R_y} = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}
 ++++
 
-Robinsonův operátor / Robinson compass mark::
-Detekuje hrany pomocí centrální diferencí. Používá osm různých jader, jedno prokaždý směr na kompasu. To mu umožňuje snadno aproximovat nejen velikost ale i směr gradientu.
+Robinsonův operátor / Robinson compass mask::
+Detekuje hrany pomocí centrálních diferencí. Používá osm různých jader, jedno pro každý směr na kompasu. To mu umožňuje snadno aproximovat nejen velikost ale i směr gradientu.
 
 Canny edge detector::
 Algoritmus pro detekci hran. <<canny>> <<canny-tds>>
@@ -408,7 +408,7 @@ Zjednodušený postup:
 +
 --
 1. Aplikuj Gaussovo rozmazání na vstupní obraz, pro odstranění šumu.
-2. Spočítej gradient intenzity obrazu (pomocí Roberts, Sobela, ...).
+2. Spočítej gradient intenzity obrazu (pomocí Robertse, Sobela, ...).
 3. Non-maximum suppression: zuž hrany na jednopixelovou šířku.
 4. Double threshold: urči, které pixely jsou _strong_, _weak_ a _non-relevant_.
 5. Aplikuj hysterezní prahování: spoj _strong_ pixely s _weak_ pixely, pokud je kolem nich _strong_ pixel.
@@ -527,7 +527,7 @@ Eulerova formule je vztah mezi komplexními čísly a goniometrickými funkcemi.
 e^{i \theta} = \cos \theta + i \sin \theta
 ++++
 +
-Lidskými slovy říká (viz 3b1b), že komplexní číslo stem:[e^{i t}] popisuje pohyb po jednotkové kružnici v komplexní rovině proti směru hodinových ručiček. Jedna otáčka je stem:[t = 2 \pi] radianů.
+Lidskými slovy říká (viz 3b1b), že komplexní číslo stem:[e^{i t}] popisuje pohyb po jednotkové kružnici v komplexní rovině proti směru hodinových ručiček. Jedna otáčka je stem:[t = 2 \pi] radiánů.
 
 1D Fourierova transformace::
 Eulerovu formuli využijeme při popisu Fourierovy transformace:
@@ -545,7 +545,7 @@ Eulerovu formuli využijeme při popisu Fourierovy transformace:
         \underbrace{x}_{\substack{\text{čas} \\ \text{ve funkci } f}}
     }}_{\text{fáze kružnice podle frekvence a času}}
     dx
-}_{\text{pro všechna } x \text{ v celém definičním oboru funkce} f}
+}_{\text{pro všechna } x \text{ v celém definičním oboru funkce } f}
 ++++
 +
 *Forward* (z prostorové do frekvenční domény): <<fourier>>
@@ -567,7 +567,7 @@ Eulerovu formuli využijeme při popisu Fourierovy transformace:
 \begin{align*}
 
 f(x) &= \int_{-\infty}^{\infty} \mathcal{F}(u) e^{i 2 \pi u x} du & \text{ spojitá} \\
-f(x) & = {1 \over \sqrt N} \sum_{m=0}^{N-1} \mathcal{F}(k) e^{{2 \pi i m k \over N}}
+f(m) & = {1 \over \sqrt N} \sum_{k=0}^{N-1} \mathcal{F}(k) e^{{2 \pi i m k \over N}}
 
 \end{align*}
 ++++
@@ -580,7 +580,7 @@ f(x) & = {1 \over \sqrt N} \sum_{m=0}^{N-1} \mathcal{F}(k) e^{{2 \pi i m k \over
 \begin{align*}
 
 \mathcal{F}(u, v) &= \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} f(x, y) e^{-i 2 \pi (ux + vy)} dx dy & \text{ spojitá} \\
-\mathcal{F}(u, v) &= \frac{1}{\sqrt{MN}} \sum_{m=0}^{M-1} \sum_{n = 0}^{N-1} f(x, y) e^{-i 2 \pi \left(\frac{m \cdot u}{M} + \frac{n \cdot v}{N}\right)} & \text{ diskrétní}
+\mathcal{F}(u, v) &= \frac{1}{\sqrt{MN}} \sum_{m=0}^{M-1} \sum_{n = 0}^{N-1} f(m, n) e^{-i 2 \pi \left(\frac{m \cdot u}{M} + \frac{n \cdot v}{N}\right)} & \text{ diskrétní}
 
 \end{align*}
 ++++
@@ -592,7 +592,7 @@ f(x) & = {1 \over \sqrt N} \sum_{m=0}^{N-1} \mathcal{F}(k) e^{{2 \pi i m k \over
 \begin{align*}
 
 f(m, n) &= \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \mathcal{F}(u, v) e^{i 2 \pi (um + vn)} du dv & \text{ spojitá} \\
-f(m, n) &= \frac{1}{MN}\sum_{k=0}^{M-1} \sum_{l = 0}^{N-1} \mathcal{F}(u, v) e^{i 2 \pi \left(\frac{um}{M} + \frac{vn}{N}\right)} & \text{ diskrétní}
+f(m, n) &= \frac{1}{\sqrt{MN}}\sum_{u=0}^{M-1} \sum_{v = 0}^{N-1} \mathcal{F}(u, v) e^{i 2 \pi \left(\frac{um}{M} + \frac{vn}{N}\right)} & \text{ diskrétní}
 
 \end{align*}
 ++++
@@ -618,16 +618,16 @@ Samplování je převod spojitého signálu na diskrétní. <<sampling>>
 Převzorkování::
 Je proces, kdy na vstupu je *diskrétní* signál s nějakou vzorkovací frekvencí a na výstupu je *diskrétní* signál s *jinou* vzorkovací frekvencí.
 +
-V případě 2D obrazů to může ale nemusí znamenat změnu velikosti obrazu. <<image-scaling>>
+V případě 2D obrazů to může ale nemusí znamenat změnu velikosti obrazu. <<scaling>>
 
 Vzorkovací teorém / Nyquist-Shannon sampling theorem::
-Říká, že chceme-li spojitý signál převést na diskrétní a pak z tohoto diskrétního signálu zrekonstruovat původní spojitý signál, můsíme samplovat s alespoň dvojnásobnou frekvencí než je nejvyšší frekvence v původním signálu. <<n-s>>
+Říká, že chceme-li spojitý signál převést na diskrétní a pak z tohoto diskrétního signálu zrekonstruovat původní spojitý signál, musíme samplovat s alespoň dvojnásobnou frekvencí než je nejvyšší frekvence v původním signálu. <<n-s>>
 +
 --
 * Původní spojitý signál musí být frekvenčně omezený (band-limited), aby bylo možné v něm určit nejvyšší frekvenci.
 * Při nesplnění těchto podmínek vzniká aliasing.
 +
-TIP: Aliasingu se věnuje část otázky link:../renderovani-s-vyuzitim-gpu/[Renderování s využitím GPU].
+TIP: Aliasingu se věnuje část otázky link:../vykreslovani-s-vyuzitim-gpu/[Vykreslování s využitím GPU].
 --
 +
 TIP: Intuitivně je signál hromádka kopečků. Abychom poznali i ty nejužší kopečky -- s nejvyšší frekvencí -- musíme mít dostatečně jemné síto -- koukat na kopečky s dvakrát takovou frekvencí, abychom si všimli, že někde začíná a končí.
@@ -712,12 +712,12 @@ kde stem:[\hat{\psi}] je Fourierova transformace stem:[\psi]. Tato podmínka zaj
 
 ---
 
-Vlnková transformace je integrální transformace, která popisuje funkci v *čase* a *frekvenci* zároveň. Popis v čase je dán tím, že vlnky (narozdíl od sinusoid u Fourierky) jsou časově omezené. <<wavelet>>
+Vlnková transformace je integrální transformace, která popisuje funkci v *čase* a *frekvenci* zároveň. Popis v čase je dán tím, že vlnky (na rozdíl od sinusoid u Fourierky) jsou časově omezené. <<wavelet>>
 
 Používá se k:
 
 --
-* Detekci nespojitosti signálu a jeho derivaci.
+* Detekci nespojitosti signálu a jeho derivací.
 * Identifikaci okamžitých frekvencí.
 * Odstranění šumu.
 * Extrakci příznaků.
@@ -726,19 +726,19 @@ Používá se k:
 
 Základní myšlenka je:
 
-1. Zvolíme mateřskou vlnku stem:[\psi] (je spousta různých, ale nejznámnější je Morletova vlnka stem:[\psi(t) = k \cdot \underbrace{e^{i \omega_0 t}}_{\text{Rotace jako u FT}} \cdot \underbrace{e^{\frac{-t^2}{2}}}_{\text{Škála}}]
+1. Zvolíme mateřskou vlnku stem:[\psi] (je spousta různých, ale nejznámější je Morletova vlnka stem:[\psi(t) = k \cdot \underbrace{e^{i \omega_0 t}}_{\text{Rotace jako u FT}} \cdot \underbrace{e^{\frac{-t^2}{2}}}_{\text{Škála}}])
 +
 image::./img/szp09_wavelet_steps1.png[width=500]
-2. Tuto vlnku můžeme posouvat a škálovat pomocí parametrů stem:[a] a stem:[b] - stem:[\psi_{a,b} = \psi \frac{t-b}{a}].
+2. Tuto vlnku můžeme posouvat a škálovat pomocí parametrů stem:[a] a stem:[b] - stem:[\psi_{a,b}(t) = \frac{1}{\sqrt{a}} \psi \left( \frac{t-b}{a} \right)].
 +
 image::./img/szp09_wavelet_steps2.png[width=500]
 3. Posouváme naši vlnkovou funkci po signálu oběma parametry a pro každý bod sledujeme shodu s funkcí. Tu získáme intuitivně, jako integrál součinu vlnky a signálu stem:[\int_{-\infty}^{\infty} y(t) \psi_{a,b}(t) dt]. Pokud se ale podíváme na to, co to znamená ve frekvenční doméně, zjistíme, že to je skalární součin mezi Fourierovou transformací signálu a vlnky stem:[\langle f, \psi_{a,b} \rangle].
 +
 image::./img/szp09_wavelet_steps3.png[width=500]
-4. Pokud toto uděláme pro každý bod časové (stem:[a]) a frekvenční (stem:[b]) domény, dostaneme výsledný obraz vlnkové transformace.
+4. Pokud toto uděláme pro každý bod časové (stem:[b]) a frekvenční (stem:[a]) domény, dostaneme výsledný obraz vlnkové transformace.
 +
 image::./img/szp09_wavelet_steps4.png[width=500]
-5. Ale co to? V reálné části výsledku vidíme podivné vlnky! To je proto, že vlnková funkce je komplexní a ve skutečnosti nám dot product nevrací jednu hodnotu, ale komplexní číslo. Pokud zkoumáme to, pak vidíme, že rotuje kolem středu imaginární roviny. Stačí nám tedy změřit jeho vzdálenost od středu (absolutní hodnotu komplexního čísla) a dostáváme vlnkovou transformaci.
+5. Ale co to? V reálné části výsledku vidíme podivné vlnky! To je proto, že vlnková funkce je komplexní a ve skutečnosti nám dot product nevrací jednu hodnotu, ale komplexní číslo. Pokud zkoumáme to, pak vidíme, že rotuje kolem středu komplexní roviny. Stačí nám tedy změřit jeho vzdálenost od středu (absolutní hodnotu komplexního čísla) a dostáváme vlnkovou transformaci.
 +
 image::./img/szp09_wavelet_steps5.png[width=500]
 
@@ -862,7 +862,7 @@ y = s \sin \phi + u \cos \phi
 [stem]
 ++++
 \begin{aligned}
-p(s, \phi) &= \mathcal{R} \{ f(s, \phi) \} \\
+p(s, \phi) &= \mathcal{R} \{ f \} (s, \phi) \\
 &= \int_{-\infty}^{\infty} f(x, y) du \\
 &= \int_{-\infty}^{\infty} f(s \cos \phi - u \sin \phi, s \sin \phi + u \cos \phi) du
 \end{aligned}
@@ -888,7 +888,7 @@ Inverzní funkce je velice užitečná, ale poměrně složitá, takže doufám,
 | Nejčastěji hledá přímky
 | Hledá nějaký tvar zadaný parametricky (přímky, kružnice, elipsy, ...)
 
-| Dopředná transformace nás moc nezajímá tu provádí CT skener kontinuálně
+| Dopředná transformace nás moc nezajímá, tu provádí CT skener kontinuálně
 | Dopředná transformace je implementovaná diskrétně
 
 | Hlavním cílem je rekonstrukce obrazu -- inverzní transformace
@@ -922,7 +922,7 @@ Inverzní funkce je velice užitečná, ale poměrně složitá, takže doufám,
 * [[[histogram-bbc, 21]]] link:https://www.bbc.co.uk/bitesize/guides/zspfcwx/revision/3[Bitesize: Histograms - Higher only]
 * [[[sobel, 22]]] link:https://en.wikipedia.org/wiki/Sobel_operator[Wikipedia: Sobel operator]
 * [[[canny, 23]]] link:https://en.wikipedia.org/wiki/Canny_edge_detector[Wikipedia: Canny edge detector]
-* [[[canny-tds, 24]]] link:https://towardsdatascience.com/canny-edge-detection-step-by-step-in-python-computer-vision-b49c3a2d8123[Canny Edge Detection Step by Step in Python — Computer Vision]
+* [[[canny-tds, 24]]] link:https://web.archive.org/web/20220808041822/https://towardsdatascience.com/canny-edge-detection-step-by-step-in-python-computer-vision-b49c3a2d8123[Canny Edge Detection Step by Step in Python — Computer Vision]
 * [[[divergence, 25]]] link:https://cs.wikipedia.org/wiki/Divergence_(oper%C3%A1tor)[Wikipedia: Divergence (operátor)]
 * [[[dog, 26]]] link:https://en.wikipedia.org/wiki/Difference_of_Gaussians[Wikipedia: Difference of Gaussians]
 * [[[others, 27]]] https://hackmd.io/@fi-muni-viz-2022/SywCznl2t
