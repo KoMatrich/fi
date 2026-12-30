@@ -13,7 +13,7 @@ _VV035, VV036_
 Model::
 Model je komplikované slovo s mnoha významy:
 +
-[quote, Mirriam-Webster]
+[quote, Merriam-Webster]
 ____
 *model*, noun
 
@@ -64,7 +64,7 @@ Mnohoúhelníková síť.
 High-poly mesh::
 Model s velkým množstvím polygonů. Typicky se jedná o model, který je určen např. pro pre-renderované cutscény a nikoliv pro hraní.
 +
-Bývájí výsledkem *sculptingu* v programech jako je ZBrush či Mudbox.
+Bývají výsledkem *sculptingu* v programech jako je ZBrush či Mudbox.
 +
 .Arachnid humanoid bust by link:https://yeaaa.artstation.com/projects/zRW1L[Alexander Tobler]
 image::./img/vph08_high_poly_mesh.jpg[width=500rem]
@@ -88,7 +88,7 @@ TIP: Pro základní topologické pojmy viz link:../3d-modelovani-a-datove-strukt
 Meshflow::
 Logické uspořádání hran a polygonů v mnohoúhelníkové síti.
 +
-NOTE: Nepovedlo se mi tenhle termín najít jinde než ve slidech pro VV035/VV036. Zdá se mi, že je to v zásadě synononymum pro _topologii_.
+NOTE: Nepovedlo se mi tenhle termín najít jinde než ve slidech pro VV035/VV036. Zdá se mi, že je to v zásadě synonymum pro _topologii_.
 
 Quad topologie::
 Při modelování (nejen postav) se snažíme, aby všechny polygony byly quady (čtyřúhelníky). Je to zejména proto, že subdivision na nich funguje lépe, a _3D artisti_ dokáží lépe odhadnout, co se s nimi při takových operacích stane.
@@ -112,7 +112,7 @@ Postup, kdy se mnohoúhelníková síť opakovaně zjemňuje a vyhlazuje podle d
 U quad topologie je typický Catmull-Clark subdivision, který po dělení zachovává pravidelnou čtyřúhelníkovou strukturu lépe než trojúhelníkové sítě. Dělení povrchu se hodí pro organické tvary, ale může ztrácet ostré hrany; ty se kontrolují podpůrnými edge loopy, crease vahami nebo bevely.
 
 Box modeling::
-Proces, kdy začneme od link:https://www.youtube.com/watch?v=SDeVyxtdSUk[default cube], subdividneme ji a pokračujeme odtamtaď. <<vv036-2023>>
+Proces, kdy začneme od default cube, subdividneme ji a pokračujeme odtamtaď. <<vv036-2023>>
 
 Point to point modeling::
 Začneme od jediného bodu / polygonu. Tahle metoda je užitečná, když očekáváme, že retopologie modelu bude náročná, jelikož nám dává větší kontrolu nad meshflow. <<vv036-2023>>
@@ -122,7 +122,7 @@ Začneme od jediného bodu / polygonu. Tahle metoda je užitečná, když oček�
 
 Typický 3D model se skládá nejen z meshe, ale i z materiálů, které jsou v herních enginech typicky reprezentovány texturami (mapami).
 
-NOTE: Typy map souvisí s _physically based rendering_ (PBR), kterému se částečně věnuje otázka link:../pokrocila-pocitacova-grafika/[Pokročilá počítačová grafika].
+NOTE: Typy map souvisí s _physically based rendering_ (PBR), kterému se částečně věnuje otázka link:../graficke-principy-ve-vyvoji-her/[Grafické principy ve vývoji her].
 
 Grafický materiál::
 Popisuje, jak povrch interaguje se světlem. V real-time grafice materiál obvykle není jeden obrázek, ale sada parametrů a textur, které shader používá při výpočtu osvětlení.
@@ -171,7 +171,7 @@ Proces přenosu detailů z (typicky high-poly) modelu na jiný (typicky low-poly
 == Kostra modelu
 
 Kostra / skeleton / rig::
-Hierarchická struktura kostí (bones), jenž popisují, kde je možné model ohnout a animovat.
+Hierarchická struktura kostí (bones), jež popisují, kde je možné model ohnout a animovat.
 +
 .Rig of Atlas from Portal 2 by Oliver Simmonet
 image::./img/vph08_rigging.webp[width=500rem]
@@ -199,7 +199,7 @@ Defaultní póza pro charakter při riggování.
 image::./img/vph08_tpose.jpg[width=300]
 
 Skinning::
-Úprava kostry tak, aby se povrch modelu správně deformoval při animaci. <<vv036-2023>> Například v Blenderu se skinning dá provést automaticky nebo nastavením _envelopes_ -- objemů obsahujících ovlivněné vertexy -- a jejich vah.
+Navázání povrchu modelu na kostru (určení vah, s jakými kosti ovlivňují jednotlivé vertexy) tak, aby se povrch modelu správně deformoval při animaci. <<vv036-2023>> Například v Blenderu se skinning dá provést automaticky nebo nastavením _envelopes_ -- objemů obsahujících ovlivněné vertexy -- a jejich vah.
 [bibliography]
 == Zdroje
 
