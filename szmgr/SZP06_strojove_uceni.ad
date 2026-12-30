@@ -301,7 +301,7 @@ WARNING: V případě, že stem:[E] není squared error, následující výpoče
 2. forward pass -- vyhodnoť NN pro sample stem:[k] (t.j. stem:[y_j(\vec{w}, \vec{x_k})] pro všechny stem:[j \in Z])
 3. backward pass -- od konce pro každou vrstvu spočítej stem:[\frac{\partial E_k}{\partial y_j}]
   a. pokud stem:[j \in Y], pak stem:[\frac{\partial E_k}{\partial y_j} = y_j - d_{kj}]
-  b. pokud stem:[j \in Z \setminus Y \cup X ], a stem:[j] je v stem:[l]-té vrstvě, pak
+  b. pokud stem:[j \in Z \setminus (Y \cup X)], a stem:[j] je v stem:[l]-té vrstvě, pak
      stem:[\frac{\partial E_k}{\partial y_j} = \sum_{r \in j^{\rightarrow}} \frac{\partial E_k}{\partial y_r} \cdot \sigma'_r(\xi_r) \cdot w_{rj}]
 4. weight update -- pro všechna stem:[w_{ji}] spočítej
    stem:[\frac{\partial E_k}{\partial w_{ji}} := \frac{\partial E_k}{\partial y_j} \cdot \sigma'_j(\xi_j) \cdot y_i]
@@ -465,7 +465,7 @@ V čase stem:[t]:
 +
 * stem:[\vec{x_t} = (x_{t, 1}, x_{t, 2}, ..., x_{t, M})] je vstupní vektor předávaný stem:[M] vstupním neuronům,
 * stem:[\vec{h_t} = (h_{t, 1}, h_{t, 2}, ..., h_{t, H})] je vektor hodnot stem:[H] skrytých neuronů,
-* stem:[\vec{y_t} = (y_{t, 1}, y_{t, 2}, ..., y_{y, N})] je výstupní vektor stem:[N] neuronů,
+* stem:[\vec{y_t} = (y_{t, 1}, y_{t, 2}, ..., y_{t, N})] je výstupní vektor stem:[N] neuronů,
 * stem:[U_{j, i}] je váha mezi inputem stem:[i] a hiddenem stem:[j],
 * stem:[W_{j', i'}] je váha mezi hiddenem stem:[i'] a hiddenem stem:[j'],
 * stem:[V_{j'', i''}] je váha mezi hiddenem stem:[i''] a outputem stem:[j''].
