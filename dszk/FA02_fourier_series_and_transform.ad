@@ -12,7 +12,7 @@ Fourier analysis::
 == Fourier series
 
 Fourier series (FS)::
-Series expansion (CZ: rozvinutí nekonečné řady) of a periodic function into a sum of basis functions.
+Series expansion (CZ: rozvinutí v nekonečnou řadu) of a periodic function into a sum of basis functions.
 +
 --
 * For basis functions, it uses stem:[\sin] and stem:[\cos] functions with a whole number frequency.
@@ -127,7 +127,7 @@ Why use complex numbers in the Fourier series and Fourier transform?::
 --
 1. They simplify the formula:
 ** stem:[\cos(kx) + i \cdot \sin(kx) = e^{ikx}] (Euler's formula)
-2. With them, FT is can be solved linearly and expressed using matrix multiplication. Without them, it's an optimization problem that must be solved numerically.
+2. With them, FT can be solved linearly and expressed using matrix multiplication. Without them, it's an optimization problem that must be solved numerically.
 ** If we used real numbers and, for example, stem:[\sin(km - \alpha)] as the basis function, we would not be able to use matrix multiplication and would have to find stem:[\alpha] numerically.
 3. Complex numbers also symbolize rotation, which makes for a nice intuitive explanation (see below).
 --
@@ -315,7 +315,7 @@ Discrete time Fourier Transform (DTFT)::
 +
 --
 * We sample the time domain.
-* In other words, we turn discrete samples that are evenly-spaced in time into a continous function.
+* In other words, we turn discrete samples that are evenly-spaced in time into a continuous function.
 * Under the _Nyquist-Shannon sampling theorem_ we can, under certain conditions, recover the original continuous signal from the samples.
 * Theoretical tool used in mathematics but not in signal processing.
 --
@@ -384,7 +384,7 @@ NOTE: If we define stem:[\varphi_k] without the stem:[\frac{1}{\sqrt{N}}], the f
 
 Root of unity::
 * A complex number that yields 1, when raised to some power stem:[n].
-* An n-th root of unit is stem:[z \in \Complex] where stem:[z^n = 1].
+* An n-th root of unity is stem:[z \in \Complex] where stem:[z^n = 1].
 * Any integer power of an n-th root of unity is also an n-th root of unity: stem:[(z^k)^n = z^{kn} = (z^n)^k = 1^k = 1].
 
 DFT in matrix notation::
@@ -435,8 +435,8 @@ F(k \textcolor{red}{+ N}) = F(k)
 ++++
 +
 * **_Oddness and evenness_**
-** DFT of an even function missed the imaginary part (stem:[\sin] waves)
-** DFT of an odd function missed the real part (stem:[\cos] waves)
+** DFT of an even function misses the imaginary part (stem:[\sin] waves)
+** DFT of an odd function misses the real part (stem:[\cos] waves)
 * **_Shift_**
 +
 [stem]
@@ -460,7 +460,7 @@ F(-k) = \overline{F(k)}
 ++++
 +
 * **_Convolution theorem_**
-** It's more effective to to a DFT followed by an IDFT than to do a convolution, but we need a long enough signal!
+** It's more efficient to do a DFT followed by an IDFT than to do a convolution, but we need a long enough signal!
 +
 [stem]
 ++++
@@ -594,7 +594,7 @@ F(k) = \dots = F^e(k) + \psi^k F^o(k)
 \end{aligned}
 ++++
 +
-2. Stretch the even signal to the size of the original signal. There is now a zero at every odd index. The FFT of the streched signal is the same as before, but repeated twice.
+2. Stretch the even signal to the size of the original signal. There is now a zero at every odd index. The FFT of the stretched signal is the same as before, but repeated twice.
 +
 [stem]
 ++++
@@ -636,7 +636,7 @@ Low-pass filter::
 
 High-pass filter::
 * Linear filter
-* High frequences pass through. Low get suppressed.
+* High frequencies pass through. Low get suppressed.
 * Examples: 1st and 2nd derivatives
 
 Sampling::
@@ -645,7 +645,7 @@ Sampling::
 * In spatial/time domain, sampling of signal stem:[f] is multiplication by sampling (i.e., _comb_) function stem:[|||].
 * In Fourier domain, sampling is convolution of stem:[\mathcal{F}(f)] and stem:[\mathcal{F}(|||)].
 ** Convolution with Dirac impulses, replicates stem:[\mathcal{F}(f)] (much like in DTFT).
-* To properly sample a continuous function, it has to have an frequency upper bound, otherwise the frequency spectrum will be cut off.
+* To properly sample a continuous function, it has to have a frequency upper bound, otherwise the frequency spectrum will be cut off.
 * The sampling frequency is limited from the lower end by us not wanting to lose information, and from the upper end by reasonability.
 * The comb function density must be high enough to guarantee proper sampling.
 --
@@ -664,13 +664,13 @@ Phenomenon occurring when a continuous signal is sampled at a rate insufficient 
 --
 * It happens when the Nyquist-Shannon condition is broken.
 ** When the sampling frequency is not high enough (e.g., wagon wheel effect).
-** When the signal is not badlimited (e.g., far horizon).
+** When the signal is not bandlimited (e.g., far horizon).
 --
 +
 image::./img/fa02_aliasing.png[]
 
 Prefiltering::
-A solution to aliasing, where we apply a **harware-based** low-pass filter before sampling the continuous signal, effectivelly lowering the upper bound of its frequencies.
+A solution to aliasing, where we apply a **hardware-based** low-pass filter before sampling the continuous signal, effectively lowering the upper bound of its frequencies.
 
 Resampling::
 Changing the sampling frequency of an already sampled signal, preferably without introducing aliasing.
@@ -713,7 +713,7 @@ where
 --
 
 Postfiltering/supersampling::
-If stem:[\gamma] is not affine, the resampling filter stem:[\rho(n, k)] is space-variant. In that case, we do actually have to reconstruct the continous signal from the original discrete signal, warp it, sample it at _very high resolution_ to avoid aliasing, and the _postfilter_ it to produce a lower resolution output signal. The convolution happens at the very end.
+If stem:[\gamma] is not affine, the resampling filter stem:[\rho(n, k)] is space-variant. In that case, we do actually have to reconstruct the continuous signal from the original discrete signal, warp it, sample it at _very high resolution_ to avoid aliasing, and then _postfilter_ it to produce a lower resolution output signal. The convolution happens at the very end.
 
 
 == Fourier Transform in 2D
@@ -851,7 +851,7 @@ What happens in Fourier domain if the signal samples are interleaved with zeros?
 The values repeat because it's periodic.
 
 Prove that DFT is a linear mapping.::
-See _Proof of linarity of DFT_ above.
+See _Proof of linearity of DFT_ above.
 
 Why does scaling not work in the case of DFT?::
 Because the discrete world is not infinitely scalable like real numbers are.
