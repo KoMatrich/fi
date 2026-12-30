@@ -199,7 +199,7 @@ Defaultní póza pro charakter při riggování.
 image::./img/vph08_tpose.jpg[width=300]
 
 Skinning::
-Úprava kostry tak, aby se povrch modelu správně deformoval při animaci. <<vv036-2023>> Například v Blenderu se skinning dá provést automaticky nebo nastavením _envelopes_ -- objemů obsahujících ovlivněné vertexy -- a jejich vah.
+Navázání povrchu modelu na kostru (určení vah, s jakými kosti ovlivňují jednotlivé vertexy) tak, aby se povrch modelu správně deformoval při animaci. <<vv036-2023>> Například v Blenderu se skinning dá provést automaticky nebo nastavením _envelopes_ -- objemů obsahujících ovlivněné vertexy -- a jejich vah.
 [bibliography]
 == Zdroje
 

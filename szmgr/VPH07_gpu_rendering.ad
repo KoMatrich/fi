@@ -32,7 +32,7 @@ Způsob interpretace vertexových dat, která aplikace předává OpenGL.
 * Trojúhelníky (`GL_TRIANGLES`, `GL_TRIANGLE_STRIP`, `GL_TRIANGLE_FAN`),
 * čáry (`GL_LINES`, `GL_LINE_STRIP`, `GL_LINE_LOOP`),
 * body (`GL_POINTS`),
-* patche (`GL_PATCH`) -- pro teselaci.
+* patche (`GL_PATCHES`) -- pro teselaci.
 
 == Souřadnicové systémy
 
@@ -68,7 +68,7 @@ Každý vykreslený objekt má svůj lokální souřadnicový prostor daný edit
 | right-handed
 | doprava
 | *nahoru*
-| dopředu
+| dozadu (ke kameře)
 |===
 
 World space / prostor světa::
@@ -84,7 +84,7 @@ _View_ matice (stem:[V]) slouží k otočení, posunutí a případnému zvětš
 Clip space / ořezávací prostor::
 OpenGL očekává, že všechno, co bude vykresleno, se po vertex shaderu nachází v jistém objemu -- clip space. Souřadnice jsou zde stále homogenní, tedy mají čtyři složky stem:[(x, y, z, w)]. Primitiva mimo kanonický objem stem:[-w \leq x \leq w], stem:[-w \leq y \leq w], stem:[-w \leq z \leq w] jsou ořezána, aby se dál nerasterizovalo nic, co kamera nemůže vidět.
 +
-Pro převod do clip space slouží _projection_ matice (stem:[P]). Ta nám umožňuje objekt nejen posunout ale i otočit a změnit jeho měřítko. <<coordinate-systems>>
+Pro převod do clip space slouží _projection_ matice (stem:[P]). Ta určuje, jaká část prostoru kamery je vidět (perspektivní nebo ortografická projekce). <<coordinate-systems>>
 +
 Tento prostor stále používá 4-dimenzionální homogenní souřadnice.
 
@@ -164,10 +164,10 @@ Vertex shader (VS)::
 Umožňuje programátorovi upravit data per vertex. Je spuštěn *jednou*, *paralelně* pro každý vertex.
 
 Tesselation::
-Volitelně umožňuje předaný patch rozdělit na více menších patchů (subdivision). Skládá se z:
+Volitelně umožňuje předaný patch rozdělit na více menších primitiv (subdivision). Skládá se z:
 +
 --
-* _Tesselation Control Shader_ (TSC): spuštěn jednou per patch a definuje míru, do jaké je patch rozdělen.
+* _Tessellation Control Shader_ (TCS): spuštěn jednou pro každý vertex výstupního patche a definuje míru, do jaké je patch rozdělen.
 * _Tesselation Evaluation Shader_ (TES): je pak zodpovědný za interpolaci dat pro každý nový vertex.
 --
 
@@ -215,7 +215,7 @@ void glDepthRangef(GLfloat nearVal, GLfloat farVal);
 5. předá je do fragment shaderu.
 
 Rasterization::
-Proces, kdy si OpenGL musí uvědomit, které fragmenty (jeden nebo více pixelů, pokud je zapnutý multisampling) jsou pokryty primitivem.
+Proces, kdy si OpenGL musí uvědomit, které fragmenty (jeden na pixel, nebo i více, pokud je zapnutý multisampling) jsou pokryty primitivem.
 
 Fragment shader (FS)::
 Umožňuje programátorovi nastavit, co se stane s každým fragmentem -- nastavit mu barvu, hloubku, atd. Je spuštěn *jednou*, *paralelně* pro každý fragment. Data z VS jsou interpolována.
