@@ -44,7 +44,7 @@ image:./img/pgv07_phong_diffuse3.png[width=300]
 
 === Spekulární osvětlení
 
-Spekulární osvětlení vytváří odlesky na povrchu objektu. Je závislé na úhlu stem:[\beta] mezi vektorem ke světlu a vektorem ke kameře.
+Spekulární osvětlení vytváří odlesky na povrchu objektu. Je závislé na úhlu stem:[\beta] mezi vektorem odraženého světla a vektorem ke kameře.
 
 image::./img/pgv07_phong_specular1.png[width=600]
 image:./img/pgv07_phong_specular2.png[width=500]
@@ -104,7 +104,7 @@ Když světlo přechází z jednoho prostředí do druhého, mění se jeho rych
 +
 Index refrakce stem:[n] je poměr rychlosti světla ve vakuu a rychlosti světla v daném prostředí. Pro vzduch je to 1, pro vodu 1.33, pro sklo 1.5, atd.
 +
-stem:[frac{\sin \alpha'}{\sin \alpha} = \frac{n_1}{n_2}]
+stem:[\frac{\sin \alpha'}{\sin \alpha} = \frac{n_1}{n_2}]
 +
 image::./img/pgv07_snell.png[width=300]
 
@@ -113,7 +113,7 @@ Metoda, kdy scénu rozdělíme na malé segmenty plochy a simulujeme "přelévá
 
 stem:[KB = E]
 
-Vytvoříme matici stem:[K], kde stem:[K_{ij}] je množství světla, které se přelilo z segmentu stem:[i] do segmentu stem:[j] (form faktor stem:[K_{ij} = F_{ij}]). Zároveň máme vektor stem:[E], který určuje emitované světlo v každém segmentu. Výsledný vektor stem:[B] je vektor světla v každém segmentu.
+Vytvoříme matici stem:[K], kde stem:[K_{ij} = \delta_{ij} - \rho_i F_{ij}]. Form faktor stem:[F_{ij}] je podíl světla, které se přelilo ze segmentu stem:[i] do segmentu stem:[j], a stem:[\rho_i] je odrazivost segmentu. Zároveň máme vektor stem:[E], který určuje emitované světlo v každém segmentu. Výsledný vektor stem:[B] je vektor světla v každém segmentu.
 
 Výhodou je, že se dá použít pro scény, kde se pohybuje kamera bez nutnosti přepočítávat. Zároveň funguje pro plošné světelné zdroje. Nevýhodou je obrovská paměťová náročnost a složitost výpočtu. Zároveň vypočítáváme pouze difuzní osvětlení.
 
@@ -124,7 +124,7 @@ image::./img/pgv07_radiosity.png[width=500]
 
 Fotonová mapa je kombinace dvou předchozích metod: ray tracing a radiosity. Nejprve trasujeme fotony od světla (náhodný směr, součet energií by měl odpovídat energii světla) na objekty ve scéně a ukládáme informace o dopadu (_radiosity map_). Poté trasujeme paprsky od kamery, pro každý paprsek hledáme nejbližší foton a podle něj určujeme barvu pixelu.
 
-Narozdíl od Raytracingu a Radiosity dokáže Photon maping simulovat i náročné efekty, jako je color bleed, nebo _caustics_ (efekt, kdy se svělo lomí typicky na hladině vody, nebo ve sklenici a vytváří místa s intenzivnějším a méně intenzivním světlem).
+Na rozdíl od klasického Raytracingu dokáže Photon mapping simulovat i náročné efekty, jako je color bleed, nebo _caustics_ (efekt, kdy se svělo lomí typicky na hladině vody, nebo ve sklenici a vytváří místa s intenzivnějším a méně intenzivním světlem).
 
 image::./img/pgv07_photonmap.png[width=600]
 
@@ -142,7 +142,7 @@ Absorption and scattering / absorpce a rozptyl::
 Materiály mohou světlo buď absorbovat (v takovém případě jsou alespoň částěčně průhledné) nebo odrážet a rozptylovat (objekty jsou matné). Většina materiálů kombinuje oba efekty. Světlo se může rozpylovat i pod povrchem (subsurface scattering).
 
 Reflection / odraz světla::
-V nejjednodušším případě se úhel odrazu rovná úhlu dopadu. V realitě úhel odrazu však záleží na mnoha faktorech jako je i vlnová délka světla. Toto chování popisují Fresnelovy rovnice. Znamená to, že odraz má barvu. V praxi používáme Schlickovu aproximaci:
+V nejjednodušším případě se úhel odrazu rovná úhlu dopadu. V realitě však množství odraženého světla záleží na mnoha faktorech, jako je úhel dopadu i vlnová délka světla. Toto chování popisují Fresnelovy rovnice. Znamená to, že odraz má barvu. V praxi používáme Schlickovu aproximaci:
 +
 [stem]
 ++++

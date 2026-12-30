@@ -37,7 +37,7 @@ Hybridní::
 Kombinace předchozích přístupů. Předpočítáme část podpůrných dat pro algoritmus a zbytek počítáme každý snímek.
 
 === Portal Culling
-Uvažme graf, kde jednotlivé logické celky (například místnosti) představují vrcholy a portály (dveře) mezi těmito místnostmi představují vrcholy, které místnosti propojují. Každý portál má asociovanou geometrii, která odpovídá viditelnému průchodu.
+Uvažme graf, kde jednotlivé logické celky (například místnosti) představují vrcholy a portály (dveře) mezi těmito místnostmi představují hrany, které místnosti propojují. Každý portál má asociovanou geometrii, která odpovídá viditelnému průchodu.
 
 image::./img/pgv08_portal_culling.png[width=700]
 
