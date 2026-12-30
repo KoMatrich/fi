@@ -10,7 +10,7 @@ Logické programovací paradigma (princip výpočtu, unifikace, výpočetní str
 _IB015,IB101_
 ====
 
-Logické programování je příkladem _deklarativního_ programovacího paradigmatu. Prográmator popisuje, co má výsledek splňovat, a nikoliv, jak se k němu dopočítat. Má své využití v umělé inteligenci.
+Logické programování je příkladem _deklarativního_ programovacího paradigmatu. Programátor popisuje, co má výsledek splňovat, a nikoliv, jak se k němu dopočítat. Má své využití v umělé inteligenci.
 
 == Výpočet
 
@@ -22,7 +22,7 @@ Je to mechanická dedukce nových informací odpovídající logickému dokazov�
 
 === Zápis
 
-Nejzákladnější jsou _termy_ -- konstanty, proměnné a funkce, jejíž argumenty jsou termy.
+Nejzákladnější jsou _termy_ -- konstanty, proměnné a funkce, jejichž argumenty jsou termy.
 
 Využívá k zápisu Hornovy klauzule -- disjunkce literálů s nejvýše jedním pozitivním literálem, např.: stem:[(P \lor \neg Q \lor \neg R) = \{P, \neg Q, \neg R\}]. Dělí se dále na:
 
@@ -38,7 +38,7 @@ Prolog pro unifikaci používá operátor `=`, pro neunifikaci `\=`.
 
 .Algoritmus
 1. Pokud jsou stem:[t_1] a stem:[t_2] konstanty a jsou shodné, unifikují se.
-2. Pokud stem:[t_1] proměnná a stem:[t_2] term, unifikují se, stem:[t_1] je nahrazená hodnotou stem:[t_2].
+2. Pokud stem:[t_1] je proměnná a stem:[t_2] term, unifikují se, stem:[t_1] je nahrazená hodnotou stem:[t_2].
 3. Pokud stem:[t_1] a stem:[t_2] jsou strukturované termy, unifikují se pokud:
     * mají stejný funktor,
     * mají stejnou aritu,
@@ -76,7 +76,7 @@ NOTE: Algoritmus není kvůli problému se sebereferencí (viz poznámka výše)
 Hinty Prologu, že tudy cesta nevede.
 
 ====
-* Značí se `!` a zapisuje se jako prvek klazule, který vždy uspěje.
+* Značí se `!` a zapisuje se jako prvek klauzule, který vždy uspěje.
 * Pokud na něj Prolog narazí, _upne_ se k větvi vytvořené unifikací s pravidlem obsahujícím `!`. Další fakta ani pravidla pro právě řešený cíl nehledá. Nadřazené cíle (rodiče v SLD stromu) tohle netrápí.
 * Unifikace provedené před nalezením `!` se stávají fixními -- Prolog už se k nim nevrací.
 ====
@@ -124,11 +124,11 @@ H = a, T= [b, c].
 ?-length([a, b, c], X).
 X = 3.
 
-?-islist([a, b, c]).
+?-is_list([a, b, c]).
 true.
 
-member(X, [X|]).
-member(X, [|T]) :- member(X, T).
+member(X, [X|_]).
+member(X, [_|T]) :- member(X, T).
 ----
 
 Anonymní proměnná::
