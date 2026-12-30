@@ -36,7 +36,7 @@ image::./img/pgv10_diff_types.svg[width=400]
 === Lineární difuze
 Pokud aplikujeme lineární difuzi na obrázek, dojde k jeho rozmazání (Gaussovský filtr).
 
-Pokud vezmeme prostor všech různých Gaussovských rozmazání v různých časem, dostáváme "Gaussovský prostor měřítek" (_Gaussian scale space_). Pro ten platí
+Pokud vezmeme prostor všech různých Gaussovských rozmazání v různých časech, dostáváme "Gaussovský prostor měřítek" (_Gaussian scale space_). Pro ten platí
 
 - **Zachování průměrné hodnoty šedé**
 - **Princip maxima a minima** - se zvyšujícím se t se maximum jedině snižuje a minimum jedině zvyšuje

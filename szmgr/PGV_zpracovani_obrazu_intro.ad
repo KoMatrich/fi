@@ -20,7 +20,7 @@ f(x + h) \approx f(x) + hf'(x)\\
 f'(x) \approx \frac{f(x + h) - f(x)}{h}
 ++++
 +
-Tu můžeme dále zpřesnit, pokud si vypíšeme taylorův rozvoj až do druhé derivace včetně (tím získáme centrální diferenci):
+Tu můžeme dále zpřesnit, pokud si vypíšeme Taylorův rozvoj až do druhé derivace včetně (tím získáme centrální diferenci):
 +
 [stem]
 ++++
