@@ -10,7 +10,7 @@ stem:[O(M^2*N^2)]. (Při využití separability, tj. 1D DFT po řádcích a pak 
 Vysvětlete, proč se při zobrazení amplitud ve Fourierově doméně používá logaritmická škála.
 
 Protože je to pak líp vidět.
-+
+
 Největší amplituda zkrátka bývá tak velká, že při lineárním zobrazení nejsou ostatní amplitudy vidět. Jenže ty ostatní
 amplitudy nás zajímají taky, tak to celé dáme sežrat logaritmu, čímž se největší peak zmenší.
 
@@ -25,7 +25,7 @@ Nakresli krabici s hranou stem:[2 * (N/2 - K)] "položenou" na počátku.
 
 [.question]
 Znázorněte 2D frekvenční doménu digitálního obrazu velikosti N x N. Popište osy a následně nakreslete 2D
-nízkofrekvenční kruhový filtr, který odstraní frekvence vyšší než stem:[w_(threshold) = N/4].
+nízkofrekvenční kruhový filtr, který odstraní frekvence vyšší než stem:[w_{\text{threshold}} = N/4].
 
 Nakresli válec s poloměrem podstavy N/4 "položený" na počátku.
 

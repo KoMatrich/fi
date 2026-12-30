@@ -20,7 +20,7 @@ Co to znamená, že filtr je LSI? Nepřekládejte, ale vysvětlete význam.
 
 LSI := Linear shift invariant
 
-stem:[O(T_(a,b) (f(x, y)))) = T_(a, b) (O(f(x, y)))]
+stem:[O(T_{a,b} (f(x, y))) = T_{a,b} (O(f(x, y)))]
 
 [.question]
 Formálně zapište vlastnost distributivity diskrétní konvoluce vzhledem ke sčítání. Tuto vlastnost dokažte.

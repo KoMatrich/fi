@@ -6,7 +6,7 @@ potlačovány a které naopak zvýrazňovány.
 
 Zelená čerchovaná čára. Potlačeny jsou velmi nízké a velmi vysoké frekvence.
 
-image::pv131/ftsobel.png[]
+image::./img/ftsobel.png[]
 
 [source, matlab]
 ----
@@ -16,8 +16,8 @@ plot(abs(fft(padarray([1 0 -1]', 20))))
 [.question]
 Vysvětlete původ vertikální čáry v levém dolním obrázku na slidu č. 3.
 
-image::pv131/stripesd.jpg[]
-image::pv131/stripefd.jpg[]
+image::./img/stripesd.jpg[]
+image::./img/stripefd.jpg[]
 
 Kvůli prvnímu a poslednímu řádku vzniká periodicita.
 
