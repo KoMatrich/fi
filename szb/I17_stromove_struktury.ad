@@ -93,7 +93,7 @@ Postorder průchod::
 def postorder(node):
     postorder(node.left)
     postorder(node.right)
-    print(node)
+    print(node.key)
 ----
 
 Následník uzlu stem:[n]::
@@ -161,7 +161,7 @@ Binární haldu lze implementovat pomocí pole:
 * Levý syn uzlu stem:[i] je na stem:[2i].
 * Pravý syn uzlu stem:[i] je na stem:[2i + 1].
 
-NOTE: Indexuješ-li od nuly, pak je to stem:[2i - 1] a stem:[2i + 2]
+NOTE: Indexuješ-li od nuly, pak je to stem:[2i + 1] a stem:[2i + 2]
 
 Rodič uzlu stem:[k] se nachází na stem:[\lfloor \frac{k}{2} \rfloor] (při indexování od 1).
 
@@ -176,7 +176,7 @@ Binární vyhledávací strom, který ma uzly obarvené červenou nebo černou b
 * pro každý uzel platí, že všechny cesty z něj do listu obsahují stejný počet černých uzlů.
 --
 
-Používá se k výpočtu ranku prvku (počet menších prvků zvýšený o jedna), při implementaci asociativní paměti a AVL-stromů.
+Používá se k výpočtu ranku prvku (počet menších prvků zvýšený o jedna), ale i při implementaci asociativní paměti.
 
 Černá výška uzlu stem:[n]::
 Počet černých uzlů na cestě z stem:[n] do některého z poddaných listů stem:[n]. Pokud je stem:[n] černý, nepočítá se.
@@ -195,12 +195,12 @@ Používájí se k opravě následků přidávání a odebírání uzlů.
 image::./img/i17_rotace.png[width=500rem]
 
 Insert::
-Uzel vložíme do stromu stejně jako do BVS a obarvíme ho červeně. A strom opravíme. Jelikož oprava má konstantní složitost, je složitost stejná jako u BVS, t.j. stem:[\O(\log(n))].
+Uzel vložíme do stromu stejně jako do BVS a obarvíme ho červeně. A strom opravíme. Jelikož výška stromu je stem:[\O(\log(n))] a oprava má složitost nejvýše stem:[\O(\log(n))], je i celková složitost stem:[\O(\log(n))].
 +
 image::./img/i17_oprava.png[width=500rem]
 
 Delete::
-Uzel ostraníme stejně jako u BVS. Navíc, pokud byl červený, tak se nic neděje, ale pokud byl černý a
+Uzel odstraníme stejně jako u BVS. Navíc, pokud byl červený a neměl žádného syna, tak se nic neděje, jinak pokud
 +
 * měl jednoho syna, tak jeho syn zaujme jeho místo.
 * měl dva syny a jeden z nich je jeho následník, tak jeho místo zaujme syn-následník
@@ -254,7 +254,7 @@ Delete::
 Mazání probíhá vždy v listu. Pokud mazaný klíč není v listu, nahradíme ho za následníka, přesuneme ho do listu, a pak ho teprve smažeme.
 
 Preemptivní slučování::
-Pokud narazíme na uzel, co má stem:[t-1] uzlů, zvýšíme počet přesunem vhodného klíče na stem:[t].
+Pokud narazíme na uzel, co má stem:[t-1] klíčů, zvýšíme počet přesunem vhodného klíče na stem:[t].
 
 == Složitost základních operací
 
