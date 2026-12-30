@@ -248,7 +248,7 @@ Podobně jako termín _hra_, ani _herní mechanika_ nemá jednoznačnou definici
 Něco nové, co hru odlišuje od ostatních her. Taky lze nazvat unique selling point.
 
 === Herní kotva (Anchor)
-Něco známeho, povědomého pro hráče.
+Něco známého, povědomého pro hráče.
 
 == Prototypování her
 Designér iterativně vytváří hrubé verze hry, které testuje a upravuje. Prototyp je osekaná verze hry, která obsahuje mechaniky, ale ne nutně grafiku. Prototyp lze využít k ověření herního designu - je hra zábavná? 
@@ -331,7 +331,7 @@ Při balancování hry designer úmyslně ničí svoji hru, aby odhalil její hr
 * Chápej *numerické / elementální atributy* svojí hry.
 
 === Komunikační činnost
-Zjednodušit a předat informace o tom co fungeje a co ne ostatním. Musí umět obhájit své návrhy.
+Zjednodušit a předat informace o tom co funguje a co ne ostatním. Musí umět obhájit své návrhy.
 
 == The Core Game Ontology
 
@@ -362,13 +362,13 @@ Consists of the players strategies whilst playing a game.
 
 == Žánry
 
-Herní žánry jsou jednoduchou, byť ne zcela přesnou, klasifikací her podle jejich herních mechanik a herních smyček. <<genre>> Hrá může zapadat do jednoho nebo více žánrů. Jsou jimi například:
+Herní žánry jsou jednoduchou, byť ne zcela přesnou, klasifikací her podle jejich herních mechanik a herních smyček. <<genre>> Hra může zapadat do jednoho nebo více žánrů. Jsou jimi například:
 
 Platformer::
 Hra, ve které se hráč pohybuje po platformách a překonává překážky.
 
 Role-playing game (RPG)::
-Hra, ve které hráč hraje za postavu, kterou je pro něj předpřipravena nebo si ji sám vytvořil, a která se vyvíjí a získává nové schopnosti.
+Hra, ve které hráč hraje za postavu, která je pro něj předpřipravena nebo si ji sám vytvořil, a která se vyvíjí a získává nové schopnosti.
 
 Rhythm game::
 Hra, ve které hráč musí reagovat na hudbu.
