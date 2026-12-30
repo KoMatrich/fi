@@ -77,7 +77,7 @@ Používá k odhadu kořene funkce stem:[f] její tečnu v bodě stem:[x_n]. Ite
 +
 [stem]
 ++++
-g(x_{k+1}) = x_k - \frac{f(x_k)}{f'(x_k)}
+x_{k+1} = g(x_k) = x_k - \frac{f(x_k)}{f'(x_k)}
 ++++
 +
 1. Zvolíme počáteční odhad stem:[x_0].
@@ -91,7 +91,7 @@ Používá k odhadu kořene funkce stem:[f] sečny, resp. _finite difference_, k
 +
 [stem]
 ++++
-g(x_{k+1}) = x_k - \frac{f(x_k)(x_k - x_{k-1})}{f(x_k) - f(x_{k-1})}
+x_{k+1} = x_k - \frac{f(x_k)(x_k - x_{k-1})}{f(x_k) - f(x_{k-1})}
 ++++
 +
 image::./img/szp02_secant_method.png[width=400]
@@ -109,7 +109,7 @@ kde stem:[s] je největší index takový, že stem:[f(x_k)f(x_s) < 0]. (mají r
 image::./img/szp02_regula_falsi.png[width=400]
 
 Metoda Binary search::
-Prvotní interval stem:[(x_0, x_1)] musí obsahovat kořen funkce stem:[f], tj. stem:[x_0] a stem:[x_1] mají různé znaménka. V každém kroku se rozdělí interval na dvě poloviny a dál hledáme v polovině která obsahuje kořen funkce. Metoda _regula falsi_ se pokouší o rychlejší kovergenci sofistikovanějším dělením intervalu.
+Prvotní interval stem:[(x_0, x_1)] musí obsahovat kořen funkce stem:[f], tj. stem:[f(x_0)] a stem:[f(x_1)] mají různá znaménka. V každém kroku se rozdělí interval na dvě poloviny a dál hledáme v polovině která obsahuje kořen funkce. Metoda _regula falsi_ se pokouší o rychlejší kovergenci sofistikovanějším dělením intervalu.
 
 == Přímé metody pro řešení systému lineárních rovnic
 
@@ -192,7 +192,7 @@ Tedy absolutní hodnota prvku na diagonále je větší než součet absolutníc
 Analogicky se definuje sloupcová diagonální dominance.
 
 Konvergence Jacobiho metody::
-Jacobiho metoda konveguje pokud všechny následující podmínky:
+Jacobiho metoda konverguje, pokud platí alespoň jedna z následujících podmínek:
 +
 --
 1. Nechť stem:[T_j = I - D^{-1} A] je matice iterace Jacobiho metody. Pak Jacobiho metoda konverguje, pokud:
@@ -225,14 +225,14 @@ Alternativně:
 ++++
 \begin{aligned}
 
-T_{gs} &= (D + L)^{-1} U = L_*^{-1} U \\
+T_{gs} &= -(D + L)^{-1} U = -L_*^{-1} U \\
 \mathbf{x}^{(k+1)} &= T_{gs} \mathbf{x}^{(k)} + g,\quad g = L_*^{-1} \mathbf{b}
 
 \end{aligned}
 ++++
 
 Konvergence Gaussovy-Seidelovy metody::
-Analogicky jako u Jacobiho metody, ale místo matice stem:[T_j] se použije matice stem:[T_{gs} = (D + L)^{-1} U].
+Analogicky jako u Jacobiho metody, ale místo matice stem:[T_j] se použije matice stem:[T_{gs} = -(D + L)^{-1} U].
 
 === Relaxační iterativní metody
 
@@ -241,8 +241,8 @@ Modifikace Gauss-Seidelovy metody. Využívá parametr stem:[\omega], který ur�
 [stem]
 ++++
 \begin{align*}
-    \mathbf{x}^{(k+1)} &= (D - \omega L)^{-1} [(1-\omega)D + \omega U]\mathbf{x}^{(k)} + \omega(D - \omega L)^{-1}\mathbf{b} \\
-    T_\omega &= (D - \omega L)^{-1} [(1-\omega)D + \omega U]
+    \mathbf{x}^{(k+1)} &= (D + \omega L)^{-1} [(1-\omega)D - \omega U]\mathbf{x}^{(k)} + \omega(D + \omega L)^{-1}\mathbf{b} \\
+    T_\omega &= (D + \omega L)^{-1} [(1-\omega)D - \omega U]
 \end{align*}
 ++++
 
@@ -306,7 +306,7 @@ Rozdělení matice stem:[A] na ortogonální matici stem:[Q] a horní trojúheln
 \begin{aligned}
 
 A \cdot x &= b \\
-A = QR \Rightarrow U \cdot x &= Q^T \cdot b \\
+A = QR \Rightarrow R \cdot x &= Q^T \cdot b \\
 
 \end{aligned}
 ++++
