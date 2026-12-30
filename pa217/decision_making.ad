@@ -20,7 +20,7 @@ Rozhodovací stromy jsou moc deterministické -> AI vypadá moc jednoduše. Tak�
 == State machines
 
 Describe the basic state machine using the example. Discuss properties of state machines.::
-Postavy mají nějaký _stav_, při přechodech mezi stavy provádí _akce_. Pokud jsou splněny podmínky pro přechod je přechod _triggered_. Pokud přejde po přechodu, pak je přechod _fired_. Přechod může mít entry a exit akce.
+Postavy mají nějaký _stav_, při přechodech mezi stavy provádí _akce_. Pokud jsou splněny podmínky pro přechod je přechod _triggered_. Pokud přejde po přechodu, pak je přechod _fired_. Stav může mít entry a exit akce.
 +
 * Jsou jednoduché.
 * Je pro ně notace.
@@ -74,7 +74,7 @@ Z HW. :D
 What is the difference between fuzzy sets and normal sets? What are fuzzification and defuzzification?::
 Do obyčejné množiny prvky buď patří, nebo nepatří. Do fuzzy množiny patří s nějakou "jistotou" z intervalu [0, 1]. Hodí se například v případech, kdy má být postava buď opatrná nebo odvážná -- intuitivně by tu mělo být dost prostoru mezi oběma.
 +
-* _Fuzzification_ -- překlad obyčejné příslušnosti (0 / 1) na fuzzy příslušnost ([0, 1]).
+* _Fuzzification_ -- překlad obyčejné (crisp) hodnoty na míru příslušnosti k fuzzy množinám ([0, 1]).
 * _Defuzzification_ -- opačný proces.
 
 Describe defuzzification using the highest membership, blending, and center of gravity.::
@@ -83,14 +83,14 @@ Describe defuzzification using the highest membership, blending, and center of g
 +
 [NOTE]
 ====
-stem:[v = \frac{0.2}{sum}v_\text{creep} + \frac{0.4}{sum}v_\text{walk} + \frac{0.2}{sum}v_\text{run}], kde
+stem:[v = \frac{0.2}{sum}v_\text{creep} + \frac{0.4}{sum}v_\text{walk} + \frac{0.7}{sum}v_\text{run}], kde
 stem:[sum = 0.2 + 0.4 + 0.7].
 ====
 * _Center of gravity_ -- seřízni funkci každého stavu na hodnotě, kterou prvek má, nanes je na jedny osy a spočítej těžiště plochy pod křivkou.
 
 What fuzzy set operators do you know and how do they work?::
 * `AND` -- průnik ploch funkcí -- stem:[\min(m_A, m_B)].
-* `OR` -- sjednocení ploch funkcí -- stem:[\max(m_A, m_b)].
+* `OR` -- sjednocení ploch funkcí -- stem:[\max(m_A, m_B)].
 * `NOT` -- inverze -- stem:[1 - m_A].
 
 What is the fuzzy rule? Can you describe fuzzy rule inference?::
