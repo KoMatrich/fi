@@ -35,7 +35,7 @@ Změna pozice. Vektor stem:[(x, z)] nebo stem:[(x, y, z)].
 Změna orientace. Desetinné číslo v radiánech za sekundu, znaménko určuje směr otáčení.
 
 Agent::
-Postava / objekt / entita vykonávájí pohyb a činící rozhodnutí.
+Postava / objekt / entita vykonávající pohyb a činící rozhodnutí.
 
 === Kinematický pohyb
 
@@ -82,7 +82,7 @@ Postavy mění rychlost a zatáčí podle fyzikálních zákonů. Oproti kinemat
 Jednoduché algoritmy pro pohyb. Jsou škálovatelné a předvídatelné, ale mají problém s lokálními pastmi (zaseknou se a neví, jak ven). Základními algoritmy jsou:
 
 Seek::
-Přímočárý... doslova. Najde vektor mířící k cíli a aplikuje je jej jako steering.
+Přímočarý... doslova. Najde vektor mířící k cíli a aplikuje jej jako steering.
 +
 .Seek schematic <<steering>>
 image::./img/vph06_seek.jpg[Seek schematic, 300]
@@ -171,7 +171,7 @@ Vážený / weighted graf::
 Hrany mají cenu / váhu.
 
 Breadth-first search / prohledávání do šířky (BFS)::
-Prouzkoumává nejprve uzly v okolí počátečního uzlu, pak teprve uzly v okolí těchto uzlů, atd.
+Prozkoumává nejprve uzly v okolí počátečního uzlu, pak teprve uzly v okolí těchto uzlů, atd.
 
 Depth-first search / prohledávání do hloubky (DFS)::
 Prozkoumej jednoho souseda, pak jeho souseda, pak souseda toho souseda atd. dokud jsi tak hluboko, že nemáš kam jít. Pak se teprve vynoř o úroveň výš a zkus prozkoumat jiného souseda.
@@ -186,7 +186,7 @@ Podobný BFS, ale snaží se najít nejkratší cestu, ne nutně prozkoumat cel�
 
 === A* algoritmus
 
-Podobný Dijkstrovu algoritmu, ale navíc se snaží odhadnout, který směr je nejlepší. Používá heuristiku stem:[h] pro výběr dalšího uzlu k prozkoumání. Kombinuje Dijsktrův algoritmus s greedy best-first hledáním. <<astar>>
+Podobný Dijkstrovu algoritmu, ale navíc se snaží odhadnout, který směr je nejlepší. Používá heuristiku stem:[h] pro výběr dalšího uzlu k prozkoumání. Kombinuje Dijkstrův algoritmus s greedy best-first hledáním. <<astar>>
 
 .A* algoritmus <<astar>>
 image::./img/vph06_astar.png[width=100%]
@@ -248,7 +248,7 @@ List<Node> ReconstructPath(Node goal) {
     var path = new List<Node> { goal };
     var current = goal;
     while (current.CameFrom is not null) {
-        current = current.CameFrom
+        current = current.CameFrom;
         path.Add(current);
     }
     path.Reverse();
@@ -258,7 +258,7 @@ List<Node> ReconstructPath(Node goal) {
 
 Datové struktury pro A*::
 --
-A* vyžaduje priority queue, která umí rychle vybírat prvek s nejnižší prioritou. Nejjednodušší je implementovat ji pomocí binární haldy. Pokud je však prohledávání na velmi velkém grafu (millions of nodes), lze pro urychlení použít například Bucketed Priority Queue (PBQ). Ta rozdělí uzly do bucketů podle jejich priority - buckety jsou seřazené, ale jejich obsah ne. Pro velký počet uzlů může být PBQ rychlejší díky menšímu počtu operací s pamětí.
+A* vyžaduje priority queue, která umí rychle vybírat prvek s nejnižší prioritou. Nejjednodušší je implementovat ji pomocí binární haldy. Pokud je však prohledávání na velmi velkém grafu (millions of nodes), lze pro urychlení použít například Bucketed Priority Queue (BPQ). Ta rozdělí uzly do bucketů podle jejich priority - buckety jsou seřazené, ale jejich obsah ne. Pro velký počet uzlů může být BPQ rychlejší díky menšímu počtu operací s pamětí.
 --
 
 Volba heuristiky::
@@ -363,7 +363,7 @@ Agenti obvykle musí činit rozhodnutí ohledně toho, co budou dělat dál: za�
 
 === Decision trees / rozhodovací stromy
 
-Rozhodnutí jsou reprezentována jako strom. Vniřní uzly jsou podmínky, listy jsou akce, hrany reprezentují možnosti. Rozhodovací proces začíná u kořene a postupuje dolů stromem, dokud nenarazí na list -- ta akce se následně provede.
+Rozhodnutí jsou reprezentována jako strom. Vnitřní uzly jsou podmínky, listy jsou akce, hrany reprezentují možnosti. Rozhodovací proces začíná u kořene a postupuje dolů stromem, dokud nenarazí na list -- ta akce se následně provede.
 
 .Průchod rozhodovacím stromem <<ai-for-games>>
 image::./img/vph06_decision_trees.png[width=500]
@@ -390,7 +390,7 @@ image::./img/vph06_decision_tree_state_machine.png[width=500]
 === Behavior trees / stromy chování
 
 --
-* Návrhový vzor používáný v herním vývoji.
+* Návrhový vzor používaný v herním vývoji.
 * Je orientovaný na _úkoly_ (tasks) spíš než na _stav_ (state).
 * Kombinuje množství jiných technik.
 * Dá se vyrobit modulárně a znovupoužitelně.
@@ -413,7 +413,7 @@ Vnitřní uzly::
 --
 * _Sequences_ (sekvence) stem:[\to]: vykonávají své potomky po řadě, dokud _první_ *neselže*. Uspěje jen pokud uspějí všichni. Je to takový `AND`.
 * _Selectors_ (selektory) stem:[?]: vykonávají své potomky po řadě, dokud _první_ není *úspěšný*. Selže, pokud neuspěje žádný. Je to takový `OR`.
-* _Parallel sequence/selector_ stem:[\rightrightarrows] / stem:[???]: pouští všechny potomky najednou. Vyhodnocení zůstavá stejné.
+* _Parallel sequence/selector_ stem:[\rightrightarrows] / stem:[???]: pouští všechny potomky najednou. Vyhodnocení zůstává stejné.
 --
 
 Decorator / dekorátor::
@@ -427,7 +427,7 @@ Rozhodují, jestli akci provedou nebo ne, případně až po nějakém čase či
 Charakter má své cíle a snaží se jich dosáhnout za pomoci mnoha různých akcí.
 
 * Množina cílů, každý cíl má různou prioritu.
-* Množina akcí závyslích na stavu světa (např. podle oběktů v okolí).
+* Množina akcí závislých na stavu světa (např. podle objektů v okolí).
 ** Akce mohou být atomické (např. sněz jídlo) nebo složené (např. jdi do supermarketu, kup jídlo, vrať se domů, sněz jídlo).
 ** Provedené akce ovlivňují cíle (např. když sníme jídlo, změní se priorita cíle "sníst jídlo" na 0).
 * Vybrání nejlepší akce není tak jednoduché.
@@ -457,7 +457,7 @@ Context sensitive locations / závislost na kontextu::
 Tactical locations mohou záviset na kontextu, třeba pozici protihráčů a jejich chování. Závislost na kontextu je implementována tak, že hodnota waypointu je předpočítána pro několik různých situací, či dodatečnou prací (např. ray castem) za běhu hry.
 
 Cover points::
-Místa, kde se agent může schovat před nepřítelem. Kvalita je závyslá na množství a směru krytí a aktuální pozici nepřítele.
+Místa, kde se agent může schovat před nepřítelem. Kvalita je závislá na množství a směru krytí a aktuální pozici nepřítele.
 
 Visibility points::
 Místa s dobrým výhledem na důležité body v levelu. Visibility point může být zároveň i cover point, ale ne vždy.
@@ -480,10 +480,10 @@ Influence maps::
 image::./img/vph06_influence_maps.png[width=500]
 
 Terrain analyses::
-Podobné waypointům ale pro vnější prostředí. Popisují, jak težké je daným terénem projít, jaká je na něm viditelnost, cover, možnost útect, potenciál ke snipení, atd.
+Podobné waypointům ale pro vnější prostředí. Popisují, jak těžké je daným terénem projít, jaká je na něm viditelnost, cover, možnost utéct, potenciál ke snipení, atd.
 
 Frag-map::
-Mapa, která obsahuje hodnoty zabití - pokud agent dostane hit, hodnota klesne, pokud zasáhne nepřítele hodnota stoupne. Dá se předpočátat offline při testování a poté adaptovat za běhu hry.
+Mapa, která obsahuje hodnoty zabití - pokud agent dostane hit, hodnota klesne, pokud zasáhne nepřítele hodnota stoupne. Dá se předpočítat offline při testování a poté adaptovat za běhu hry.
 
 Multi-layer analyses::
 Informace v taktických analýzách lze rozdělit do tří kategorií:
@@ -520,7 +520,7 @@ Možné řešení:
 Typicky turn-based hry pro dva hráče, často s perfektní informací.
 
 Perfect information::
-Od začátku hry jsou známe všechny možnosti a jejich následky.
+Od začátku hry jsou známy všechny možnosti a jejich následky.
 
 Imperfect information::
 Některé informace jsou skryté nebo náhodné, např. karty v ruce, hod kostkou.
@@ -548,7 +548,7 @@ Projdi strom a vyber nejlepší možný tah pro nás s ohledem na to, že soupe�
 
 * Vybíráme nejlepší pozici pro nás - výběr maximální hodnoty.
 * Oponent vybírá nejhorší pozici pro nás - výběr minimální hodnoty.
-* Výběr se opakuje až do listu stromu - koncový stav s danou hodnotou. V případě, že nejsme schopní z časových důvodů prohledat celý strom, můžeme použít heuristiku pro ohodnocení nody (třeba počet a ohodnocení bílích figurek - černých figurek).
+* Výběr se opakuje až do listu stromu - koncový stav s danou hodnotou. V případě, že nejsme schopní z časových důvodů prohledat celý strom, můžeme použít heuristiku pro ohodnocení nody (třeba počet a ohodnocení bílých figurek - černých figurek).
 
 Alpha-beta pruning::
 Stromy pro hry jsou obvykle příliš velké na to, aby se daly prohledat celé (tic-tac-toe až 9! průběhů hry, šachy > 10^40 stavů). Zároveň ale nepotřebujeme prohledávat části, u kterých víme, že se určitě nestanou. Např. pokud najdeme v maxovi větev s hodnotou 5, nemusíme prohledávat podstrom mina, o kterém víme, že vybere menší hodnotu než 3. Této optimalizaci se říká _alpha-beta pruning_.
