@@ -10,7 +10,7 @@ Strojové učení a rozpoznávání vzorů: problém klasifikace a regrese, shlu
 _PV021_
 ====
 
-TIP: Velkou část zpracování téhle otázky jsem ukradl link:/fi/pv021/[sám sobě].
+TIP: Velkou část zpracování téhle otázky jsem ukradl link:/pv021/[sám sobě].
 
 == Strojové učení a rozpoznávání vzorů
 
@@ -41,7 +41,7 @@ Problém odhadu hodnoty nějaké proměnné na základě znalosti jiných promě
 Například při _lineární regresi_ se snažíme data napasovat na přímku -- najít její offset a směrnici. Při _logistické regresi_ chceme to samé ale místo přímky máme logistic sigmoid. A tak dále. <<pv021>>
 
 Shluková analýza / cluster analysis::
-Vicedimenzionální problém rozdělení vstupních dat do skupin (shluků) tak, aby data v jednom shluku byla _podobnější_ sobě než datům v jiných shlucích. <<clustering>>
+Vícedimenzionální problém rozdělení vstupních dat do skupin (shluků) tak, aby data v jednom shluku byla _podobnější_ sobě než datům v jiných shlucích. <<clustering>>
 +
 Souvisejícím problémem je vyjádření toho, že jsou si data v nějakém smyslu _podobná_.
 
@@ -64,7 +64,7 @@ Typ neuronové sítě je dán její architekturou (způsobem zapojení), aktivit
 Architektura::
 Neuron může být _input_, _output_ nebo _hidden_. Může být dokonce input i output najednou. Hidden je, právě když není input ani output.
 +
-Síť být cyklická -- _recurrent_ -- nebo acyklická -- _feed-forward_.
+Síť může být cyklická -- _recurrent_ -- nebo acyklická -- _feed-forward_.
 
 Stav sítě::
 Vektor výstupů všech neuronů sítě (nejen output).
@@ -111,7 +111,7 @@ Perceptron -- jeden neuron::
 
 * Hrubá matematická aproximace biologického neuronu.
 * Binární klasifikátor -- rozlišuje jestli vstup patří nebo nepatří do nějaké jedné kategorie.<<pv021>>
-* Linerání klasifikátor -- jeho funkce kombinuje vstupy lineárně.
+* Lineární klasifikátor -- jeho funkce kombinuje vstupy lineárně.
 
 image::./img/szp06_perceptron.png[width=400]
 
@@ -121,9 +121,9 @@ image::./img/szp06_perceptron.png[width=400]
 * stem:[y] -- výstup
 * stem:[y = \sigma(\xi)] -- aktivační funkce udávající výstup
 * bias -- udává "jak těžké" je pro neuron se aktivovat (čím vyšší číslo, tím těžší je pro neuron vydat nenulový výstup)
-* stem:[x_0] -- pro snažší implementaci se závádí dodatečný vstup, který má vždy hodnotu 1 a váhu rovnu -bias
+* stem:[x_0] -- pro snazší implementaci se zavádí dodatečný vstup, který má vždy hodnotu 1 a váhu rovnu -bias
 
-NOTE: Vnitřní potenciál funguje jako nadrovina (čára při 2D, rovina při 3D, nepředstavitelný mostrum ve vyšších dimenzí), která rozděluje prostor vstupů na část, kde je stem:[\xi < 0] a kde stem:[\xi > 0].
+NOTE: Vnitřní potenciál funguje jako nadrovina (čára při 2D, rovina při 3D, nepředstavitelné monstrum ve vyšších dimenzích), která rozděluje prostor vstupů na část, kde je stem:[\xi < 0] a kde stem:[\xi > 0].
 
 --
 
@@ -149,7 +149,7 @@ Kde:
 * stem:[x_0 = 1] -- hodnota formálního jednotkového vstupu (kvůli biasům)
 * stem:[w_{j,i}] -- váha spojení *z* neuronu stem:[i] *do* neuronu stem:[j] (dst <- src)
 * stem:[w_{j,0} = -b_j] -- bias -- váha z formální jednotky do neuronu stem:[j]
-* stem:[j_{\leftarrow}] -- množina neuronů stem:[i], jenž mají spojení *do* stem:[j] (j <- i)
+* stem:[j_{\leftarrow}] -- množina neuronů stem:[i], jež mají spojení *do* stem:[j] (j <- i)
 * stem:[j^{\rightarrow}] -- množina neuronů stem:[i], do nichž vede spojení *z* stem:[j] (j -> i)
 
 --
@@ -157,7 +157,7 @@ Kde:
 === Aktivita
 
 Pravidlo pro výběr neuronů při výpočtu::
-V i-tému kroku vezmi i-tou vrstvu.
+V i-tém kroku vezmi i-tou vrstvu.
 
 Vnitřní potenciál neuronu stem:[j]::
 stem:[\xi_j = \sum_{i \in j_{\leftarrow}} w_{ji}y_i]
@@ -169,7 +169,7 @@ Stav nevstupního neuronu stem:[j]::
 stem:[y_j = \sigma_j(\xi_j)] resp. stem:[y_j(\vec{w}, \vec{x})]
 
 Logistic sigmoid::
-Většina aktivačních funkcí vychází s funkce _sigmoid_. (Jsou _sigmoidní_, vypadají trochu jako písmeno `S`). Přidávají do výpočtu nelinearitu, která je potřeba, aby NN mohla modelovat libovolné funkce. Zároveň je podobná klasickému thresholdu, ale je "vyhlazená".
+Většina aktivačních funkcí vychází z funkce _sigmoid_. (Jsou _sigmoidní_, vypadají trochu jako písmeno `S`). Přidávají do výpočtu nelinearitu, která je potřeba, aby NN mohla modelovat libovolné funkce. Zároveň je podobná klasickému thresholdu, ale je "vyhlazená".
 +
 [stem]
 ++++
@@ -187,7 +187,7 @@ IMPORTANT: Pro likelihood viz otázka link:../statistika/[Statistika].
 Neuronka je model, kde váhy neuronů jsou parametry. Při učení neuronek je naším cílem maximalizovat likelihood, jakožto míru toho, že naše síť sedí na "naměřená data", training set stem:[\cal T]. Tomuhle přístupu se říká _maximum likelihood principle_.
 
 Training set stem:[\cal T]::
-je množina stem:[p] samplů, kde stem:[\vec{x} \in \Reals^{|X|}] jsou vstupní vektory a stem:[\vec{d} \in \Reals^{|Y|}] jejich očekáváné výstupy.
+je množina stem:[p] samplů, kde stem:[\vec{x} \in \Reals^{|X|}] jsou vstupní vektory a stem:[\vec{d} \in \Reals^{|Y|}] jejich očekávané výstupy.
 +
 [stem]
 ++++
@@ -195,7 +195,7 @@ je množina stem:[p] samplů, kde stem:[\vec{x} \in \Reals^{|X|}] jsou vstupní 
 ++++
 
 Ztrátové funkce / loss function / error function::
-Popisuje způsob, jakým je při tréninku výstup z NN porovnán s očekáváným výstupem.
+Popisuje způsob, jakým je při tréninku výstup z NN porovnán s očekávaným výstupem.
 +
 Její volba závisí na tom, co NN modeluje. Např. volíme:
 +
@@ -229,7 +229,7 @@ E(\vec{w}) = -\frac{1}{p} \sum_{k=1}^p \sum_{j \in Y} d_{kj} \ln(y_j)
 --
 
 Gradient descent::
-Algoritmus počítající, jak se mají vahy neuronů upravit, aby se zmenšila ztráta. Vychází z gradientu ztrátové funkce.
+Algoritmus počítající, jak se mají váhy neuronů upravit, aby se zmenšila ztráta. Vychází z gradientu ztrátové funkce.
 +
 [stem]
 ++++
@@ -245,7 +245,7 @@ Sample nebereš po jednom ale po malých randomizovaných várkách -- minibatch
 ++++
 
 Backpropagation / zpětná propagace::
-Technika, kdy se v průběhu _gradient descent_ ztráta způsobená konkrétním neuronem dedukuje na zákládě jeho příspěvku k výsledku. Algoritmus tak postupuje od output vrstvy směrem k input vrstvě.
+Technika, kdy se v průběhu _gradient descent_ ztráta způsobená konkrétním neuronem dedukuje na základě jeho příspěvku k výsledku. Algoritmus tak postupuje od output vrstvy směrem k input vrstvě.
 
 Learning rate stem:[\varepsilon]::
 Hyperparametr stem:[0 < \varepsilon \le 1] ovlivňující rychlost učení. Může záviset na iteraci stem:[t], pak je to funkce stem:[\varepsilon(t)].
@@ -301,7 +301,7 @@ WARNING: V případě, že stem:[E] není squared error, následující výpoče
 2. forward pass -- vyhodnoť NN pro sample stem:[k] (t.j. stem:[y_j(\vec{w}, \vec{x_k})] pro všechny stem:[j \in Z])
 3. backward pass -- od konce pro každou vrstvu spočítej stem:[\frac{\partial E_k}{\partial y_j}]
   a. pokud stem:[j \in Y], pak stem:[\frac{\partial E_k}{\partial y_j} = y_j - d_{kj}]
-  b. pokud stem:[j \in Z \setminus Y \cup X ], a stem:[j] je v stem:[l]-té vrstvě, pak
+  b. pokud stem:[j \in Z \setminus (Y \cup X)], a stem:[j] je v stem:[l]-té vrstvě, pak
      stem:[\frac{\partial E_k}{\partial y_j} = \sum_{r \in j^{\rightarrow}} \frac{\partial E_k}{\partial y_r} \cdot \sigma'_r(\xi_r) \cdot w_{rj}]
 4. weight update -- pro všechna stem:[w_{ji}] spočítej
    stem:[\frac{\partial E_k}{\partial w_{ji}} := \frac{\partial E_k}{\partial y_j} \cdot \sigma'_j(\xi_j) \cdot y_i]
@@ -390,7 +390,7 @@ w_{ij} = \frac{1}{n} \sum_{\mu=1}^n \epsilon_i^\mu \epsilon_j^\mu
 
 == Konvoluční sítě
 
-Neuronové sítě uzpůsobené ke zpracování obrazu. Místo násobení matic používají alespoň v jedné vrstvě konvoluci. Konvoluční sítě mají dva nové typy vrstev: _konvoluční_ a _pooling_, ale jinak se od klasických MLP moc neliší. Aktivace a trénink zůstavají v podstatě stejné. <<cnn>>
+Neuronové sítě uzpůsobené ke zpracování obrazu. Místo násobení matic používají alespoň v jedné vrstvě konvoluci. Konvoluční sítě mají dva nové typy vrstev: _konvoluční_ a _pooling_, ale jinak se od klasických MLP moc neliší. Aktivace a trénink zůstávají v podstatě stejné. <<cnn>>
 
 IMPORTANT: Pro konvoluci viz otázka link:../zpracovani-rastroveho-obrazu/[Zpracování rastrového obrazu].
 
@@ -412,7 +412,7 @@ Nemají váhy. Slouží ke snížení počtu parametrů. Každý neuron počít�
 Backpropagation::
 +
 --
-Algoritmus je potřeba trochu poupravit, aby podporovat konvoluční a pooling vrstvy.
+Algoritmus je potřeba trochu poupravit, aby podporoval konvoluční a pooling vrstvy.
 
 U konvolučních vrstev nestačí pro každou váhu stem:[w_{ji}] spočítat stem:[\frac{\partial E_k}{\partial w_{ji}}], protože pro každou váhu existuje víc než jeden výstup stem:[y_j]. Tedy:
 
@@ -440,7 +440,7 @@ Pokud stem:[j \in Z \setminus Y] a stem:[j^{\rightarrow}] je max-pooling, pak st
 
 == Rekurentní sítě
 
-Neuronové sítě, jejichž architektura obsahuje cykly. Tedy výstup v jednom bodě v čase sítě přispívá k výstup v budoucnosti. Jinými slovy, je to neuronka s pamětí. _Recurrent neural networks_ (RNN) konkrétně jsou MLP _minimálně_ rozšířené tak, aby měly paměť. <<rnn>>
+Neuronové sítě, jejichž architektura obsahuje cykly. Tedy výstup v jednom bodě v čase sítě přispívá k výstupu v budoucnosti. Jinými slovy, je to neuronka s pamětí. _Recurrent neural networks_ (RNN) konkrétně jsou MLP _minimálně_ rozšířené tak, aby měly paměť. <<rnn>>
 
 [IMPORTANT]
 --
@@ -465,7 +465,7 @@ V čase stem:[t]:
 +
 * stem:[\vec{x_t} = (x_{t, 1}, x_{t, 2}, ..., x_{t, M})] je vstupní vektor předávaný stem:[M] vstupním neuronům,
 * stem:[\vec{h_t} = (h_{t, 1}, h_{t, 2}, ..., h_{t, H})] je vektor hodnot stem:[H] skrytých neuronů,
-* stem:[\vec{y_t} = (y_{t, 1}, y_{t, 2}, ..., y_{y, N})] je výstupní vektor stem:[N] neuronů,
+* stem:[\vec{y_t} = (y_{t, 1}, y_{t, 2}, ..., y_{t, N})] je výstupní vektor stem:[N] neuronů,
 * stem:[U_{j, i}] je váha mezi inputem stem:[i] a hiddenem stem:[j],
 * stem:[W_{j', i'}] je váha mezi hiddenem stem:[i'] a hiddenem stem:[j'],
 * stem:[V_{j'', i''}] je váha mezi hiddenem stem:[i''] a outputem stem:[j''].
@@ -505,7 +505,7 @@ Squared error samplu stem:[(\bold{x}, \bold{d})]:
 E_{(\bold{x}, \bold{d})} = \sum_{t=1}^T \sum_{k=1}^N \frac{1}{2} (y_{tk} - d_{tk})^2
 ++++
 
-Gradient descent je podobný. Na začátku jsou všechny váhy inicalizovány poblíž 0 a pak iterativně přepočítávány:
+Gradient descent je podobný. Na začátku jsou všechny váhy inicializovány poblíž 0 a pak iterativně přepočítávány:
 
 [stem]
 ++++
@@ -555,7 +555,7 @@ Za předpokladu squared error je backpropagation:
 TIP: Pokud stem:[\textcolor{red}{\sigma' \cdot W_{k'k}} \not\approx 1], pak gradient buď vybouchne nebo se ztratí.
 
 Long Short-Term Memory (LSTM)::
-LSTM řeší problém s vanishing a exploding gradientem, kterým RNN. V RNN je stem:[\sigma] typicky stem:[\tanh]. V LSTM obsahuje jeden hidden neuron vlastně čtyři "podvrstvy", které mimo jiné umožňují část paměti zapomenout:
+LSTM řeší problém s vanishing a exploding gradientem, kterým trpí RNN. V RNN je stem:[\sigma] typicky stem:[\tanh]. V LSTM obsahuje jeden hidden neuron vlastně čtyři "podvrstvy", které mimo jiné umožňují část paměti zapomenout:
 +
 image::./img/szp06_lstm.png[width=100%]
 
@@ -610,5 +610,5 @@ Po skončení learningu obsahují vahy Kohenenových neuronů informaci o shluc�
 * [[[cnn, 9]]] https://en.wikipedia.org/wiki/Convolutional_neural_network[Wikipedia: Convolutional neural network]
 * [[[rnn, 10]]] https://en.wikipedia.org/wiki/Recurrent_neural_network[Wikipedia: Recurrent neural network]
 * [[[som, 11]]] https://en.wikipedia.org/wiki/Self-organizing_map[Wikipedia: Self-organizing map]
-* [[[som-tutorial, 12]]] https://sites.pitt.edu/~is2470pb/Spring05/FinalProjects/Group1a/tutorial/som.html[Self-Organizing Maps: Tutorial]
+* [[[som-tutorial, 12]]] https://web.archive.org/web/20231205190527/https://sites.pitt.edu/~is2470pb/Spring05/FinalProjects/Group1a/tutorial/som.html[Self-Organizing Maps: Tutorial]
 * [[[som-sdl, 13]]] http://www.lohninger.com/helpcsuite/kohonen_network_-_background_information.htm[SDL Component Suite: Kohonen Network]
