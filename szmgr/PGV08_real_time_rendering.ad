@@ -234,7 +234,7 @@ Renderuje scénu z pohledu světla, ale ukládá si do textury jen hloubku. Při
 +
 image::./img/vph01_shadow_maps.png[width=500rem]
 +
-IMPORTANT: Shadow mapám se důkladně věnuje otázka link:../renderovani-s-vyuzitim-gpu/[Renderování s využitím GPU]
+IMPORTANT: Shadow mapám se důkladně věnuje otázka link:../vykreslovani-s-vyuzitim-gpu/[Vykreslování s využitím GPU]
 
 Shadow volumes::
 Počítá stíny ve 3D. Shadow volume explicitně popisuje objem prostoru ve stínu nějakého polygonu.
