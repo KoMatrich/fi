@@ -16,10 +16,10 @@ Implementujte v Matlabu vlastní funkci realizující hysterézní prahování:
 [source, matlab]
 ----
 % dipimage required
-[vystup] = function hystThreshold(vstup, nizkyPrah, vysokyPrah)
+function [vystup] = hystThreshold(vstup, nizkyPrah, vysokyPrah)
     low = vstup>nizkyPrah;
     high = vstup>vysokyPrah;
-    vystup = reconstruction(nizkyPrah, vysokyPrah);
+    vystup = reconstruction(high, low);
 end
 ----
 
@@ -27,7 +27,7 @@ end
 Nadefinujte morfologickou operaci "black top-hat" a uveďte příklad jejího použití.
 
 Black Top-Hat::
-Rozdíl vstupního obrazu a jeho uzavření. Používá se k extrahování černých detailů, srovnání bílého pozadí, atd.
+Rozdíl uzavření a vstupního obrazu. Používá se k extrahování černých detailů, srovnání bílého pozadí, atd.
 
 Uzavření::
 Snaha o obnovu po dilataci. Takže eroze po dilataci.

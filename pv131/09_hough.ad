@@ -6,8 +6,8 @@ do bodu stem:[[2a, 2a\]] a osově orientovaného. Popište, jak vypadá obsah ak
 Houghovy transformace. Určete zejména počet a souřadnice význačných bodů.
 
 Houghova transformace::
-Detekuje tvary zadané rovnicí stem:[f(x, a) = 0], kde stem:[x] je pozice a stem:[a] jsou parametry v
-obrázku.
+Detekuje tvary zadané rovnicí stem:[f(x, a) = 0], kde stem:[x] je pozice v
+obrázku a stem:[a] jsou parametry.
 +
 U přímek to funguje zhruba tak, že máme 2D pole, kterému říkáme akumulátor, kde jedna dimenze je stem:[\rho], vzdálenost
 přímky od počátku, a druhá je stem:[\theta], úhel, který svírá osa x s kolmicí od počátku k přímce. Velikost tohohle
@@ -38,7 +38,7 @@ stem:[\rho = x cos \theta + y sin \theta] s následujícím vzorkováním akumul
 stem:[\theta].
 
 Nejzažší bod od počátku, kde lze se přímku detekovat je stem:[[M-1, N-1\]] tedy velikost akumulátoru v dimenzi
-stem:[\rho] je stem:[\sqrt{(M-1)^2 * (N-1)^2}].
+stem:[\rho] je stem:[\sqrt{(M-1)^2 + (N-1)^2}].
 
 [.question]
 Uvažujme, že máme zavedenu diskrétní eliptickou HT. Určete dimenzi akumulátoru.

@@ -29,7 +29,7 @@ Založeno na myšlence difúze z fyziky.
 +
 [stem]
 ++++
-\partial_t u = \text{div}(g * \nabla u) = g * \text{div} (\nabla u)
+\partial_t u = \text{div}(g * \nabla u)
 ++++
 +
 Pokud g je konstanta, pak se jedná o lineární difúzi.
