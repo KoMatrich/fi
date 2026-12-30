@@ -8,7 +8,7 @@ Když chceš z data něco odvodit, musíš je modelovat. Jak ale zvolit parametr
 == Parameter estimation
 
 Parameter estimation::
-Když se snažíš vymyslet, jaké asi hodnoty mají parametery té které distribuce mít, aby co nejlíp pasovala na tvoje samply.
+Když se snažíš vymyslet, jaké asi hodnoty mají parametry té které distribuce mít, aby co nejlíp pasovala na tvoje samply.
 
 Point estimate::
 Počítáš jeden konkrétní nejlepší odhad -- jedno číslo. Jak? Třeba pomocí _Maximum likelihood estimate_ nebo _Method of moments_.
@@ -26,7 +26,7 @@ Maximum likelihood estimate (MLE)::
 Takové stem:[\hat{\theta}], že stem:[\hat{\theta} = \argmax_{\theta \in \Theta}L(\theta)].
 
 Method of moments::
-Alternativa k maximum likelihood. Víš jak chceš, aby stem:[\mu(\theta) = \overline{X}]? Tak si vyrobil tolik takových rovnic, kolik máš parametrů modelu v stem:[\theta] a vyřeš soustavu rovnic:
+Alternativa k maximum likelihood. Víš jak chceš, aby stem:[\mu(\theta) = \overline{X}]? Tak si vyrob tolik takových rovnic, kolik máš parametrů modelu v stem:[\theta] a vyřeš soustavu rovnic:
 +
 [stem]
 ++++
@@ -43,8 +43,8 @@ NOTE: Pokud ti některé rovnice vyjdou lineárně závislé, přihoď další!
 Confidence interval::
 Když ti jedno číslo nestačí a chceš interval, do kterého odhad spadá s nějakou mírou jistoty.
 
-Confidence level stem:[\alpha]::
-Confidence interval má confidence level stem:[\alpha], pro který byl spočítán. Pokud stem:[\alpha = 0.05], pak 95% intervalů, které pro stem:[\alpha] můžeš spočítat, obsahují opravdovou hledanou hodnotu.
+Confidence level stem:[1 - \alpha]::
+Confidence interval má confidence level stem:[1 - \alpha], pro který byl spočítán. Pokud stem:[\alpha = 0.05], pak 95% intervalů, které pro stem:[\alpha] můžeš spočítat, obsahují opravdovou hledanou hodnotu.
 
 One-sided confidence interval::
 * stem:[\lbrack L(X_1, ..., X_n), \infty)], kde stem:[P(L(X_1, ..., X_n) \le \theta) = 1 - \alpha], nebo
@@ -115,22 +115,22 @@ Alternative hypothesis stem:[H_1]::
 Parametr spadá do nějakého intervalu hodnot. stem:[H_0] a stem:[H_1] se vždy vzájemně vylučují.
 
 Metafora se soudem::
-Podobně jako u soudu tu platí presumpce nevinný. Předpokládáme, že stem:[H_0] je _pravda_, dokud nedokážeme opak. Nicméně, pokud se nám nepodaří vyvrátit stem:[H_0], tak nevíme jestli stem:[H_0] nebo stem:[H_1] platí.
+Podobně jako u soudu tu platí presumpce neviny. Předpokládáme, že stem:[H_0] je _pravda_, dokud nedokážeme opak. Nicméně, pokud se nám nepodaří vyvrátit stem:[H_0], tak nevíme jestli stem:[H_0] nebo stem:[H_1] platí.
 
 Type I error::
 Když zavrhneš stem:[H_0], ačkoli je pravdivá.
 
-Type II errror::
+Type II error::
 Když nezavrhneš stem:[H_0], ačkoli stem:[H_1] je pravdivá.
 
 stem:[p]-value::
-Pravděpodobnost, že došlo k chybě typu I -- zavrhnuli jsme stem:[H_0], ačkoli platí.
+Pravděpodobnost, že za předpokladu platnosti stem:[H_0] vyjde testová statistika stem:[T] alespoň tak extrémní jako naše naměřená hodnota stem:[t].
 +
 stem:[
-    p = P(\text{type I error}) = P(\text{we reject } H_0 \;|\; H_0)
+    p = P(T \text{ je alespoň tak extrémní jako } t \;|\; H_0)
 ]
 +
-Pokud stem:[p]-value vyjde menší než significance level stem:[\alpha], pak pravděpodobnost, že došlo k chybě typu I je dostatečně malá na to, abychom mohli tvrdit, že zavrhujeme stem:[H_0], protože stem:[H_0] neplatí, a tedy akceptujeme stem:[H_1].
+Pokud stem:[p]-value vyjde menší než significance level stem:[\alpha] (pravděpodobnost chyby typu I, kterou jsme ochotní tolerovat), pak jsou naše data za platnosti stem:[H_0] dost nepravděpodobná na to, abychom zavrhli stem:[H_0] ve prospěch stem:[H_1].
 
 --
 * Exact test
