@@ -59,7 +59,8 @@ void Update(float deltaTime)
 {
     Position += Velocity * deltaTime;
     Orientation = (Orientation + (AngularVelocity * deltaTime))
-        % (2 * Math.PI);
+        % (2 * MathF.PI);
+    if (Orientation < 0) Orientation += 2 * MathF.PI; // % keeps the sign
     // Velocity a AngularVelocity nastavuje přímo algoritmus pohybu (bez zrychlení).
 }
 ----
@@ -195,17 +196,17 @@ image::./img/vph06_astar.png[width=100%]
 ----
 record Node
 {
-    Vector3 Position;
-    List<Node> Neighbors = new();
+    public Vector3 Position;
+    public List<Node> Neighbors = new();
     
     // NB: We keep both scores because the heuristic is not guaranteed to be consistent.
-    float GScore = float.PositiveInfinity; // Distance from start
-    float FScore = float.PositiveInfinity; // Distance from start + heuristic
-    Node? CameFrom = null;
+    public float GScore = float.PositiveInfinity; // Distance from start
+    public float FScore = float.PositiveInfinity; // Distance from start + heuristic
+    public Node? CameFrom = null;
 }
 
 // NB: Assumes all nodes are initialized as above.
-List<Node> AStar(Node start, Node goal) {
+List<Node>? AStar(Node start, Node goal) {
     var toVisit = new PriorityQueue<Node, float>();
     start.GScore = 0;
     start.FScore = 0;
@@ -234,9 +235,13 @@ List<Node> AStar(Node start, Node goal) {
     return null;
 }
 
+float Distance(Node a, Node b) {
+    return Vector3.Distance(a.Position, b.Position);
+}
+
 float Heuristic(Node a, Node b) {
     // Example: Euclidean distance
-    return Vector3.Distance(a.Position, b.Position);
+    return Distance(a, b);
 }
 ----
 
