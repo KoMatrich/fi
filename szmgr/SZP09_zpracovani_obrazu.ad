@@ -545,7 +545,7 @@ Eulerovu formuli využijeme při popisu Fourierovy transformace:
         \underbrace{x}_{\substack{\text{čas} \\ \text{ve funkci } f}}
     }}_{\text{fáze kružnice podle frekvence a času}}
     dx
-}_{\text{pro všechna } x \text{ v celém definičním oboru funkce} f}
+}_{\text{pro všechna } x \text{ v celém definičním oboru funkce } f}
 ++++
 +
 *Forward* (z prostorové do frekvenční domény): <<fourier>>
@@ -618,7 +618,7 @@ Samplování je převod spojitého signálu na diskrétní. <<sampling>>
 Převzorkování::
 Je proces, kdy na vstupu je *diskrétní* signál s nějakou vzorkovací frekvencí a na výstupu je *diskrétní* signál s *jinou* vzorkovací frekvencí.
 +
-V případě 2D obrazů to může ale nemusí znamenat změnu velikosti obrazu. <<image-scaling>>
+V případě 2D obrazů to může ale nemusí znamenat změnu velikosti obrazu. <<scaling>>
 
 Vzorkovací teorém / Nyquist-Shannon sampling theorem::
 Říká, že chceme-li spojitý signál převést na diskrétní a pak z tohoto diskrétního signálu zrekonstruovat původní spojitý signál, můsíme samplovat s alespoň dvojnásobnou frekvencí než je nejvyšší frekvence v původním signálu. <<n-s>>
@@ -627,7 +627,7 @@ Vzorkovací teorém / Nyquist-Shannon sampling theorem::
 * Původní spojitý signál musí být frekvenčně omezený (band-limited), aby bylo možné v něm určit nejvyšší frekvenci.
 * Při nesplnění těchto podmínek vzniká aliasing.
 +
-TIP: Aliasingu se věnuje část otázky link:../renderovani-s-vyuzitim-gpu/[Renderování s využitím GPU].
+TIP: Aliasingu se věnuje část otázky link:../vykreslovani-s-vyuzitim-gpu/[Vykreslování s využitím GPU].
 --
 +
 TIP: Intuitivně je signál hromádka kopečků. Abychom poznali i ty nejužší kopečky -- s nejvyšší frekvencí -- musíme mít dostatečně jemné síto -- koukat na kopečky s dvakrát takovou frekvencí, abychom si všimli, že někde začíná a končí.
@@ -922,7 +922,7 @@ Inverzní funkce je velice užitečná, ale poměrně složitá, takže doufám,
 * [[[histogram-bbc, 21]]] link:https://www.bbc.co.uk/bitesize/guides/zspfcwx/revision/3[Bitesize: Histograms - Higher only]
 * [[[sobel, 22]]] link:https://en.wikipedia.org/wiki/Sobel_operator[Wikipedia: Sobel operator]
 * [[[canny, 23]]] link:https://en.wikipedia.org/wiki/Canny_edge_detector[Wikipedia: Canny edge detector]
-* [[[canny-tds, 24]]] link:https://towardsdatascience.com/canny-edge-detection-step-by-step-in-python-computer-vision-b49c3a2d8123[Canny Edge Detection Step by Step in Python — Computer Vision]
+* [[[canny-tds, 24]]] link:https://web.archive.org/web/20220808041822/https://towardsdatascience.com/canny-edge-detection-step-by-step-in-python-computer-vision-b49c3a2d8123[Canny Edge Detection Step by Step in Python — Computer Vision]
 * [[[divergence, 25]]] link:https://cs.wikipedia.org/wiki/Divergence_(oper%C3%A1tor)[Wikipedia: Divergence (operátor)]
 * [[[dog, 26]]] link:https://en.wikipedia.org/wiki/Difference_of_Gaussians[Wikipedia: Difference of Gaussians]
 * [[[others, 27]]] https://hackmd.io/@fi-muni-viz-2022/SywCznl2t
