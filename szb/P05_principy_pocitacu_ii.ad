@@ -25,7 +25,7 @@ Mezi základní logické obvody patří:
 * OR,
 * XOR (sčítačka mod 2),
 * NAND (Shefferova algebra),
-* NOR (Pierceova algebra).
+* NOR (Peirceova algebra).
 
 Mezi ty zajímavější patří:
 
@@ -33,7 +33,7 @@ Polosčítačka::
 Dává kromě součtu i přenos z nejvyššího bitu ven.
 
 Úplná sčítačka::
-Dává kromě součtu i přenos nejvyššího a druhého nejvyššího bitu.
+Sčítá dva bity a přenos z nižšího řádu. Dává součet a přenos do vyššího řádu.
 
 Násobička::
 Násobí dvě čísla v doplňkovém kódu. Operandy jsou v 32-bitových registrech, výsledek v 64-bitovém.
@@ -86,7 +86,7 @@ Procesor je synchronní výpočetní a řídicí jednotka. Dá se na něj dívat
 * _cache_ -- malá pamět zrychlující přístup do operační paměti.
 
 Takt procesoru::
-Základní frekvence (rychlost procesoru) -- počet provedených instrukcí za jednotku času.
+Základní frekvence (rychlost procesoru) -- počet taktů (cyklů hodin) za jednotku času.
 
 Strojový cyklus::
 Čas potřebný k zápisu/čtení slova z paměti.
