@@ -18,7 +18,7 @@ Váha podgrafu stem:[H] je součet vah na hranách stem:[H]:
 
 [stem]
 ++++
-d_G^w(H) = \sum_{e \in E(P)} w(e)
+d_G^w(H) = \sum_{e \in E(H)} w(e)
 ++++
 
 == Nejkratší cesta
@@ -96,9 +96,9 @@ def dijkstra(graph: List[List[Tuple[int, int]]], s: int) \
 
     queue = list(range(0, len(graph)))
     while len(queue) > 0:
-        u = min(queue, lambda v: distance[v])
+        u = min(queue, key=lambda v: distance[v])
         queue.remove(u)
-        for edge in graph[current]:
+        for edge in graph[u]:
             (v, w) = edge
             if distance[u] + w < distance[v]:
                 distance[v] = distance[u] + w
@@ -116,7 +116,7 @@ Dijkstrův algoritmus lze optimalizovat, pokud nás zajímá jen nejkratší ces
 
 == Minimální kostra grafu (Minimum spanning tree)
 
-Kostra grafu stem:[G] je strom stem:[T] takový, že stem:[V(T) = V(G)].
+Kostra grafu stem:[G] je strom stem:[T \sube G] takový, že stem:[V(T) = V(G)].
 
 Minimální kostra má nejmenší možnou váhu stem:[d_G^w(T)].
 
@@ -138,15 +138,15 @@ def kruskal(graph: List[List[Tuple[int, int]]]) -> List[Tuple[int, int]]:
     for e in edges:
         (w, u, v) = e
         # if no cycles get created by adding (u, v), add (u, v)
-        if acyclic(graph, edges + [(u, v)]):
+        if acyclic(graph, mst + [(u, v)]):
            mst.append((u, v))
-    return F
+    return mst
 ----
 
 
 === Jarníkův (Primův) algoritmus
 
-Je rychlejší než Kruskal, ale funguje jen na souvislých, vážených grafech.
+S Fibonacciho haldou je rychlejší než Kruskal, ale funguje jen na souvislých, vážených grafech.
 
 1. Inicializuj strom stem:[T] s libovolným vrcholem stem:[u] a prázdnou množinou hran.
 2. Přidej do stromu jednu hranu. A to takovou, že jeden konec je ve stromě stem:[T] a druhý ne. Pokud je takových hran více, zvol tu s nejmenší vahou.
@@ -154,7 +154,7 @@ Je rychlejší než Kruskal, ale funguje jen na souvislých, vážených grafech
 
 === Borůvkův algoritmus
 
-Je taky rychlejší než Kruskal a funguje i na nesouvislých grafech.
+Má stejnou asymptotickou složitost jako Kruskal (stem:[\mathcal{O}(E \log V)]) a funguje i na nesouvislých grafech.
 
 1. Pro každý vrchol inicializuj komponentu souvislosti -- množinu, kde je jen ten vrchol. Je to vlastně les jednoprvkových stromů.
 2. Pro každou komponentu najdi hranu, která vede do jiné komponenty. Pokud je jich víc, vyber tu s nejmenší vahou.

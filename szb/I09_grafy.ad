@@ -117,7 +117,7 @@ def dfs(graph: List[List[bool]], stamps: List[int], vertex: int) -> None:
         stamps[vertex] = 0
     stamp = stamps[vertex]
     for i in range(0, len(graph)):
-        if graph[vertex][i] and stamps[i] != -1:
+        if graph[vertex][i] and stamps[i] == -1:
             stamps[i] = stamp + 1
             dfs(graph, stamps, i)
 ----
@@ -137,6 +137,8 @@ def bfs(graph: List[List[bool]], stamps: List[int], vertex: int) -> None:
     queue.append(vertex)
     while len(queue) > 0:
         current = queue.popleft()
+        if stamps[current] != -1:
+            continue
         stamps[current] = stamp
         stamp += 1
         for i in range(0, len(graph)):
