@@ -10,15 +10,15 @@ Architektury operačních systémů, aplikační programovací rozhraní operač
 _PB152/PB153_
 ====
 
-Operační systém (OS) je sada programů, které řídí a spravují prostředky počítače, koordinují spouštění programů a zabraňují chybám způsobených jejich vzájemným ovlivňováním.
+Operační systém (OS) je sada programů, které řídí a spravují prostředky počítače, koordinují spouštění programů a zabraňují chybám způsobeným jejich vzájemným ovlivňováním.
 
 == Komponenty OS
 
 Kernel::
-Nejnižší úroveň OS bežící v privilegovaném módu. Spravuje hardware a vynucuje izolaci programů. Poskytuje systémová volání.
+Nejnižší úroveň OS běžící v privilegovaném módu. Spravuje hardware a vynucuje izolaci programů. Poskytuje systémová volání.
 
 Systémové knihovny::
-Vrstva nad Kernelem umožnující komunikaci mezi ním a programy, které v OS běží. Systémová volání a jejich funkce v C, které je obalují.
+Vrstva nad Kernelem umožňující komunikaci mezi ním a programy, které v OS běží. Systémová volání a jejich funkce v C, které je obalují.
 
 Systémoví démoni (služby)::
 Programy běžící na pozadí.
@@ -51,7 +51,7 @@ Kernel obsluhující právě jednu aplikaci. Užitečné pro hypervisor.
 
 == Aplikační programovací rozhraní (API) OS
 
-Kernel poskytuje sadu systémových volání -- _Application Binary Interface_ (ABI). Jelikož systémové volání svou nízkourovňovostí úplně praktické, existuje _Application Programming Interface_ (API) -- sada funkcí v C, které obalují systémová volání.
+Kernel poskytuje sadu systémových volání -- _Application Binary Interface_ (ABI). Jelikož systémová volání nejsou kvůli své nízkoúrovňovosti úplně praktická, existuje _Application Programming Interface_ (API) -- sada funkcí v C, které obalují systémová volání.
 
 glibc::
 Standardní knihovna na Linuxech. Implementuje POSIX -- API operačního systému UNIX.
@@ -106,7 +106,7 @@ Vytvoření procesu na Windows::
 +¯\_( ͡° ͜ʖ ͡°)_/¯+
 
 Thread (vlákno)::
-Jednotka výpočtu. Sekvence instrukcí s vlastním zásobníkem. Vlákna jednoho procesu však sdílí adresní prostor. Využíťí vláken umožňuje programu děli práci mezi více jáder.
+Jednotka výpočtu. Sekvence instrukcí s vlastním zásobníkem. Vlákna jednoho procesu však sdílí adresní prostor. Využití vláken umožňuje programu dělit práci mezi více jáder.
 
 == Synchronizace
 
@@ -116,7 +116,7 @@ Kritická sekce::
 Sekvence instrukcí, které mohou být vykonány pouze jedním vláknem/procesem najednou. Pokud v kritické sekci už nějaké vlákno je, ostatní musí počkat.
 
 Race condition::
-Nežadoucí chování závislé na načasování vláken, kde pořadí výpočtu není zaručeno.
+Nežádoucí chování závislé na načasování vláken, kde pořadí výpočtu není zaručeno.
 
 Mutual exclusion device (mutex)::
 Prostředek synchronizace vláken. Lze ho _zamknout_ (zamknuvší vlákno jako jediné může nakládat se zdrojem) a _odemknout_ (vlákno se vzdává moci nad zdrojem).
@@ -127,10 +127,10 @@ Mutex, co umožňuje přístup omezenému počtu vláken.
 Spinlock::
 Typ mutexu implementující ,,Už tam budem?'' ad infinitum.
 +
-`while(!unlock(mutex)) {}`
+`while(!try_lock(mutex)) {}`
 
 Suspending mutex::
 Mutex, co, pokud je zdroj obsazen, požádá scheduler, aby vlákno uspal. Procesor může mezitím vykonávat jiná vlákna.
 
 Bariéra::
-Umožnuje synchronizaci většího počtu vláken. Představ si, že paralelizovaný výpočet má vícero fází, a fáze nemůže začít dřív, než předchozí fáze skončí.
+Umožňuje synchronizaci většího počtu vláken. Představ si, že paralelizovaný výpočet má vícero fází, a fáze nemůže začít dřív, než předchozí fáze skončí.

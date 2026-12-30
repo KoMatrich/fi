@@ -14,7 +14,7 @@ Cílem plánování úloh je využít co možná nejlépe HW počítače a umož
 
 == Plánování vláken (thread scheduling)
 
-Sheduler (plánovač) je program, který plánuje, kdy které vlákno poběží, a přepíná mezi vlákny a procesy. Je součástí kernelu.
+Scheduler (plánovač) je program, který plánuje, kdy které vlákno poběží, a přepíná mezi vlákny a procesy. Je součástí kernelu.
 
 Přepínání vláken::
 Pokud jsou v rámci jednoho procesu, jen registry musí být uloženy a obnoveny.
@@ -37,17 +37,17 @@ Vlákno se musí explicitně vzdát kontroly. Vlákna by tak měla činit, když
 
 Neběžící vlákna jsou umístěna do front. Existuje více strategií, které určují, v jakém pořadí jsou vlákna obsloužena. Snaží se minimalizovat latenci (na interaktivních systémech) nebo maximalizovat propustnost (výpočetní systémy jako render farmy).
 
-First in, first served::
+First come, first served::
 Standardní FIFO fronta. Vlákno přijde, je spuštěno, doběhne, je spuštěno další.
 
-Earliest deadline first::
+Shortest job first::
 Odhaduje, jak dlouho vlákno poběží a dává přednost těm, co poběží nejkratší dobu.
 
 Prioritní::
 Procesy mají prioritní číslo. Procesy s vyšší prioritou jsou obsluhovány první. Procesy mohou zrát -- jejich priorita se zvyšuje s jejich věkem.
 
 Round robin::
-Přidělí každému vláknu dobu, po kterou poběží a střídá je v kruhu. Řeší problém stárnutí (nepřijití na řadu) v prioritním přístupu.
+Přidělí každému vláknu dobu, po kterou poběží a střídá je v kruhu. Řeší problém hladovění (nepřijití na řadu) v prioritním přístupu.
 
 == Uváznutí (Deadlock)
 
@@ -84,7 +84,7 @@ Avoidance je nepraktická a nebere v potaz deadlocky nesouvisející se zdroji.
 Útok na některou z podmínek uváznutí.
 
 Spooling::
-Útočí na podmínku _mutual exclusion_. Více vláken může zapisovat, spooler se postará, aby pomalé zařízení (i.e tiskárna) dostala data ve správném pořadí.
+Útočí na podmínku _mutual exclusion_. Více vláken může zapisovat, spooler se postará, aby pomalé zařízení (i.e tiskárna) dostalo data ve správném pořadí.
 
 Rezervace::
 Útočí na podmínku _hold and wait_. Vlákna musí rezervovat všechny zdroje dopředu.
