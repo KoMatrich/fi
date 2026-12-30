@@ -25,4 +25,4 @@ Problémy::
 * Knapsack (batoh)
 * Cocke-Younger-Kasami (CYK) (analýza bezkontextových jazyků)
 * Sequence alignment (rozdíl dvou řetězců)
-* Bellman-Forde-Moore (nejkratší cesta v orientovaném grafu)
+* Bellman-Ford-Moore (nejkratší cesta v orientovaném grafu)

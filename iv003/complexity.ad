@@ -13,12 +13,12 @@ Amortized Complexity::
 * Dynamic Tables
 
 Složitost problému::
-Je zdola ohraničená dokazovaním a zhora ohraničená složitostí konkrétního algoritmu, který problém řeší.
+Je zdola ohraničená dokazováním a shora ohraničená složitostí konkrétního algoritmu, který problém řeší.
 
 Amortizovaná složitost::
 Nejhorší složitost *posloupnosti* operací na dané datové struktuře.
 
-== Aggregační metoda
+== Agregační metoda
 
 Hrubou silou sečti složitosti jednotlivých operací v posloupnosti.
 
@@ -34,7 +34,7 @@ Hrubou silou sečti složitosti jednotlivých operací v posloupnosti.
 
 == Potenciálová metoda
 
-1. Vymysli potenciálovou funkci stem:[\Phi(D_i)], která každé datové struktuře, jenž může vzniknout některou z operací, přiřadí reálné číslo.
+1. Vymysli potenciálovou funkci stem:[\Phi(D_i)], která každé datové struktuře, která může vzniknout některou z operací, přiřadí reálné číslo.
 2. Musí platit stem:[\Phi(D_0) = 0] a stem:[\Phi(D_i) \ge 0].
 3. stem:[c_i] je opravdová složitost stem:[i]-té operace.
 4. stem:[\hat{c_i} = c_i + \Phi(D_i) - \Phi(D_{i-1})] je amortizovaná složitost stem:[i]-té operace.
