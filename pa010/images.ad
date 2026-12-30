@@ -23,7 +23,7 @@ Pro filtr stem:[f] analyticky:
 I(i, j) = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \text{image}(x, y) f(x-i, y-j) dxdy
 ++++
 +
-Prakticky, ale aproximujeme integrál samply:
+Prakticky ale aproximujeme integrál samply:
 +
 [stem]
 ++++
@@ -33,15 +33,15 @@ I(i, j) = \frac{\sum_k \text{image}(x_k, y_k) f(x_k - i, y_k - j)}{\sum_k f(x_k 
 Aliasing::
 Artefakty způsobené rekonstrukcí signálu. Mohou být _spatial_, způsobené samplováním v prostoru, nebo _temporal_, způsobené samplováním v čase.
 +
-* Shimmering (buzzing, flickering) -- rapidní změna barvy pixelu způsobená samplovaním textury na velice malé ploše, nebo velice malými trojúhelníky.
+* Shimmering (buzzing, flickering) -- rapidní změna barvy pixelu způsobená samplováním textury na velice malé ploše, nebo velice malými trojúhelníky.
 * Stairstepping (the jaggies) -- zubaté lajny; je to obzvlášť otravné u skoro vertikálních nebo horizontálních čar.
 * Moiré patterns -- soustředné křivky vzniknuvší samplováním pravidelných vzorů v pravidelné mřížce.
-* Strobing -- nesprávný pohyb rychle se pohybujících objektů způsobený samplování s nízkou frekvencí.
+* Strobing -- nesprávný pohyb rychle se pohybujících objektů způsobený samplováním s nízkou frekvencí.
 
 Antialiasing::
 * Pre-filtering -- odhození vysokých frekvencí low-pass filtrem (třeba gaussian) před samplováním.
 * Post-filtering -- odhození vysokých frekvencí low-pass filtrem po (super)samplování.
-* Supersampling -- více samplů sebraných *uniformě*, což zvyšuje Nyquistovu frekvenci.
+* Supersampling -- více samplů sebraných *uniformně*, což zvyšuje Nyquistovu frekvenci.
 ** Weighted supersampling -- dáváme větší důraz na prostřední pixely.
 ** Jittered supersampling -- samply nejsou úplně uniformní, ale v nepravidelném vzoru, který ale může být shodný pro každý pixel.
 * Stochastic distribution -- více samplů s *náhodnou* distribucí; kombinuje se se super-samplingem.
@@ -76,7 +76,7 @@ Věta o konvoluci:
 f \otimes g = \mathcal{F}^{-1}(\mathcal{F}(f) \cdot \mathcal{F}(g))
 ++++
 +
-Věta o symmetrii:
+Věta o symetrii:
 +
 [stem]
 ++++
@@ -145,7 +145,7 @@ Oddělování popředí od pozadí.
 Luma keying::
 Keying podle luminance.
 
-Choma keying::
+Chroma keying::
 Keying podle barvy.
 
 Difference keying::

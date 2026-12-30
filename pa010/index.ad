@@ -3,7 +3,7 @@
 :page-math: true
 :page-liquid: true
 
-Moje poznámky ke kurzu PV010 Intermediate Computer Graphics z podzimu 2020.
+Moje poznámky ke kurzu PA010 Intermediate Computer Graphics z podzimu 2020.
 
 .Přehled
 link:./models[3D Modely]::
@@ -39,6 +39,6 @@ link:./algorithms[Algorithms]::
 
 == Nedohledatelné termíny
 
-Věci, ke kterým se, buď dají dohledat pouze slidy podezřele podobné těm naším, nebo se nedají najít vůbec:
+Věci, ke kterým se buď dají dohledat pouze slidy podezřele podobné těm naším, nebo se nedají najít vůbec:
 
 * Regular B-spline subdivision

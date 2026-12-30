@@ -76,7 +76,7 @@ kde
 * stem:[V] je počet vertexů,
 * stem:[E] je počet hran,
 * stem:[F] je počet stěn,
-* stem:[c] je počet souvislných komponent,
+* stem:[c] je počet souvislých komponent,
 * stem:[g] je genus,
 * stem:[b] je počet boundary loops.
 +
@@ -138,7 +138,7 @@ Typy vertexů::
 Subdivision scheme (refinement scheme)::
 Postup, podle kterého subdivizi křivky nebo povrchu provádíme. Schéma může být:
 +
-* _Approximating_ -- přidá body do hran a existující body posouvá..
+* _Approximating_ -- přidá body do hran a existující body posouvá.
 * _Interpolating_ -- přidává nové body, ale prochází původními.
 * _Corner-cutting_ -- "seká rohy".
 +
@@ -150,7 +150,7 @@ V případě povrchů je lze také dělit podle toho, jaká primitiva dělí:
 === Subdivision Curves
 
 Chaikin's corner-cutting method (1974)::
-Pro každý segment stem:[\overline{P_i P_{i+1}}] lomené čáry stem:[P_1, P_2, ..., P_n] nahradí segmentem stem:[\overline{Q_i R_i}], kde:
+Každý segment stem:[\overline{P_i P_{i+1}}] lomené čáry stem:[P_1, P_2, ..., P_n] nahradí segmentem stem:[\overline{Q_i R_i}], kde:
 +
 [stem]
 ++++
@@ -161,7 +161,7 @@ R_i = \frac{1}{4} P_i + \frac{3}{4} P_{i+1} \\
 ++++
 
 Bézier (De Casteljau) subdivision::
-Bézierovu křivku řádu stem:[n] můžeme rozdělit na dvě Bézierovy křivky řádu stem:[n] v kterémkoli bodě pomocí De Castaljau algoritmu. Není to interpolační schéma, jelikož (až na kraje) zahazuje kontrolní body.
+Bézierovu křivku řádu stem:[n] můžeme rozdělit na dvě Bézierovy křivky řádu stem:[n] v kterémkoli bodě pomocí De Casteljau algoritmu. Není to interpolační schéma, jelikož (až na kraje) zahazuje kontrolní body.
 
 === Subdivision Surfaces
 
@@ -172,7 +172,7 @@ Bézierovu křivku řádu stem:[n] můžeme rozdělit na dvě Bézierovy křivky
 | *Primal -- quads*
 | *Dual*
 
-| *Aproximating*
+| *Approximating*
 | Loop
 | Catmull-Clark
 .2+| Doo-Sabin, midedge, Dyn-Levin-Liu
@@ -201,7 +201,7 @@ image:./img/regular_b-spline.png[]
 Catmull-Clark Subdivision::
 Primal subdivision schéma. Generalizace regular B-spline subdivision pro iregulární (nemřížkové) meshe. Generuje stem:[G^2] souvislé limitní povrchy.
 +
-1. Pro každý face stem:[i] spočítej stem:[f_i] jako střední hodnota okolních vertexů.
+1. Pro každý face stem:[i] spočítej stem:[f_i] jako střední hodnotu okolních vertexů.
 2. Pro každou edge stem:[i] mezi stem:[v_j, v_k] oddělující faces stem:[l, m] spočítej stem:[e_i = \frac{v_j + v_k + f_l + f_m}{4}].
 3. Pro každý původní vertex stem:[p] spočítej nový vertex stem:[v = \frac{F + 2R + (n-3)p}{n}], kde:
 ** stem:[n] je valence vertexu (stupeň uzlu),
@@ -283,7 +283,7 @@ Barr's global deformations::
 Free-form Deformation (FFD)::
 Lokální deformace podle mřížky.
 +
-1. Umísti objekt, který chceš deformovat do mřížky (kostky či jiného konvexního objemu).
+1. Umísti objekt, který chceš deformovat, do mřížky (kostky či jiného konvexního objemu).
 2. Transformuj "world" souřadnice stem:[x, y, z] na "lokální" souřadnice mřížky stem:[s, t, u].
 3. Modifikuj body mřížky dle libosti.
 4. Transformuj objekt uvnitř mřížky zpět do "world" souřadnic.
@@ -311,7 +311,7 @@ Free-form Deformations with Catmull-Clark Volumes (CCV FFD)::
 Preprocessing fáze:
 +
 --
-1. Oblast, kterou chceš deformovat obal mřížkou.
+1. Oblast, kterou chceš deformovat, obal mřížkou.
 2. Subdividuj mřížku pomocí Catmull-Clark na stem:[n] kroků.
 3. Každý vertex deformovaného objektu označkuj indexem buňky, ve které se nachází.
 4. Parametrizuj vertex pomocí lokálních souřadnic stem:[u, v, w] buňky, ve které se nachází.
@@ -336,7 +336,7 @@ Meshe popsané součtem Gaussových křivek.
 
 == Volume data rendering -- surface reconstruction
 
-Volume data visuliation::
+Volume data visualization::
 Aplikace při zpracování dat z Roentgenu, MRI, pozitronové emisní tomografie. Takže v medicíně, geologii, seismologii,
 meteorologii, matematice.
 
@@ -362,7 +362,7 @@ Mesh simplification::
 Nový vertex vznikne průměrováním okolí.
 
 Quadric Error Metric (QEM) Simplification::
-Postupně smršťuj hrany (kratší než threshold) od té, která má nejmenší cenu. Cena se odvíjí od kvadratické chyby vzhldem k okolním trojúhelníkům.
+Postupně smršťuj hrany (kratší než threshold) od té, která má nejmenší cenu. Cena se odvíjí od kvadratické chyby vzhledem k okolním trojúhelníkům.
 
 Progressive meshes::
 Meshe, na kterých lze provádět operaci *ecol* (edge collapse) a její inverzi *vsplit* (vertex split). Používá _explicit energy metric_ -- součet vzdáleností mezi vertexy + penalta za počet vertexů + energie hran, kdyby to byly pružiny. 
