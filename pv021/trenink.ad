@@ -72,7 +72,7 @@ d_k &= (\textcolor{red}{\vec{w}} \cdot \textcolor{green}{\vec{x}_k} + \textcolor
 \end{aligned}
 ++++
 
-kde stem:[\color{greed} \vec{x}] je vstup, stem:[\color{purple}\epsilon_k] je normálně distribuovaný šum se střední hodnotou 0, a stem:[\color{red} \vec{w}], stem:[\color{green} b] a stem:[\color{red} \bar{\sigma}^2] jsou parametry modelu.
+kde stem:[\color{green} \vec{x}] je vstup, stem:[\color{purple}\epsilon_k] je normálně distribuovaný šum se střední hodnotou 0, a stem:[\color{red} \vec{w}], stem:[\color{red} b] a stem:[\color{red} \bar{\sigma}^2] jsou parametry modelu.
 
 NOTE: Směrodatná odchylka stem:[\bar{\sigma}] není aktivační funkce stem:[\sigma].
 
@@ -432,5 +432,5 @@ Používá se při multi-class classification (např. číslice v MNISTu). Klasi
 \end{aligned}
 ++++
 +
-NOTE: Pro vysvětlení, jak a proč tohle funguje, čti link:https://towardsdatascience.com/derivative-of-the-softmax-function-and-the-categorical-cross-entropy-loss-ffceefc081d1[*tohle*].
+NOTE: Pro vysvětlení, jak a proč tohle funguje, čti link:https://web.archive.org/web/20231016014257/https://towardsdatascience.com/derivative-of-the-softmax-function-and-the-categorical-cross-entropy-loss-ffceefc081d1[*tohle*].
 
