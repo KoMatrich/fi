@@ -69,7 +69,7 @@ Zrychlení, tření a podobné srandy.
 
 What are the characteristics of the dynamic movement? What is the goal of matching?::
 * _Dynamic movement / steering behaviour_ -- postavy akcelerují a brzdí v souladu s fyzikou.
-* _Variable matching -- vezmeš dvě kinematiky (proměnné), třeba orientaci postavy a orientaci cíle, a snažíš se postavu zarovnat podle cíle.
+* _Variable matching_ -- vezmeš dvě kinematiky (proměnné), třeba orientaci postavy a orientaci cíle, a snažíš se postavu zarovnat podle cíle.
 
 How is the dynamic position update implemented?::
 +
