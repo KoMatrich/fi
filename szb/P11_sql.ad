@@ -10,9 +10,9 @@ Syntaxe a sémantika příkazů. Příkazy pro dotazování a aktualizaci dat, a
 _PB154_
 ====
 
-_Structured Query Language_ je jazyk určený pro dotazovaní nad databázemi a jejich správu.
+_Structured Query Language_ je jazyk určený pro dotazování nad databázemi a jejich správu.
 
-Syntax SQL se snaží přípomínat angličtinu. Příkazy se píší ALL_CAPS, ale jsou case-insensitive, a za příkazy se může ale nemusí psát středník (bodkočiarka).
+Syntax SQL se snaží připomínat angličtinu. Příkazy se píší ALL_CAPS, ale jsou case-insensitive, a za příkazy se může ale nemusí psát středník (bodkočiarka).
 
 == Datové typy v SQL
 
@@ -166,7 +166,7 @@ WHERE FirstName LIKE '_damn%';
 
 == Triggery
 
-Příkazy, jenž jsou vykonány automaticky jako při modifikaci databáze (INSERT, DELETE, UPDATE).
+Příkazy, jež jsou vykonány automaticky při modifikaci databáze (INSERT, DELETE, UPDATE).
 
 Třeba, aby se aktualizovaly kredity při složení zkoušky:
 [source,sql]
@@ -182,7 +182,7 @@ END;
 
 == Uložené procedury
 
-Definované funkce uložené poblíž databáze. Každý databázový SW pro ně má trochu jiný jazyk (např. PL/SQL a Transact-SQL). Umožňují složitejší operace, mohou zlepšit výkon a lze je použít v triggerech.
+Definované funkce uložené poblíž databáze. Každý databázový SW pro ně má trochu jiný jazyk (např. PL/SQL a Transact-SQL). Umožňují složitější operace, mohou zlepšit výkon a lze je použít v triggerech.
 
 == Příkazy pro definici dat
 

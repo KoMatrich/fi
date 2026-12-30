@@ -17,10 +17,10 @@ Transakce je jednotkou přístupu k databázi -- vyhledávání, změně, vytvo�
 Vlastnosti, které bychom chtěli, aby transakce měly.
 
 Atomičnost::
-Transakce se buď provede celá a nebo vůbec. Nic mezi tím.
+Transakce se buď provede celá, nebo vůbec. Nic mezi tím.
 
 Konzistence::
-Provedení transakce zachová databázi v konzistentním stavu, byť to tak nemusí být v jejich průběhu.
+Provedení transakce zachová databázi v konzistentním stavu, byť to tak nemusí být v jejím průběhu.
 
 Izolovanost::
 Ač transakce mohou běžet paralelně, výsledky musí být stejné, jako kdyby byly provedeny za sebou.
@@ -47,10 +47,10 @@ digraph {
 Pokud databáze obsluhuje velké množství uživatelů, není žádoucí, aby všichni čekali na někoho, kdo databázi blokuje dlouhými dotazy. Souběžné transakce snižují dobu odezvy a efektivněji využívají procesor a disk.
 
 Schéma pro řízení souběžnosti::
-Mechanismus pro řízení interakcé souběžných transakcí, která zamezují porušení konzistence databáze.
+Mechanismus pro řízení interakce souběžných transakcí, který zamezuje porušení konzistence databáze.
 
 Plány::
-Posloupnost instrukcí souběžných transakcí určující pořadí jejich provedení. Zachovává pořadí operací v transakci a obsahovat všechny operace z těchto transakcí. Úspěšně ukončená transakce provede instrukci _commit_, neúspěšná instrukci _abort_.
+Posloupnost instrukcí souběžných transakcí určující pořadí jejich provedení. Zachovává pořadí operací v transakci a obsahuje všechny operace z těchto transakcí. Úspěšně ukončená transakce provede instrukci _commit_, neúspěšná instrukci _abort_.
 
 Serializovatelnost plánu::
 Plán je serializovatelný, pokud je ekvivalentní sériovému plánu.
@@ -59,15 +59,15 @@ Konflikt transakcí::
 Transakce jsou v konfliktu, pokud alespoň jedna z nich zapisuje na místo, kam obě přistupují.
 
 Precedenční graf::
-Slouží k testování serializovatelnosti. Co vrchol, to transakce. Hrana z T1 do T2 značí konflikt transakcí T1 a T2, přičemž T1 přistupuje k datům způsobující konflikt dříve.
+Slouží k testování serializovatelnosti. Co vrchol, to transakce. Hrana z T1 do T2 značí konflikt transakcí T1 a T2, přičemž T1 přistupuje k datům způsobujícím konflikt dříve.
 
 Konfliktní serializovatelnost::
 Plán je serializovatelný podle konfliktu, pokud můžeme prohodit nekonfliktní instrukce tak, aby byly transakce provedeny po sobě (sériově).
 +
-Plán je konfliktně serializovatelný, pokud je precedenční graf acyklický (stem:[O(n^2)]). Sériové pořadí získáme topologickým uspořádání.
+Plán je konfliktně serializovatelný, pokud je precedenční graf acyklický (stem:[O(n^2)]). Sériové pořadí získáme topologickým uspořádáním.
 
 Pohledová serializovatelnost::
-Plán je pohledově serializovatelný pokud je pohledově ekvivalentní sériovému plánu. Tedy v obou těchto plánech nastává nebo nenastává čtení počáteční hodnoty, poslední zapsání stejné položky a čtení položky, které je výsledkem jiné transakce.
+Plán je pohledově serializovatelný, pokud je pohledově ekvivalentní sériovému plánu. Tedy v obou těchto plánech nastává nebo nenastává čtení počáteční hodnoty, poslední zapsání stejné položky a čtení položky, které je výsledkem jiné transakce.
 +
 Problém zjistit, jestli je plán pohledově serializovatelný, je NP-úplný, a proto je existence efektivního algoritmu nepravděpodobná. Algoritmy ověřují pouze některé podmínky.
 

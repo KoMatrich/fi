@@ -65,7 +65,7 @@ Projekce stem:[\pi_{A_1, A_2, ..., A_n}(\text{relace})]::
 Vybere sloupce odpovídající atributům stem:[A_1, A_2, ..., A_n] z _relace_. Vrací množinu (bez duplicit).
 
 Přejmenování stem:[\rho_x(\text{relace})] nebo stem:[\rho_{x(A_1, A_2)}(\text{relace})]::
-Umožňuje přistupovat k jedné relaci pod více jmény a přejmenování atributů.
+Umožňuje přistupovat k jedné relaci pod více jmény a přejmenovat atributy.
 +
 Lze použít k vytvoření konstantní relace: stem:[\rho_{\text{predmety(uco, kod)}}\{(123, \text{PB156}), (456, \text{VB001})\}].
 
@@ -90,7 +90,7 @@ Dá se použít k
 * aktualizace záznamů, přidání/odebrání sloupců: stem:[r \leftarrow \pi_{E_1, E_2, ..., E_n}(r)].
 
 Kartézský součin stem:[x \times y]::
-Spojí každý řádek z stem:[x] ke každému řádku z stem:[y]. Nové relační schéma vznikne zřetězením schématu stem:[x] a stem:[y]. Pokud mají relační schémata neprázdný průnik, je nutné nejdříve přejmenovat kolidující atributy.
+Spojí každý řádek z stem:[x] s každým řádkem z stem:[y]. Nové relační schéma vznikne zřetězením schémat stem:[x] a stem:[y]. Pokud mají relační schémata neprázdný průnik, je nutné nejdříve přejmenovat kolidující atributy.
 
 Přirozené vnitřní spojení (_natural join_) stem:[x \bowtie y]::
 Spojí pouze řádky, které mají stejné hodnoty ve společných sloupcích stem:[x] a stem:[y]. Pokud takové sloupce neexistují, chová se jako kartézský součin.
