@@ -43,8 +43,8 @@ NOTE: Pokud ti některé rovnice vyjdou lineárně závislé, přihoď další!
 Confidence interval::
 Když ti jedno číslo nestačí a chceš interval, do kterého odhad spadá s nějakou mírou jistoty.
 
-Confidence level stem:[\alpha]::
-Confidence interval má confidence level stem:[\alpha], pro který byl spočítán. Pokud stem:[\alpha = 0.05], pak 95% intervalů, které pro stem:[\alpha] můžeš spočítat, obsahují opravdovou hledanou hodnotu.
+Confidence level stem:[1 - \alpha]::
+Confidence interval má confidence level stem:[1 - \alpha], pro který byl spočítán. Pokud stem:[\alpha = 0.05], pak 95% intervalů, které pro stem:[\alpha] můžeš spočítat, obsahují opravdovou hledanou hodnotu.
 
 One-sided confidence interval::
 * stem:[\lbrack L(X_1, ..., X_n), \infty)], kde stem:[P(L(X_1, ..., X_n) \le \theta) = 1 - \alpha], nebo
@@ -124,13 +124,13 @@ Type II errror::
 Když nezavrhneš stem:[H_0], ačkoli stem:[H_1] je pravdivá.
 
 stem:[p]-value::
-Pravděpodobnost, že došlo k chybě typu I -- zavrhnuli jsme stem:[H_0], ačkoli platí.
+Pravděpodobnost, že za předpokladu platnosti stem:[H_0] vyjde testová statistika stem:[T] alespoň tak extrémní jako naše naměřená hodnota stem:[t].
 +
 stem:[
-    p = P(\text{type I error}) = P(\text{we reject } H_0 \;|\; H_0)
+    p = P(T \text{ je alespoň tak extrémní jako } t \;|\; H_0)
 ]
 +
-Pokud stem:[p]-value vyjde menší než significance level stem:[\alpha], pak pravděpodobnost, že došlo k chybě typu I je dostatečně malá na to, abychom mohli tvrdit, že zavrhujeme stem:[H_0], protože stem:[H_0] neplatí, a tedy akceptujeme stem:[H_1].
+Pokud stem:[p]-value vyjde menší než significance level stem:[\alpha] (pravděpodobnost chyby typu I, kterou jsme ochotní tolerovat), pak jsou naše data za platnosti stem:[H_0] dost nepravděpodobná na to, abychom zavrhli stem:[H_0] ve prospěch stem:[H_1].
 
 --
 * Exact test
