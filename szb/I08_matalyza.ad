@@ -66,7 +66,7 @@ stem:[(\exists l \in \mathbb{R})(\forall x \in D_f)(l < f(x))]
 
 === Spojitost
 
-Funkce stem:[f] je spojitá v bodě stem:[x_0], jestliže je v tomto bodě definována a stem:[\lim\limits_{x \to x_0} f(x) = f(x)].
+Funkce stem:[f] je spojitá v bodě stem:[x_0], jestliže je v tomto bodě definována a stem:[\lim\limits_{x \to x_0} f(x) = f(x_0)].
 
 Každý polynom je spojitou funkcí na celém stem:[\mathbb{R}].
 
@@ -83,7 +83,7 @@ Polynom je výraz tvaru stem:[p(x) = \sum_{i = 0}^{n} a_i \cdot x^i = a_0 \cdot 
 
 == Limita
 
-Limita je hodnota, která sice není v oboru funkce, ale funkce se k ní tak nějak blíží.
+Limita je hodnota, která sice nemusí být v oboru funkce, ale funkce se k ní tak nějak blíží.
 
 Limita posloupnosti::
 Posloupnost stem:[(a_n)_{n=1}^\infty] má limitu stem:[a], jestliže
@@ -136,8 +136,8 @@ stem:[f'(x) = 0] nebo neexistuje. Derivace mění při průchodu přes tento bod
 
 Určení konvexnosti/konkávnosti::
 * stem:[f''(x) > 0 \implies f \text{ je konvexní}]
-* stem:[f''(x) > 0 \implies f \text{ je konkávní}]
-* Pokud stem:[f''(x) > 0] nebo neexistuje, pak stem:[x] je inflexní bod -- bod mezi konvexou a konkávou.
+* stem:[f''(x) < 0 \implies f \text{ je konkávní}]
+* Pokud stem:[f''(x) = 0] nebo neexistuje a stem:[f''] v tomto bodě mění znaménko, pak stem:[x] je inflexní bod -- bod mezi konvexou a konkávou.
 +
 NOTE: ,,Do konkávy kávu nenaliješ.''
 

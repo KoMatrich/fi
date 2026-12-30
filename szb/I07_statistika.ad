@@ -59,7 +59,7 @@ E(X) = \frac{1}{n} \sum_{i=1}^n x_i.
 ++++
 
 stem:[\alpha]-kvantil stem:[Q_\alpha]::
-Dělí statický soubor na stejně velké části.
+Dělí statistický soubor na dvě části -- podíl hodnot menších nebo rovných stem:[Q_\alpha] je stem:[\alpha].
 
 Medián::
 Prostřední prvek uspořádaného statistického souboru. Kvantil stem:[Q_{0.5}].
@@ -136,7 +136,7 @@ Míra podobnosti stem:[\rho_{X, Y}] náhodných veličin stem:[X] a stem:[Y]. Po
 
 *Rozdělení* pravděpodobnosti *diskrétní* náhodné veličiny stem:[X] je funkce stem:[P(X)] resp. stem:[P_X], která každé hodnotě popisované touto veličinou přidělí pravděpodobnost.
 
-*Hustota* pravděpodobnosti *spojité* náhodné veličiny stem:[X] je funkce stem:[\rho(X)] resp. stem:[\rho_X], která každé hodnotě popisované touto veličinou přidělí pravděpodobnost.
+*Hustota* pravděpodobnosti *spojité* náhodné veličiny stem:[X] je funkce stem:[\rho(X)] resp. stem:[\rho_X], jejíž integrál přes interval udává pravděpodobnost, že hodnota veličiny padne do tohoto intervalu.
 
 [NOTE]
 ====
@@ -219,7 +219,7 @@ Poissonovo rozdělení stem:[Po(\lambda)]::
 Pro veličinu stem:[X] vyjadřující počet výskytů jevů v určitém intervalu (času, délce, ...) parametrizovaném stem:[\lambda], když jevy nastávají nezávisle na sobě.
 +
 stem:[
-P_X(t) = \frac{\lambda^x}{x!} \cdot e^{-\lambda}]
+P_X(t) = \frac{\lambda^t}{t!} \cdot e^{-\lambda}]
 
 === U spojitých veličin
 
@@ -228,7 +228,7 @@ Pro veličiny stem:[X] s konstantní pravděpodobností na intervalu stem:[(a, b
 +
 stem:[
 \rho_X(t) = \begin{cases}
-    \frac{1}{b-1} & t \in (a,b) \\
+    \frac{1}{b-a} & t \in (a,b) \\
     0 & \text{jinak}
 \end{cases}]
 +
@@ -256,12 +256,12 @@ F_X(t) = \begin{cases}
 Normální rozdělení stem:[N(\mu, \sigma^2)]::
 Pro veličiny stem:[X] jejichž hustota pravděpodobnosti vypadá jako Gaussova křivka parametrizovaná střední hodnotou  stem:[\mu] a rozptylem stem:[\sigma^2].
 +
-stem:[\Large\displaystyle \rho_X(t) = \frac{1}{\sqrt{2\pi}} \cdot e^{\frac{(x - \mu)^2}{2\sigma^2}}]
+stem:[\Large\displaystyle \rho_X(t) = \frac{1}{\sigma\sqrt{2\pi}} \cdot e^{-\frac{(t - \mu)^2}{2\sigma^2}}]
 
 Standardní normální rozdělení stem:[N(0, 1)]::
-stem:[\Large\displaystyle \rho_X(t) = \frac{1}{\sqrt{2\pi}} \cdot e^{-\frac{x^2}{2}}]
+stem:[\Large\displaystyle \rho_X(t) = \frac{1}{\sqrt{2\pi}} \cdot e^{-\frac{t^2}{2}}]
 +
-stem:[\Large\displaystyle F_X(t) = \int_{-\infty}^{\infty} e^{-\frac{x^2}{2}}]
+stem:[\Large\displaystyle F_X(t) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{t} e^{-\frac{x^2}{2}} dx]
 
 
 == Odhady
@@ -273,4 +273,4 @@ Intervalový odhad pro veličinu stem:[X] se spolehlivostí stem:[1 - \alpha], k
 +
 stem:[P(T_D \le X \le T_H) = 1 - \alpha].
 +
-Hodnotě stem:[\alpha] se říká hladina spolehlivosti. Střed intervalu stem:[(T_D, T_H)] nazveme bodovým odhadem.
+Hodnotě stem:[\alpha] se říká hladina významnosti. Střed intervalu stem:[(T_D, T_H)] nazveme bodovým odhadem.
