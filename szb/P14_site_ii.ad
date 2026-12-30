@@ -160,7 +160,7 @@ digraph {
 
 === Core-based Tree
 
-Nejprve je ustanoveno jádro (core) a body setkání (meeting point). Tyto body mohou zájemci o broadcast kontaktovat. Snižuje režii, ale je nutná iniciativa ze strany účastníků a jádro musí být dostupné. Týká se protokolů: CBT, PIM-SM.
+Nejprve je ustanoveno jádro (core) a body setkání (meeting point). Tyto body mohou zájemci o multicast kontaktovat. Snižuje režii, ale je nutná iniciativa ze strany účastníků a jádro musí být dostupné. Týká se protokolů: CBT, PIM-SM.
 
 [graphviz]
 ....
@@ -233,7 +233,7 @@ Obecný způsob transportu dat od aplikace k aplikaci. Nemá tušení, co za dat
 
 | Hlavička
 | zdrojový a cílový port, délka dat, checksum
-| zdrojová a cílový port, délka dat, checksum, sekvenční číslo segmentu, naposledy potvrzené číslo segmentu, délka okna, ...
+| zdrojový a cílový port, délka hlavičky, checksum, sekvenční číslo segmentu, naposledy potvrzené číslo segmentu, délka okna, ...
 
 | Použití
 | DNS, TFTP, real-time a multicastové přenosy

@@ -63,7 +63,7 @@ Dynamic Host Configuration Protocol (DHCP)::
 Dynamicky přiděluje zařízením (MAC adresám) IP adresy.
 
 Address Resolution Protocol (ARP)::
-Překládá MAC adresy na IP adresy.
+Překládá IP adresy na MAC adresy.
 
 IPv4::
 * 32 bitů
@@ -78,7 +78,7 @@ IPv6::
 * typy adres: unicast, multicast, anycast
 * zkracování zápicu: vynechání levých nul, vynechání bloku obsahujícího jen nuly
 * podpora zabezpečení - IPSec (AH + ESP) autentizace i šifrování, správa šifrovacích klíčů
-* nepodporuje fragmentaci, nastane chyba a data se musí rozdělit do více paketů
+* směrovače nefragmentují, nastane chyba a odesílatel musí data rozdělit do více paketů
 * podpora mobility a real-time přenosů
 * příklad: 2001:0db8:85a3:08d3:1319:8a2e:0370:7344
 
@@ -87,7 +87,7 @@ Adresa služby (16bitové číslo, 0-65535). Náleží do L4/transportní vrstvy
 
 == Signály
 
-Binární data jsou na L1/vrstvě datového spoje zakódována jako signály.
+Binární data jsou na L1/fyzické vrstvě zakódována jako signály.
 
 Signál::
 Časová funkce reprezentující změny fyzikálních vlastnosti přenosového média
