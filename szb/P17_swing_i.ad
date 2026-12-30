@@ -29,7 +29,7 @@ NOTE: To samé v méně bodech.
 
 == Specifikace požadavků
 
-Popis služeb, kterými má software nabízet, a omezení na tyto služby uvalené.
+Popis služeb, které má software nabízet, a omezení na tyto služby uvalených.
 
 Funkční požadavek::
 Jak by se měl systém v konkrétní situaci chovat.
@@ -60,9 +60,9 @@ NOTE: Taková specifikace neexistuje.
 
 .Metody
 * DeMarco: Structured Analysis and System Specification (SASS)
-* Gane Sorson: Logical Modelling (LM) (kontext, ERD, DFD)
+* Gane-Sarson: Logical Modelling (LM) (kontext, ERD, DFD)
 * Yourdon: Modern Structured Analysis (YMSA)
-* Structured System Analysis and Design Methods (SSADM)
+* Structured Systems Analysis and Design Method (SSADM)
 
 == Objektově orientovaná analýza
 
@@ -70,7 +70,7 @@ NOTE: Taková specifikace neexistuje.
 
 .Metody
 * Jim Rumbaugh: Object Modeling Technique (OMT)
-* Kruechten et al: Rational Unified Process (RUP)
+* Kruchten et al: Rational Unified Process (RUP)
 * Booch-Jacobson-Rumbaugh: Unified Process (UP)
 
 === Unified process:
