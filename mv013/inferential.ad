@@ -8,7 +8,7 @@ Když chceš z data něco odvodit, musíš je modelovat. Jak ale zvolit parametr
 == Parameter estimation
 
 Parameter estimation::
-Když se snažíš vymyslet, jaké asi hodnoty mají parametery té které distribuce mít, aby co nejlíp pasovala na tvoje samply.
+Když se snažíš vymyslet, jaké asi hodnoty mají parametry té které distribuce mít, aby co nejlíp pasovala na tvoje samply.
 
 Point estimate::
 Počítáš jeden konkrétní nejlepší odhad -- jedno číslo. Jak? Třeba pomocí _Maximum likelihood estimate_ nebo _Method of moments_.
@@ -26,7 +26,7 @@ Maximum likelihood estimate (MLE)::
 Takové stem:[\hat{\theta}], že stem:[\hat{\theta} = \argmax_{\theta \in \Theta}L(\theta)].
 
 Method of moments::
-Alternativa k maximum likelihood. Víš jak chceš, aby stem:[\mu(\theta) = \overline{X}]? Tak si vyrobil tolik takových rovnic, kolik máš parametrů modelu v stem:[\theta] a vyřeš soustavu rovnic:
+Alternativa k maximum likelihood. Víš jak chceš, aby stem:[\mu(\theta) = \overline{X}]? Tak si vyrob tolik takových rovnic, kolik máš parametrů modelu v stem:[\theta] a vyřeš soustavu rovnic:
 +
 [stem]
 ++++
@@ -115,12 +115,12 @@ Alternative hypothesis stem:[H_1]::
 Parametr spadá do nějakého intervalu hodnot. stem:[H_0] a stem:[H_1] se vždy vzájemně vylučují.
 
 Metafora se soudem::
-Podobně jako u soudu tu platí presumpce nevinný. Předpokládáme, že stem:[H_0] je _pravda_, dokud nedokážeme opak. Nicméně, pokud se nám nepodaří vyvrátit stem:[H_0], tak nevíme jestli stem:[H_0] nebo stem:[H_1] platí.
+Podobně jako u soudu tu platí presumpce neviny. Předpokládáme, že stem:[H_0] je _pravda_, dokud nedokážeme opak. Nicméně, pokud se nám nepodaří vyvrátit stem:[H_0], tak nevíme jestli stem:[H_0] nebo stem:[H_1] platí.
 
 Type I error::
 Když zavrhneš stem:[H_0], ačkoli je pravdivá.
 
-Type II errror::
+Type II error::
 Když nezavrhneš stem:[H_0], ačkoli stem:[H_1] je pravdivá.
 
 stem:[p]-value::
