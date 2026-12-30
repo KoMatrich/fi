@@ -61,7 +61,7 @@ Digitální::
 Posílají binární signály. Jsou buď stisknuté nebo ne. Typickým příkladem je klávesnice, ale taky tlačítka na gamepadu, myši, atd.
 
 Analogová::
-Posílají spojité signály. Typickým příkladem je analogový joystick, ale taky např. tlačítka na gamepadu, která mohou mít různou intenzitu stisku. Patří sem, ale taky motion sensory jako kinect, gyroskop, akcelerometr, atd.
+Posílají spojité signály. Typickým příkladem je analogový joystick, ale taky např. tlačítka na gamepadu, která mohou mít různou intenzitu stisku. Patří sem ale taky motion sensory jako kinect, gyroskop, akcelerometr, atd.
 +
 NOTE: Mechanické klávesnice, které mnohdy taky posílají spojité signály, zdá se nikdo zatím moc nepoužil.
 
@@ -96,14 +96,14 @@ image::./img/vph05_meta_interface.jpg[width=400]
 TIP: link:https://about.meta.com[Meta] rozhraní != Oculus Quest
 
 Spatial (prostorová) rozhraní::
-Nejsou "bežnou" součástí herního světa, ale nejsou ani mimo něj.
+Nejsou "běžnou" součástí herního světa, ale nejsou ani mimo něj.
 +
 .Forza
 image::./img/vph05_spatial_interface.jpg[width=400]
 
 === Virtuální realita (VR)
 
-Virtuální realita hranici mezi fyzickými a virtuálními rozhraními tak trochu stírá. Hráči si sice nemohou sáhnout na virtuální rozhraní, ale mohou se na ně dívat z blízka a sahat na ně ovladači nebo je ovládat gesty.
+Virtuální realita hranici mezi fyzickými a virtuálními rozhraními tak trochu stírá. Hráči si sice nemohou sáhnout na virtuální rozhraní, ale mohou se na ně dívat zblízka a sahat na ně ovladači nebo je ovládat gesty.
 
 === Brain computer interaction (BCI)
 
@@ -138,14 +138,14 @@ Problém s mapováním je při podpoře různých vstupních zařízení. "B" m�
 
 == Audio ve hrách
 
-Audio je důležité pro vytvoření atmosféry a imerze. Většina her má nějaký zvuk, ať už je to hudba (tvoří mood), zvuky prostředí (tvoří mood a zároveň informuje hráče), nebo dialogy postav (příběh). 
+Audio je důležité pro vytvoření atmosféry a imerze. Většina her má nějaký zvuk, ať už je to hudba (tvoří mood), zvuky prostředí (tvoří mood a zároveň informují hráče), nebo dialogy postav (příběh). 
 
 === Propagace zvuku ve scéně
 
 Zvuk lze ve scéně propagovat různými způsoby s různou složitostí. Nejjednodušší varianta nijak neřeší scénu a jen přehraje zvuk (2D zvuk). Pro lepší imerzi je vhodné použít různé efekty které modelují propagaci zvuku skrz prostředí (3D zvuk).
 
 Distance attenuation::
-Zvuk se zeslabuje s vzdáleností. V reálném světě je zeslabení kvadratické, ve hrách se pro aproximaci používá i lineární zeslabení.
+Zvuk se zeslabuje se vzdáleností. V reálném světě je zeslabení kvadratické, ve hrách se pro aproximaci používá i lineární zeslabení.
 
 Propagation::
 Objekty ve scéně mohou zvuk blokovat, odrážet a zeslabovat.
@@ -159,7 +159,7 @@ Ozvěna a dozvuk::
 Zvuk se odráží od překážek a dostává se k uchu několikrát po sobě. Tomuto efektu se říká také "wet sound".
 +
 * Přímý zvuk - zvuk, který přijde přímo od zdroje.
-* Dozvuk - zvuk, který se odráží od blízkých překážek. Člověk jej vnímá jakou souvislý zvuk.
+* Dozvuk - zvuk, který se odráží od blízkých překážek. Člověk jej vnímá jako souvislý zvuk.
 * Ozvěna - zvuk, který se odráží od vzdálených překážek. Člověk ji vnímá jako zopakování původního zvuku.
 
 Dopplerův efekt::
@@ -209,10 +209,10 @@ ISO/OSI model::
 * Aplikační vrstva - konkrétní aplikace a služby (HTTP, FTP, SSH, DNS, ...).
 
 IP network::
-Graf po kterém putují pakety dat. Data putují přes několik routerů, které se snaží najít nejkratší cestu k cíli. Kvůli konečné rychlosti světla dochází při přenosu ke spoždění.
+Graf po kterém putují pakety dat. Data putují přes několik routerů, které se snaží najít nejkratší cestu k cíli. Kvůli konečné rychlosti světla dochází při přenosu ke zpoždění.
 
 Posílání dat přes TCP::
-* Přijaté data jsou seřazena do správného pořadí.
+* Přijatá data jsou seřazena do správného pořadí.
 * Pokud nějaký paket chybí, je znovu odeslán.
 * Základní kontrola chyb (checksum).
 * Množství dat je omezeno a upravuje se podle chování sítě.
@@ -220,7 +220,7 @@ Posílání dat přes TCP::
 Posílání dat přes UDP::
 * Data jsou posílána bez záruky doručení.
 * Data mohou dorazit v jiném pořadí, než byla odeslána.
-* Nemá žádnou kontrolu chyb.
+* Základní kontrola chyb (checksum), ale poškozená data se jen zahodí.
 
 Přenosová rychlost::
 Maximální množství dat, které může být přeneseno za jednotku času. Měří se v bit/s a odvozených jednotkách (kbit/s, Mbit/s, Gbit/s).
@@ -239,7 +239,7 @@ Procento ztracených paketů.
 
 === Metody redukce latence
 
-Stav hry u jednotlivých hráčů a na serveru jsou desynchronizovány kvůli latenci. Jako "správný" stav hry se bere typicky stav na serveru. 
+Stav hry u jednotlivých hráčů a na serveru je desynchronizován kvůli latenci. Jako "správný" stav hry se bere typicky stav na serveru. 
 
 .State inconsistency due to latency <<netwok-delay>>.
 image::./img/vph05_network_delay.jpg[width=400]
@@ -258,7 +258,7 @@ Pro objekty řízené serverem funguje dobře, ale pro ostatní hráče je čast
 Lag compensation (time warp)::
 Snaží se vyřešit problém, kdy hráč střílí na místo, kde byl protihráč v minulosti, ale kvůli latenci se protihráč už posunul. 
 +
-* Server si drží historii stavů hry a odhaduje spoždění hráčů.
+* Server si drží historii stavů hry a odhaduje zpoždění hráčů.
 * Když hráč střílí, server se podívá do historie a zjistí, kde byl protihráč v době, kdy hráč střílel.
 
 Data compression::
@@ -269,16 +269,16 @@ Méně dat = rychlejší přenos a zpracování.
 * Komprese vlastností objektů - např. rotace jako 3 floaty místo čtyř, pozice s nižší přesností, atd.
 
 Vizuální triky::
-Akce trvá delší dobu, během které se zobrazuje animace, která zakrývá spoždění. Např. když hráč střílí, zobrazí se animace výstřelu, která trvá déle, než je spoždění.
+Akce trvá delší dobu, během které se zobrazuje animace, která zakrývá zpoždění. Např. když hráč střílí, zobrazí se animace výstřelu, která trvá déle, než je zpoždění.
 
 === TCP vs. UDP
 TCP má spoustu skvělých vlastností které ho ale zpomalují. Hry proto často používají UDP a řeší si problémy s doručením dat samy.
 
 Ztráta paketů::
-Pokud TCP nedoručí packet opakuje jeho odeslání, což může spomalit doručení celé zprávy. Hra nemusí čekat na znovu odeslaný paket, data stejně zachvíli přijdou znovu spolu s novým stavem. 
+Pokud TCP nedoručí paket, opakuje jeho odeslání, což může spomalit doručení celé zprávy. Hra nemusí čekat na znovu odeslaný paket, data stejně za chvíli přijdou znovu spolu s novým stavem. 
 
 Packet order::
-TCP zachovává pořadí paketů, takže musí čekat na doručení všech předchozích paketů. Pkud hra dokáže zpracovávat pakety nezávisle, ušetří tím čas.
+TCP zachovává pořadí paketů, takže musí čekat na doručení všech předchozích paketů. Pokud hra dokáže zpracovávat pakety nezávisle, ušetří tím čas.
 
 Basic error detection::
 TCP má kontrolní součet, který kontroluje, zda data dorazila v pořádku. Hra může korektnost dat ověřit na základě obsahu - např. zda změna pozice je v rámci rozumného limitu.
@@ -289,7 +289,7 @@ TCP má kontrolní součet, který kontroluje, zda data dorazila v pořádku. Hr
 
 === 1. Pre-produkce
 
-Během _pre-produkce_, která obvykle trvá týdny až měsíce (nebo roky v nejmenovaných případech) jde o to příjít na: <<cg>>
+Během _pre-produkce_, která obvykle trvá týdny až měsíce (nebo roky v nejmenovaných případech) jde o to přijít na: <<cg>>
 
 * O čem hra má být.
 * Kdo je její cílovka.
@@ -340,7 +340,7 @@ Alpha::
 Hra je "hotová" ve smyslu, že hypoteticky obsahuje všechno, co má mít. Dá se zahrát od začátku do konce. Assety můžou chybět nebo nebýt `final_final`, ale funkcionalita by tam měla být všechna.
 
 Beta::
-Masová genocida brouků. Do této fáze se často zapojuje velké množství tzv. testerů -- masochistických, neplacených semi-dobrovolníků, kteří brouky pomáhají hledat, aby je mohli vývojáři zmasakrovat. Testeři mnohdy přichází z řad rodiny a přátel vývojářů, nebo jsout to studenti herních oborů.
+Masová genocida brouků. Do této fáze se často zapojuje velké množství tzv. testerů -- masochistických, neplacených semi-dobrovolníků, kteří brouky pomáhají hledat, aby je mohli vývojáři zmasakrovat. Testeři mnohdy přichází z řad rodiny a přátel vývojářů, nebo jsou to studenti herních oborů.
 
 Gold master::
 Hra je ready k vypálení na CDčko, disketu nebo vinyl.
@@ -359,14 +359,14 @@ Tradiční jednorázová platba buď v kamenném obchodě (retail) nebo online (
 Gratis a/nebo open-source::
 Hra je zdarma a její zdrojový kód může být dokonce veřejně dostupný. Hráči mohou hru upravovat a distribuovat dál.
 +
-Hry se do tohoto modelu většinou spadnou až po dostatečně dlouhé době (abandonware).
+Hry do tohoto modelu většinou spadnou až po dostatečně dlouhé době (abandonware).
 +
 TIP: Víš, že sem spadá třeba link:https://github.com/id-Software/Quake[Quake], link:https://github.com/id-Software/DOOM[DOOM] nebo link:https://github.com/id-Software/wolf3d[Wolfenstein 3D]?
 
 Games as a service (GaaS)::
-Různé taktiky, jak hru monetizovat i po té, co si ji hráč koupil, aby za ni platil kontinuálně. Mezi tyto taktiky patří např. subscripce, mikrotransakce, reklamy, atd.
+Různé taktiky, jak hru monetizovat i poté, co si ji hráč koupil, aby za ni platil kontinuálně. Mezi tyto taktiky patří např. subscripce, mikrotransakce, reklamy, atd.
 
-Subscription model / předplatné / pay-to-pay::
+Subscription model / předplatné / pay-to-play::
 Hráči platí pravidelně (měsíčně, ročně) za přístup k hře. Hra je poté hráči k dispozici po celou dobu, kdy platí.
 
 Freemium::
@@ -388,13 +388,13 @@ Noise::
 Množina funkcí generujících pseudo-náhodné hodnoty, které jsou spojité. Používá se při generování terénu, obláčků, všemožných textur, zkrátka všude.
 
 Perlin noise::
-Noise, který vymyslel Ken Perlin, když pracoval na filmu Tron (1982) v Disney. Má tu krásnou vlastnost, že není patentovaný. <<perlin>>
+Noise, který vymyslel Ken Perlin, když měl za sebou práci na filmu Tron (1982) pro Disney. Má tu krásnou vlastnost, že není patentovaný. <<perlin>>
 
 Simplex noise::
-Vylepšený Perlin noise, který taky vymyslel Ken Pelin. Tenhle už si patentovat nechal. <<perlin>>
+Vylepšený Perlin noise, který taky vymyslel Ken Perlin. Tenhle už si patentovat nechal. <<perlin>>
 
 L-systém::
-Něco, co náramně připomíná formální gramatiku, ale aplikuje to pravidla v jedné iteraci "paralelně" na všechny aplikovatelné symboly. Používá se při generování stromů, rostlin, a obecně věcí, co mají větvě.
+Něco, co náramně připomíná formální gramatiku, ale aplikuje to pravidla v jedné iteraci "paralelně" na všechny aplikovatelné symboly. Používá se při generování stromů, rostlin, a obecně věcí, co mají větve.
 
 == Serious games
 
@@ -431,7 +431,7 @@ Gamifikace ale mnohdy zůstává u jednoduchých herních prvků, jako jsou achi
 [bibliography]
 == Zdroje
 
-* Nové části otázky je vypracována dle prezentací z předmětu link:https://is.muni.cz/auth/el/fi/podzim2022/PV255/um/lec/[PV255].
+* Nové části otázky jsou vypracovány dle prezentací z předmětu link:https://is.muni.cz/auth/el/fi/podzim2022/PV255/um/lec/[PV255].
 * [[[netwok-delay,1]]] https://is.muni.cz/auth/el/fi/podzim2022/PV255/um/lec/Networking_in_computer_games.ppsx
 * [[[cg,2]]] https://www.cgspectrum.com/blog/game-development-process
 * [[[g2,3]]] https://www.g2.com/articles/stages-of-game-development
@@ -441,5 +441,5 @@ Gamifikace ale mnohdy zůstává u jednoduchých herních prvků, jako jsou achi
 * [[[figma, 7]]] https://www.figma.com/resource-library/difference-between-ui-and-ux/
 * [[[perlin, 8]]] https://en.wikipedia.org/wiki/Perlin_noise
 * [[[serious, 9]]] https://grendelgames.com/what-are-serious-games/
-* [[[serious-terminology, 10]]] https://grendelgames.com/serious-games-terminology/
-* [[[serious-types, 11]]] https://grendelgames.com/what-are-the-five-types-of-serious-games/
+* [[[serious-terminology, 10]]] https://web.archive.org/web/20240917175850/https://grendelgames.com/serious-games-terminology/
+* [[[serious-types, 11]]] https://web.archive.org/web/20241108023957/https://grendelgames.com/what-are-the-five-types-of-serious-games/
