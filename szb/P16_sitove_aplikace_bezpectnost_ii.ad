@@ -12,7 +12,7 @@ _PB156_
 
 == Zabezpečení síťové komunikace
 
-Množí se případy, kdy má jedna stránky více oddílů, které by měly býti přístupné různým množinám lidí. Je tedy nutné zamezit ostatním lidem, aby se do těchto oddílů dostali navázáním vlastního spojení i útokem zprostřed (man-in-the-middle attack).
+Množí se případy, kdy má jedna stránka více oddílů, které by měly býti přístupné různým množinám lidí. Je tedy nutné zamezit ostatním lidem, aby se do těchto oddílů dostali navázáním vlastního spojení i útokem zprostřed (man-in-the-middle attack).
 
 Autentizace::
 Ověření totožnosti. Jedinec nebo skupina je tím, za koho se vydává.
@@ -31,10 +31,10 @@ Důvěrnost (confidentiality)::
 Pouze příjemce a odesílatel by měli zprávě rozumět. Zajišťuje šifrování.
 
 Integrita::
-Zprávu nesmí jít upravit cestou, aniž by si toho příjemce všiml. Zajištuje hashování a digitální podepisování.
+Zprávu nesmí jít upravit cestou, aniž by si toho příjemce všiml. Zajišťuje hashování a digitální podepisování.
 
 Nepopiratelnost (non-repudiation)::
-Odesílatel nemůže popřít, že zprávu odeslal. Zajištuje digitální podepisování.
+Odesílatel nemůže popřít, že zprávu odeslal. Zajišťuje digitální podepisování.
 
 === Implementace autentizace
 
@@ -50,11 +50,11 @@ Náhodnými čísly obousmerně::
 Alice pošle Bobovi náhodné číslo, ten ho zašifruje a připojí druhé náhodné číslo, které pro změnu zašifruje Alice a pošle zpět.
 
 Řetězcem důvěryhodných autorit::
-Certifikační autority (CA), kterým implicitně věříme, podepíšou veřejný klíč někomu jinému, a tak se na danou dobu závažou, že daný klíč se skutečně váže k uvedené osobě. No, a ta osoba může udělat to samé pro někoho dalšího, atd.
+Certifikační autority (CA), kterým implicitně věříme, podepíšou veřejný klíč někomu jinému, a tak se na danou dobu zavážou, že daný klíč se skutečně váže k uvedené osobě. No, a ta osoba může udělat to samé pro někoho dalšího, atd.
 
 == Šifrování
 
-Zajišťuje důvernost přenosu.
+Zajišťuje důvěrnost přenosu.
 
 Symetrická kryptografie::
 Obě strany sdílí jeden klíč, který používají k zašifrování zpráv.
@@ -62,7 +62,7 @@ Obě strany sdílí jeden klíč, který používají k zašifrování zpráv.
 * Data Encryption Standard (DES)
 
 Asymetrická (public-key) kryptografie::
-Odesílatel používá veřejný klíč protistrany k zašifrování zprávy. Příjemce používá svůj soukromý klíč k dešifrování zprávy. Veřejný a soukromý klíč jsou dvě různá, leč provázaná čísla, jenž byla zvolena tak, aby se soukromý klíč počítal jen ze znalosti toho veřejného fakt blbě.
+Odesílatel používá veřejný klíč protistrany k zašifrování zprávy. Příjemce používá svůj soukromý klíč k dešifrování zprávy. Veřejný a soukromý klíč jsou dvě různá, leč provázaná čísla, jež byla zvolena tak, aby se soukromý klíč počítal jen ze znalosti toho veřejného fakt blbě.
 * Diffie-Hellman (ano, i když ve výsledku komunikují symetricky)
 * Rivest-Shamir-Adleman (RSA)
 * ElGamal
@@ -84,7 +84,7 @@ Používá asymetrickou kryptografii, ale obráceně než šifrování. Odesíla
 
 V Česku zajišťuje: Česká pošta, První certifikační autorita, eIdentity.
 
-== Zabezpečení v prokolech
+== Zabezpečení v protokolech
 
 === IPSec
 
@@ -109,7 +109,7 @@ IPSec hlavička se vloží před IP hlavičku a vygeneruje se nová IP hlavička
 
 === Secure Socket Layer (SSL) a Transport Layer Security (TLS)
 
-Zabezpečují transportní vrstvu za cenu úpravy aplikačních protokolů, proto exituje HTTPS a FTPS. TLS (aktuálně 1.3) je nové SSL. SSL je deprekované. Používá algoritmus Diffie-Hellman k navázání zabezpečené komunikace.
+Zabezpečují transportní vrstvu za cenu úpravy aplikačních protokolů, proto existuje HTTPS a FTPS. TLS (aktuálně 1.3) je nové SSL. SSL je deprekované. Používá algoritmus Diffie-Hellman k navázání zabezpečené komunikace.
 
 ,,Nehodí'' se do OSI modelu, jelikož poskytuje službu -- zabezpečení -- transportní vrstvě, ale aplikace mají tendenci používat TLS jako kdyby to byla transportní vrstva.
 
