@@ -37,9 +37,9 @@ Conditions a actions.
 
 What is selector and sequence in the behavior tree? Give their examples.::
 Discuss example on slide 6. Think about alternate sequences and selectors on slide 9.::
-Vnitřní uzly behavior tree. *Potomci jsou vyhodnocování ve striktiním pořadí.* Selector je efektivně liné ořítko. Sequence je pak líné andítko.
+Vnitřní uzly behavior tree. *Potomci jsou vyhodnocováni ve striktním pořadí.* Selector je efektivně líné ořítko. Sequence je pak líné andítko.
 +
-TIP: Přestav si jak to funguje v céčku. Selector skončí u prvního dítěte, co vrátí `true`. Sequence u prvního, co vrátí `false`.
+TIP: Představ si jak to funguje v céčku. Selector skončí u prvního dítěte, co vrátí `true`. Sequence u prvního, co vrátí `false`.
 
 Why are non-deterministic behavior trees helpful? Can you describe it using an example?::
 Aby to AI vypadalo složitější, než je, tak můžeš potomka vybrat náhodně. Chceš to jen u některých composites.
@@ -52,7 +52,7 @@ When parallel versions of sequence and selector are helpful? Describe it using a
 Třeba, když mám group AI a chci, aby každý vojáček dělal jinou činnost, ale všichni naráz.
 +
 * _Parallel sequence_ -- zkus všechny děti paralelně, pokud jeden selže, požádej ostatní aby přestali a vrať false.
-* _Prallel selector_ -- zkus všechny děti paralelně, selži, až pokud selžou všichni do jednoho.
+* _Parallel selector_ -- zkus všechny děti paralelně, selži, až pokud selžou všichni do jednoho.
 
 Why do we add data to behavior trees? What is the behavior blackboard? Demonstrate it on the example.::
 Velká kolekce dat, odkud můžou uzly číst a kam můžou psát. Může být globální nebo hierarchická (overriding, yay!)
@@ -61,7 +61,7 @@ Hodí se to například, pokud jeden uzel hledá viditelného protivníka, a jin
 
 Why and how we reuse behavior trees?::
 * Při vývoji, protože reuse je obvykle efektivnější (co se doby vývoje týče) než přepis.
-* Za běhu hry, protože pamět je resource a není radno s ní plýtvat.
+* Za běhu hry, protože paměť je resource a není radno s ní plýtvat.
 
 What do you think about behavior trees? Discuss their limitations.::
 * Je těžké udělat je tak, aby reagovaly rychle. Dají se ale použít interrupter dekorátory nebo zkombinovat s DFA.
@@ -96,7 +96,7 @@ What fuzzy set operators do you know and how do they work?::
 What is the fuzzy rule? Can you describe fuzzy rule inference?::
 * `IF 'antecedent A' THEN 'consequent B'`
 * Pokud jsme blízko odbočky a jedeme rychle, měli bychom zpomalit.
-* Crips inputs __**-Fuzzification->**__
+* Crisp inputs __**-Fuzzification->**__
   Fuzzy inputs __**-Fuzzy rules->**__
   Fuzzy outputs __**-Defuzzification->**__
   Crisp outputs
@@ -110,8 +110,8 @@ Pokud je pro jeden výstupní stav vícero pravidel, pak se ORují, tedy bere se
 * Rules
 ** `IF corner-entry AND going-fast THEN brake`
 ** `IF corner-exit AND going-fast THEN accelerate`
-** `IF corner-entry AND going-slow THEN acceleerate`
-** `IF corner-exit AND going-slow THEN acceleerate`
+** `IF corner-entry AND going-slow THEN accelerate`
+** `IF corner-exit AND going-slow THEN accelerate`
 * Inputs
 ** `corner-entry = 0.1`
 ** `corner-exit = 0.9`
@@ -123,7 +123,7 @@ Pokud je pro jeden výstupní stav vícero pravidel, pak se ORují, tedy bere se
 --
 
 Why and how do we use the Combs method in fuzzy logic decision making? Discuss it with help of the example from slides.::
-Combs metods využívá stem:[((p \land q) \implies r) \iff ((p \implies r) \lor (q \implies r))], aby zabránila kombinatorické explozi v počtu uvažovaných pravidel.
+Combs method využívá stem:[((p \land q) \implies r) \iff ((p \implies r) \lor (q \implies r))], aby zabránila kombinatorické explozi v počtu uvažovaných pravidel.
 +
 Z `IF a_1 AND a_2 AND ... AND a_n THEN c`, dělá `IF a_1 THEN c`, `IF a_2 THEN c`, ..., `IF a_n THEN c`.
 
@@ -131,7 +131,7 @@ What are fuzzy state machines? Discuss it with the help of an example.::
 Jako state machines, ale všechny stavy s degree of membership (DOM) > 0 jsou aktivní. Každou iteraci:
 +
 1. Procházej všechny aktivní stavy od toho s nejvyšším DOM.
-2. Projdi všechny přechody z aktuálního aktivního stavu a rozhodni jsem mají být fired.
+2. Projdi všechny přechody z aktuálního aktivního stavu a rozhodni, jestli mají být fired.
 3. Vytvoř nový seznam aktivních stavů.
 +
 NOTE: Funguje to, protože AND i OR jsou asociativní.
@@ -150,7 +150,7 @@ Akce jsou nepřímým důsledkem interpretace stavového vektoru.
 AI nemusí být jen reaktivní, ale může aktivně chtít něco robiť.
 
 What are goals and actions in goal-oriented behavior? How do they interact?::
-* _Goals_ (_Motives_) -- `jez`, `zabíjej nepřátele`, `zůstaň naživu`. Každý má prioritu (_Insistance_).
+* _Goals_ (_Motives_) -- `jez`, `zabíjej nepřátele`, `zůstaň naživu`. Každý má prioritu (_Insistence_).
 * _Actions_ -- interakce se světem, které má postava k dispozici.
 * Akce mění parametry, kterých se goals snaží dosáhnout.
 * _Simple selection_ -- vyber nejdůležitejší goal, vyber akci, která ho nejvíc plní.
@@ -167,12 +167,12 @@ Action: Sleep-In-Bed (Sleep –= 4)
 Action: Sleep-On-Sofa (Sleep –= 2)
 ----
 +
-Závěr, Eat má nejvyšší insistance, takže vyber Get-Raw-Food, protože to ji sníží nejvíce.
+Závěr, Eat má nejvyšší insistence, takže vyber Get-Raw-Food, protože to ji sníží nejvíce.
 
 Why and how do we use the overall utility in goal-oriented behavior?::
 Aby simíci šli na záchod před tím, než se půjdou znova napít.
 +
-* _Global utility_ (_Discontentment_, _Energy metric_) -- rovnice udávající celkovou insistance/nespokojenost/energii postavy. Např.: `Discontentment = Eat^2 + Bathroom^2`, pak si simík rozmyslí, jestli si dá tu limonádu předtím, než půjde na záchod.
+* _Global utility_ (_Discontentment_, _Energy metric_) -- rovnice udávající celkovou insistence/nespokojenost/energii postavy. Např.: `Discontentment = Eat^2 + Bathroom^2`, pak si simík rozmyslí, jestli si dá tu limonádu předtím, než půjde na záchod.
 
 How would you add timing into the goal-oriented behavior (GOB)?::
 1. Zakomponovat do `Discontentment`.
@@ -180,7 +180,7 @@ How would you add timing into the goal-oriented behavior (GOB)?::
 3. Pokaždé, když přijde na řadu vyhodnotit GOB, přepočítej aktuální goals, protože se můžou měnit i méně předvídatelně.
 
 How can we solve goal-oriented planning using search?::
-Ne všechny akce jde provést kdykoliv (třeba meč jde přibrousit jen před bojem), přístup výše tohle neuvažuje. Můžeme uvažovat sekvenci stem:[k] akcí, sestavit strom, prohledat ho do hlobky a vybrat tu nejlepší variantu.
+Ne všechny akce jde provést kdykoliv (třeba meč jde přibrousit jen před bojem), přístup výše tohle neuvažuje. Můžeme uvažovat sekvenci stem:[k] akcí, sestavit strom, prohledat ho do hloubky a vybrat tu nejlepší variantu.
 +
 Je to jednoduché, ale neefektivní (stem:[\mathcal{O}(nm^k)], kde stem:[n] je počet goals, stem:[m] počet dostupných akcí a stem:[k] počet kroků). Taky nemůže vědět, které akce budou v kterém kroku k dispozici.
 +
@@ -192,9 +192,9 @@ Každý způsob, jak může postava dosáhnout svého cíle nějak voní. Zápac
 == Rule-based systems
 
 What do rules look like in rule-based systems? How is the database matching processed?::
-Tradičně v expertních systémech. Májí podobu `IF Conditions THEN Action`, třeba `IF Whisker.health < 15 AND Whisker.has-radio THEN Sell the radio`.
+Tradičně v expertních systémech. Mají podobu `IF Conditions THEN Action`, třeba `IF Whisker.health < 15 AND Whisker.has-radio THEN Sell the radio`.
 +
-V každé iteraci se změní stav světa a zkontroluje se, která pravidla byla triggnuta. Pravidla mohou používát wildcards (`ANYONE`, `MY`), pak jsou unifikováná. Akce mění databázi nepřímo, zejména nemusí uspět. Pravidla mohou měnit ostatní pravidla.
+V každé iteraci se změní stav světa a zkontroluje se, která pravidla byla triggnuta. Pravidla mohou používat wildcards (`ANYONE`, `MY`), pak jsou unifikovaná. Akce mění databázi nepřímo, zejména nemusí uspět. Pravidla mohou měnit ostatní pravidla.
 +
 _Forward chaining_ -- aplikuj pravidla, dokud se něco mění.
 
