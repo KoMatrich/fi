@@ -21,7 +21,7 @@ image:./img/alexnet_filters.png[]
 [#input-maximization]
 == Maximalizace inputu
 
-Mějme síť, která klasifikuje obrázky tím, že každé třídě obrazků přiřadí pravděpodobnost. Nechť je stem:[y_j(I)] pravděpodobnost, že obrázek stem:[I] patří do třídy stem:[j]. Chceme získat obrázek stem:[I] "typický" pro třídu stem:[j].
+Mějme síť, která klasifikuje obrázky tím, že každé třídě obrázků přiřadí pravděpodobnost. Nechť je stem:[y_j(I)] pravděpodobnost, že obrázek stem:[I] patří do třídy stem:[j]. Chceme získat obrázek stem:[I] "typický" pro třídu stem:[j].
 
 Zafixujeme váhy a maximalizujeme:
 
@@ -80,7 +80,7 @@ Zafixujme output neuron stem:[i]. Mějme trénovací set:
 \mathcal{T} = \{ (\vec{x_1}, y_i(I_0\lbrack \vec{x_1} \rbrack)), ... (\vec{x_p}, y_i(I_0\lbrack \vec{x_p} \rbrack)) \}
 ++++
 
-kde stem:[\vec{x_h}] jsou náhodné binarní vektory.
+kde stem:[\vec{x_h}] jsou náhodné binární vektory.
 
 Natrénuj lineární model (ADALINE) s váhami stem:[w_1, ... w_l] na stem:[\cal T] minimalizací squared erroru (a regularizace). Tento model aproximuje původní síť -- vrací pravděpodobnost, že vybrané superpixely podle aproximované sítě odpovídají třídě stem:[i].
 

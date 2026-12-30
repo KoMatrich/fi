@@ -96,7 +96,7 @@ Squared error samplu stem:[(\bold{x}, \bold{d})]:
 E_{(\bold{x}, \bold{d})} = \sum_{t=1}^T \sum_{k=1}^N \frac{1}{2} (y_{tk} - d_{tk})^2
 ++++
 
-Gradient descent je podobný. Na začátku jsou všechny váhy inicalizovány poblíž 0 a pak iterativně přepočítávány:
+Gradient descent je podobný. Na začátku jsou všechny váhy inicializovány poblíž 0 a pak iterativně přepočítávány:
 
 [stem]
 ++++
@@ -148,7 +148,7 @@ Za předpokladu squared error:
 [#lstm]
 == Long Short-Term Memory (LSTM)
 
-RNN popsané výše mají dost problém s vanishing (nebo exploding) gradientem, pokud se stem:[\color{red} \sum_{k'=1}^H \sigma' \cdot W_{k'k}] nepohybuje blízko 1. Napamatují si dost kontextu. LSTM tento problém řeší.
+RNN popsané výše mají dost problém s vanishing (nebo exploding) gradientem, pokud se stem:[\color{red} \sum_{k'=1}^H \sigma' \cdot W_{k'k}] nepohybuje blízko 1. Nepamatují si dost kontextu. LSTM tento problém řeší.
 
 Buňka v klasické RNN bere aktuální prvek sekvence a hidden výstup z minulé iterace a prohání ho skrz *jednu* tanh vrstvu:
 
