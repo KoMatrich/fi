@@ -36,7 +36,7 @@ Při SGD vyvstává řada praktických otázek:
 .Velikost minibatch
 * Velká minibatch znamená přesnější gradient, ale s méně než lineárním ziskem.
 * Příliš malá minibatch naopak nevyužije všechna jádra procesoru.
-* Pokud chceš všechny samply v minibatch zpracovat paralelně, pak tě limituje i pamět tvého HW.
+* Pokud chceš všechny samply v minibatch zpracovat paralelně, pak tě limituje i paměť tvého HW.
 * Typicky to bývá mocnina dvou kvůli architektuře GPU.
 * Malá minibatch má vlivem své nepřesnosti regularizační efekt.
 
@@ -50,9 +50,9 @@ Mějme NN, kde:
 * input vektory stem:[\vec{x_k}] mají velikost 1,
 * pro očekávané výstupy platí stem:[|d_k| \in O(1)],
 * má "dost" hidden neuronů v každé vrstvě,
-* learning rate je konstatní a "dost" malý,
+* learning rate je konstantní a "dost" malý,
 
-pak gradient descent lineárně konverguje (s velkou pravděpodobností) v globalním minimu s nulovou chybou.
+pak gradient descent lineárně konverguje (s velkou pravděpodobností) ke globálnímu minimu s nulovou chybou.
 ====
 
 [#momentum]
@@ -71,7 +71,7 @@ kde stem:[0 < \alpha < 1] je "vliv" hybnosti.
 [#learning-rate]
 == Learning rate
 
-Hlavní parametr ovlivnující trénování NN. Pokud nevíš, jakou hodnotou začít:
+Hlavní parametr ovlivňující trénování NN. Pokud nevíš, jakou hodnotou začít:
 
 --
 * podívej se, co funguje jinde, nebo
@@ -97,7 +97,7 @@ kde stem:[\varepsilon_0] je počáteční learning rate a stem:[s] je počet kro
 
 === Exponential scheduling
 
-S přibývajícími iteracemi se zmenšuje *ještě ryhleji*.
+S přibývajícími iteracemi se zmenšuje *ještě rychleji*.
 
 [stem]
 ++++
@@ -170,7 +170,7 @@ Diferencovatelnost::
 Jinak by gradient descent nefungoval.
 
 Nelineárnost::
-Lineární (třeba pass-through) vícevrstvé NN jsou ekvivaletní jednovrstvé NN.
+Lineární (třeba pass-through) vícevrstvé NN jsou ekvivalentní jednovrstvé NN.
 +
 NOTE: Unit step function *není* lineární. Ty důkazy dávají smysl.
 
@@ -247,7 +247,7 @@ E(\vec{w}) &= - \frac{1}{p} \sum_{k=1}^p \sum_{j \in Y} d_{kj} \ln(y_j)
 * Prý platí SELU > ELU > leakyReLU > ReLU > tanh > logistic
 * U výstupních neuronů záleží na aplikaci:
 ** Pro aproximaci funkcí typicky lineární.
-** Pro binarní klasifikaci logistic sigmoid.
+** Pro binární klasifikaci logistic sigmoid.
 ** Pro nebinární klasifikaci softmax.
 --
 
@@ -259,9 +259,9 @@ Předpokládejme, že vstupy zpracováváme tak, aby nebyly příliš velké. Ve
 * střední hodnota byla 0
 * rozptyl byl 1
 
-Toto předzpracování bereme v úvahu při inicializaci vah. Inicializuje je tak, aby spadaly do intervalu stem:[\lbrack -w, w \rbrack], kde stem:[w] závisí na počtu vstupů neuronu.
+Toto předzpracování bereme v úvahu při inicializaci vah. Inicializujeme je tak, aby spadaly do intervalu stem:[\lbrack -w, w \rbrack], kde stem:[w] závisí na počtu vstupů neuronu.
 
-Například u tanh, chceme hodnotu stem:[w] zvolit tak, aby spadala té části tanh, která není příliš lineární (stem:[\lbrack -1, 1\rbrack]) ani saturovaná (mimo stem:[\lbrack -4, 4 \rbrack]). Pro neuron stem:[j] tedy stem:[w] volíme tak, aby směrodatná odchylka stem:[\xi_j] -- stem:[o_j] -- byla blízko hranice, na níž je stem:[\sigma] lineární. Pro náš tanh tak vychází:
+Například u tanh, chceme hodnotu stem:[w] zvolit tak, aby spadala do té části tanh, která není příliš lineární (stem:[\lbrack -1, 1\rbrack]) ani saturovaná (mimo stem:[\lbrack -4, 4 \rbrack]). Pro neuron stem:[j] tedy stem:[w] volíme tak, aby směrodatná odchylka stem:[\xi_j] -- stem:[o_j] -- byla blízko hranice, na níž je stem:[\sigma] lineární. Pro náš tanh tak vychází:
 
 [stem]
 ++++
@@ -291,7 +291,7 @@ w &= \sqrt{\frac{3}{n}} \\
 ++++
 
 Glorot & Bengio pro tanh::
-Za stem:[w] zvol stem:[\sqrt{\frac{6}{m + n}}], kde stem:[n] je počet neuronů o vrstvů níže a stem:[m] je počet neuronů v aktuální vrstvě.
+Za stem:[w] zvol stem:[\sqrt{\frac{6}{m + n}}], kde stem:[n] je počet neuronů o vrstvu níže a stem:[m] je počet neuronů v aktuální vrstvě.
 
 Glorot & Bengio s normálním rozdělením (2010)::
 Váhu zvol náhodně podle normálního rozdělení, kde stem:[\mu = 0] a stem:[\sigma^2 = \frac{2}{n + m}]. Vhodné pro neurony s pass-through, tanh, logistic, nebo softmax aktivační funkcí.
@@ -326,7 +326,7 @@ Ensemble methods::
 Natrénuj víc modelů a nech je hlasovat o výsledku.
 
 Bagging::
-Ensemble metoda, kdy z trénovacího setu uděláme stem:[k] trénovacích setů nahodným výběrem s tím, že vybrané samply vracíme zpátky "do pytle". Pro každý set natrénujeme model. Necháme je hlasovat buď průměrováním nebo hlasováním v závislosti na aplikaci.
+Ensemble metoda, kdy z trénovacího setu uděláme stem:[k] trénovacích setů náhodným výběrem s tím, že vybrané samply vracíme zpátky "do pytle". Pro každý set natrénujeme model. Necháme je hlasovat buď průměrováním nebo hlasováním v závislosti na aplikaci.
 
 Dropout::
 V každém kroku gradient descentu vyber množinu neuronů, které s určitou pravděpodobností vypneš -- nebudou se účastnit forward ani backward průchodu. Je to skoro jako trénovat vícero modelů najednou, které ale sdílí paměť.
