@@ -39,14 +39,14 @@
 
 ."Ideas"
 * types of BVH creation,
-* Terrain map optimizations through the similar to MIN MAP method (closer with more detial further with less based on multiple different level of detail maps), 
+* Terrain map optimizations through the similar to MIP map method (closer with more detail further with less based on multiple different level of detail maps), 
 * 2 types of parallelism,
 * ray-tracing / slicing in volume rendering,
 * Hilbert curve.
 
 == Fluid Simulation and Rendering
 
-Smoothed Particle Hydrodynamic::
+Smoothed Particle Hydrodynamics::
 +
 * simulate fluid using a set of particles (Lagrange)
 * compute forces using Euler
@@ -119,7 +119,7 @@ Newton's equations of motion::
 * stem:[\frac{\partial u_i}{\partial t} = \frac{f_i}{m_i}]
 
 Ordinary Differential Equation (ODE)::
-a differential equation of one variable (it may contain functions of that variables and its derivatives)
+a differential equation of one variable (it may contain functions of that variable and its derivatives)
 
 Moving particles::
 +
@@ -137,7 +137,7 @@ External forces::
 - model of fluid surface stem:[h(x, y, t)]
 - change of stem:[h] in time is given by stem:[\frac{\partial^2 h}{\partial t^2} = v^2 \nabla^2 h]
 - stem:[v] is the speed of waves
-- we need an auxilary function to solve discretely
+- we need an auxiliary function to solve discretely
 
 == Bounding Volume Hierarchies (BVH) for Ray Tracing
 
@@ -175,7 +175,7 @@ Vysvětlivka:
 
 Progressive Hierarchical Refinement (PHR)::
 +
-- progressivelly refined cut of existing auxilary BVH (using LBVH)
+- progressively refined cut of existing auxiliary BVH (using LBVH)
 
 Parallel Locally Ordered Clustering (PLOC)::
 +
@@ -183,7 +183,7 @@ Parallel Locally Ordered Clustering (PLOC)::
 - process the sorted sequence bottom-up
 - merge closest clusters, repeat until only one cluster remains (in parallel)
 
-Extended Morton Codes (EMS)::
+Extended Morton Codes (EMC)::
 +
 - 1st idea: encode object size
 - 2nd idea: variable lengths based on size of scene bbox
@@ -315,10 +315,10 @@ Cross-locate::
 == Terrains
 
 Tile-based::
-squares and hexagones
+squares and hexagons
 
 Mesh-based::
-regular and iregular (TIN)
+regular and irregular (TIN)
 
 Height map::
 + 
@@ -327,7 +327,7 @@ Height map::
 * given 4 points, the triangulation is ambiguous
 * rendered by indexing and triangle strips
 
-Digital countours::
+Digital contours::
 control points of spline curves
 
 Voxels::
@@ -344,7 +344,7 @@ Transitions::
 Real Terrain Data::
 +
 * Digital Elevation Models (DEM)
-* ČR: ČUZK
+* ČR: ČÚZK
 * World: USGS
 
 Larger outdoor environments::
@@ -361,10 +361,10 @@ require a lot of bandwidth, this is solved by:
 ** boundaries are too visible -> smooth morphing between levels
 ** rendering: break rings into smaller 2D footprint pieces -> reuse in and across levels
 ** optimization: viewer height -> coarser levels
-* tesselation: modern alternative/addition to ROAM/Clipmaps
+* tessellation: modern alternative/addition to ROAM/Clipmaps
 ** used with displacement maps
 
-=== Artifical Terrain Map (Fractal geometry)
+=== Artificial Terrain Map (Fractal geometry)
 
 Mid-point displacement::
 +
@@ -393,7 +393,7 @@ Fractional Brownian Motion::
 Normals::
 +
 * central differences
-* derivates of noise in lattice grid -> normals
+* derivatives of noise in lattice grid -> normals
 
 == Participating Media in Computer Graphics
 
@@ -406,7 +406,7 @@ Volume rendering::
 
 Radiative transfer in volumes::
 +
-* can be solved analyticall for homonogenous volumes
+* can be solved analytically for homogeneous volumes
 * has to be solved by numerical approximation otherwise
 * back-to-front / front-to-back compositing
 ** front-to-back can be terminated early when alpha ~ 1
