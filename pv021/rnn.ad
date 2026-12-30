@@ -189,7 +189,7 @@ Nový stav vznikne aplikací forget gate na minulý stav a input gate na kandid�
 Output gate stem:[\vec{o}_t = \sigma(W_o \cdot \vec{h}_{t-1} + U_o \cdot \vec{x}_t)]::
 Rozhoduje, co ze stavu stem:[\vec{C}_t] si záslouží dostat se ven z buňky.
 
-Output stem:[\vec{h}_t = \vec{o}_t \circ tanh(\vec{C}_t)]::
+Output stem:[\vec{h}_t = \vec{o}_t \circ \tanh(\vec{C}_t)]::
 Použití output gate obohacené o tanh, který hodnoty stavu vměstná do intervalu stem:[\lbrack -1, 1 \rbrack].
 
 NOTE: Obrázky ukradeny z výborného článku link:https://colah.github.io/posts/2015-08-Understanding-LSTMs/[Understanding LSTM Networks], který napsal Christopher Olah.
