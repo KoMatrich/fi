@@ -24,7 +24,7 @@ Laplacian je vlastně divergence gradientu: stem:[\Delta u = \text{div}(\nabla u
 
 == Difuze
 Imituje šíření tepla v 1D tyči / 2D ploše / ... Řídí se také rovnicí pro šíření tepla: stem:[u_t = \Delta u = u_{xx} + u_{yy}] (kde stem:[\Delta] je Laplaceův operátor).
-+
+
 Teplo se v takové ploše může šířit různými způsoby v závislosti na vlastnostech materiálu. Je možné že:
 
 1. Celý materiál ve všech směrech vede teplo stejně = *lineární difuze (LD)*.
@@ -41,11 +41,11 @@ Pokud vezmeme prostor všech různých Gaussovských rozmazání v různých ča
 - **Zachování průměrné hodnoty šedé**
 - **Princip maxima a minima** - se zvyšujícím se t se maximum jedině snižuje a minimum jedině zvyšuje
 - **Řešení je nezávislé na**
-    - **Posuvu hodnoty šedé** - “posun po ose Y”
-    - **Translaci** - “posun po ose X”
-    - **Škálování**
-- **Vlastnost porovnání** - pokud $u \leq v \rightarrow (T_tu) \leq (T_tv)$
-- Pro dimenze $\geq 2$ mohou vznikat nové extrémy
+    * **Posuvu hodnoty šedé** - “posun po ose Y”
+    * **Translaci** - “posun po ose X”
+    * **Škálování**
+- **Vlastnost porovnání** - pokud stem:[u \leq v \rightarrow (T_tu) \leq (T_tv)]
+- Pro dimenze stem:[\geq 2] mohou vznikat nové extrémy
 
 Chceme vypočítat stem:[u_{ij}^{k + 1}] pomocí aproximace Taylorova rozvoje:
 
