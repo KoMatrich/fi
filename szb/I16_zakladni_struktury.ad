@@ -22,7 +22,7 @@ _IB111, IB002_
 :olog: pass:[\(\olog\)]
 :olin: pass:[\(\olin\)]
 
-Abstraktní datová struktura je matematický model definovaný požadavky, které na něj mají jeho uživatelé (např. okamžitý přístup k nejvetšímu prvku). Neříká, jak přesně se má takový model implementovat.
+Abstraktní datová struktura je matematický model definovaný požadavky, které na něj mají jeho uživatelé (např. okamžitý přístup k největšímu prvku). Neříká, jak přesně se má takový model implementovat.
 
 == Seznam (list)
 
@@ -99,7 +99,7 @@ Potřebujeme indexy vstupního a výstupního konce. Problém zvyšování obou 
 * cyklit pomocí modulární aritmetiky (je třeba si navíc pamatovat délku fronty).
 
 Spojovaný seznam::
-Jelikož odebírat z konce spojovaného seznamu je složitejší, je začátek seznamu výstup z fronty a konec seznamu vstup do fronty. Každý prvek ve frontě si tak pamatuje, který prvek bude vyhozen po něm.
+Jelikož odebírat z konce spojovaného seznamu je složitější, je začátek seznamu výstup z fronty a konec seznamu vstup do fronty. Každý prvek ve frontě si tak pamatuje, který prvek bude vyhozen po něm.
 +
 NOTE: Je to obráceně než v čekárně, kde se při příchodu zeptáš ,,Kdo je tu poslední?''
 

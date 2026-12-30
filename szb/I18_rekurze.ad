@@ -29,7 +29,7 @@ Není-li koncová, je potřeba použít zásobník.
 
 == Rozděl a panuj
 
-Přístup dělení na problému na menší, ale podobné podproblémy. Kombinací řešení podproblémů získáme řešení celkové. Tento přístup se často implementuje pomocí rekurze.
+Přístup dělení problému na menší, ale podobné podproblémy. Kombinací řešení podproblémů získáme řešení celkové. Tento přístup se často implementuje pomocí rekurze.
 
 == Rekurzivní řadící algoritmy
 
@@ -47,7 +47,7 @@ Složitost: průměrně stem:[\Theta(n \log(n))]; stem:[\Theta(n^2)], pokud už 
 
 1. Vyber pivota.
 2. Rozděl posloupnost na dvě časti: menší než pivot a větší než pivot.
-3. Rekurzivně seřad obě části.
+3. Rekurzivně seřaď obě části.
 4. Zkombinuj obě části. (Reálně nedělá nic, protože už jsou ve stejném poli.)
 
 == Korektnost rekurzivních algoritmů

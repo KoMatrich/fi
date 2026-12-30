@@ -47,7 +47,7 @@ Binární strom, kde pro každý uzel stem:[n] platí
 * klíče uzlů v jeho *pravém* podstromě jsou *větší* než klíč uzlu stem:[n].
 --
 
-Je teoretickým základem pro složitejší stromové struktury.
+Je teoretickým základem pro složitější stromové struktury.
 
 Příklad::
 +
@@ -71,6 +71,8 @@ Inorder průchod::
 [source,python]
 ----
 def inorder(node):
+    if node is None:
+        return
     inorder(node.left)
     print(node.key)
     inorder(node.right)
@@ -81,6 +83,8 @@ Preorder průchod::
 [source,python]
 ----
 def preorder(node):
+    if node is None:
+        return
     print(node.key)
     preorder(node.left)
     preorder(node.right)
@@ -91,9 +95,11 @@ Postorder průchod::
 [source,python]
 ----
 def postorder(node):
+    if node is None:
+        return
     postorder(node.left)
     postorder(node.right)
-    print(node)
+    print(node.key)
 ----
 
 Následník uzlu stem:[n]::
@@ -103,7 +109,7 @@ Předchůdce uzlu stem:[n]::
 Je uzel obsahující *největší klíč menší* než `n.key`.
 
 Úplný binární strom::
-Všechna jeho patra, kromě nejnižšího jsou zaplňena. V nejnižším patře jsou listy nasoukané vlevo.
+Všechna jeho patra, kromě nejnižšího jsou zaplněna. V nejnižším patře jsou listy nasoukané vlevo.
 
 AVL-strom::
 BVS, kde délka nejdelší větve levého a pravého podstromu každého uzlu se liší nejvýše o 1.
@@ -135,7 +141,7 @@ Binární vyhledávání, ale nalezený uzel smažeme. Pokud měl děti, najdeme
 
 == Halda (heap)
 
-Strom splňující vlastnost haldy, t.j. klíč každého uzllu je větší než klíče jeho dětí. Kořen má největší klíč.
+Strom splňující vlastnost haldy, t.j. klíč každého uzlu je větší než klíče jeho dětí. Kořen má největší klíč.
 
 Používá se např. k implementaci prioritní fronty a v heap sortu.
 
@@ -151,7 +157,7 @@ Minimová halda::
 Kořen má nejmenší klíč.
 
 Heap sort::
-Vybudujeme haldu (stem:[\O(n)]) a postupně z ní odstraňujeme kořen (stem:[\O(1)]), což vždy následuje oprava haldy (stem:[\O(\log(n))]). Celková složitost je stem:[\O(n \cdot \log(n))].
+Vybudujeme haldu (stem:[\O(n)]) a postupně z ní odstraňujeme kořen (stem:[\O(1)]), načež vždy následuje oprava haldy (stem:[\O(\log(n))]). Celková složitost je stem:[\O(n \cdot \log(n))].
 
 === Implementace
 
@@ -161,13 +167,13 @@ Binární haldu lze implementovat pomocí pole:
 * Levý syn uzlu stem:[i] je na stem:[2i].
 * Pravý syn uzlu stem:[i] je na stem:[2i + 1].
 
-NOTE: Indexuješ-li od nuly, pak je to stem:[2i - 1] a stem:[2i + 2]
+NOTE: Indexuješ-li od nuly, pak je to stem:[2i + 1] a stem:[2i + 2]
 
 Rodič uzlu stem:[k] se nachází na stem:[\lfloor \frac{k}{2} \rfloor] (při indexování od 1).
 
 == Červeno-černý strom
 
-Binární vyhledávací strom, který ma uzly obarvené červenou nebo černou barvou a splňuje následující podmínky
+Binární vyhledávací strom, který má uzly obarvené červenou nebo černou barvou a splňuje následující podmínky
 
 --
 * kořen je černý,
@@ -176,7 +182,7 @@ Binární vyhledávací strom, který ma uzly obarvené červenou nebo černou b
 * pro každý uzel platí, že všechny cesty z něj do listu obsahují stejný počet černých uzlů.
 --
 
-Používá se k výpočtu ranku prvku (počet menších prvků zvýšený o jedna), při implementaci asociativní paměti a AVL-stromů.
+Používá se k výpočtu ranku prvku (počet menších prvků zvýšený o jedna), ale i při implementaci asociativní paměti.
 
 Černá výška uzlu stem:[n]::
 Počet černých uzlů na cestě z stem:[n] do některého z poddaných listů stem:[n]. Pokud je stem:[n] černý, nepočítá se.
@@ -190,17 +196,17 @@ Každý uzel výšky stem:[h] má černou výšku alespoň stem:[\frac{h}{2}].
 Jako BVS, ale každý uzel obsahuje kromě klíče a ukazatelů na potomky také barvu a ukazatel na rodiče.
 
 Rotace::
-Používájí se k opravě následků přidávání a odebírání uzlů.
+Používají se k opravě následků přidávání a odebírání uzlů.
 +
 image::./img/i17_rotace.png[width=500rem]
 
 Insert::
-Uzel vložíme do stromu stejně jako do BVS a obarvíme ho červeně. A strom opravíme. Jelikož oprava má konstantní složitost, je složitost stejná jako u BVS, t.j. stem:[\O(\log(n))].
+Uzel vložíme do stromu stejně jako do BVS a obarvíme ho červeně. A strom opravíme. Jelikož výška stromu je stem:[\O(\log(n))] a oprava má složitost nejvýše stem:[\O(\log(n))], je i celková složitost stem:[\O(\log(n))].
 +
 image::./img/i17_oprava.png[width=500rem]
 
 Delete::
-Uzel ostraníme stejně jako u BVS. Navíc, pokud byl červený, tak se nic neděje, ale pokud byl černý a
+Uzel odstraníme stejně jako u BVS. Navíc, pokud byl červený a neměl žádného syna, tak se nic neděje, jinak pokud
 +
 * měl jednoho syna, tak jeho syn zaujme jeho místo.
 * měl dva syny a jeden z nich je jeho následník, tak jeho místo zaujme syn-následník
@@ -220,7 +226,7 @@ B-strom stupně stem:[m] je strom, kde platí
 * všechny listy mají stejnou hloubku a jejich klíče jsou `null`.
 --
 
-Klíče ve vnitřních uzlech vymezují intervaly, do kterých spadají jejich postromy.
+Klíče ve vnitřních uzlech vymezují intervaly, do kterých spadají jejich podstromy.
 
 NOTE: V IB002 má B-strom nejméně stem:[t] dětí a nejvýše stem:[2t] dětí. Hodnota stem:[t] je minimální stupeň stromu.
 
@@ -254,7 +260,7 @@ Delete::
 Mazání probíhá vždy v listu. Pokud mazaný klíč není v listu, nahradíme ho za následníka, přesuneme ho do listu, a pak ho teprve smažeme.
 
 Preemptivní slučování::
-Pokud narazíme na uzel, co má stem:[t-1] uzlů, zvýšíme počet přesunem vhodného klíče na stem:[t].
+Pokud narazíme na uzel, co má stem:[t-1] klíčů, zvýšíme počet přesunem vhodného klíče na stem:[t].
 
 == Složitost základních operací
 
