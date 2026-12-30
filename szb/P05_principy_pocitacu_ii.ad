@@ -40,10 +40,10 @@ Násobí dvě čísla v doplňkovém kódu. Operandy jsou v 32-bitových registr
 
 === Sekvenční logické obvody
 
-Takové elektronické obvody sestávající se z logických hradel, kde výstup závisí nejen na aktulní kombinaci vstupů ale i na posloupnosti minulých vstupů.
+Takové elektronické obvody sestávající se z logických hradel, kde výstup závisí nejen na aktuální kombinaci vstupů ale i na posloupnosti minulých vstupů.
 
 Klopný obvod RS (reset, set)::
-Stavební prvek sekvenční obvodů. Řízený jedničkami:
+Stavební prvek sekvenčních obvodů. Řízený jedničkami:
 +
 image::./img/p05_rs.png[]
 +
@@ -69,9 +69,9 @@ Synchronizovaný obvod užívající klopné obvody k uchování výsledků.
 
 == Von Neumannova architektura
 
-Model digitálního počítače, který se sestává z: operační paměti, aritmeticko-logické jednotky (ALU), řídicí jednotku (CU), a vstupně/vstupních zařízení.
+Model digitálního počítače, který se sestává z: operační paměti, aritmeticko-logické jednotky (ALU), řídicí jednotky (CU) a vstupně/výstupních zařízení.
 
-* CU vykonává program uložené ve formě binárních instrukcí v paměti.
+* CU vykonává program uložený ve formě binárních instrukcí v paměti.
 * Místa v paměti jsou označena adresami.
 * Změna pořadí instrukcí je možná díky instrukcím podmíněného a nepodmíněného skoku.
 * Zpracování dat probíhá samočinně.
@@ -80,10 +80,10 @@ Model digitálního počítače, který se sestává z: operační paměti, arit
 
 Procesor je synchronní výpočetní a řídicí jednotka. Dá se na něj dívat taky jako na sloučení ALU a CU z Von Neumannovy architektury. Obsahuje:
 
-* _řadič_ -- intepretuje instrukce,
+* _řadič_ -- interpretuje instrukce,
 * _registry_ -- uchovávají operandy a instrukce,
 * _aritmeticko-logické jednotky_ a _jednotky plovoucí čárky_ -- vykonávají aritmetické operace,
-* _cache_ -- malá pamět zrychlující přístup do operační paměti.
+* _cache_ -- malá paměť zrychlující přístup do operační paměti.
 
 Takt procesoru::
 Základní frekvence (rychlost procesoru) -- počet taktů (cyklů hodin) za jednotku času.

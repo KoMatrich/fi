@@ -15,7 +15,7 @@ _PB150/PB151_
 Číselná soustava je způsob zápisu čísel.
 
 Nepoziční::
-Hodnota číslice nezávisí na jejím umístění v čísle. Jedničková souststava, římské číslice.
+Hodnota číslice nezávisí na jejím umístění v čísle. Jedničková soustava, římské číslice.
 
 Poziční (polyadické)::
 Hodnota číslice v čísle je stem:[\text{číslice} \cdot \text{báze}^\text{pozice číslice}]. Celé číslo je součtem hodnot číslic:
@@ -98,7 +98,7 @@ Dvojkový doplňkový kód::
 Záporné číslo lze získat inverzí čísla kladného a přičtením 1. Má jen jednu nulu a přetečení funguje. Dokáže vyjádřit čísla stem:[[-2^{n-1}, 2^{n-1} - 1\]].
 
 Binary Coded Decimal (BCD) kód::
-Binární zápis decimálních čísel. Využívá faktu, že to 4 bitů se vlezou číslice 0-9.
+Binární zápis decimálních čísel. Využívá faktu, že do 4 bitů se vlezou číslice 0-9.
 
 Rozvinutý (unpacked) BCD kód::
 Co číslice to bajt.
@@ -147,7 +147,7 @@ Mantissa::
 Číslo v přímém kódu, ale číslice nejvyššího řádu je vlevo. Resp. číslice druhého nejvyššího řádu je vlevo, neboť číslice nejvyššího řádu je 1, a proto se vynechává.
 
 Exponent::
-Je v kódu s posunutou nulou. Nejnižší reprezentovatelný exponent je 1. 0 je rezervována pro denormalizované čísla.
+Je v kódu s posunutou nulou. Nejnižší reprezentovatelný exponent je 1. 0 je rezervována pro denormalizovaná čísla.
 
 Normalizovaná čísla::
 Exponent není 0 ani 255. Mantissa udává desetinnou část za 1.
@@ -173,9 +173,9 @@ stem:[12.5_{10} = 1100.1_2 = 1.1001_2 \cdot 2^3 \rightsquigarrow \text{0|1000001
 Zobrazení mezi čísly a znaky. Každý znak má svoji ordinální hodnotu.
 
 Jednobajtová kódování::
-Lexikálně uspořadáné zobrazení mezi čísly z rozsahu stem:[[0, 256)] a znaky. Nejstandardnější je 7-bitové ASCII pokrývající potřeby anglické abecedy.
+Lexikálně uspořádané zobrazení mezi čísly z rozsahu stem:[[0, 256)] a znaky. Nejstandardnější je 7-bitové ASCII pokrývající potřeby anglické abecedy.
 +
-Existuje řada 8-bitových rozšíření ASCII pro českou abecedu. Např. Windows-1250 a IS0 8859-2.
+Existuje řada 8-bitových rozšíření ASCII pro českou abecedu. Např. Windows-1250 a ISO 8859-2.
 
 Vícebajtová kódování::
 Znaky za hranicemi ASCII jsou vyjádřeny více bajty. Standardem je Unicode a jeho formát UTF-8.
@@ -200,10 +200,10 @@ Sčítání v inverzním kódu::
 U sčítání v inverzním kódu provádíme kruhový přenos. Přenos z nejvyššího řádu přičteme k výsledku.
 
 Sčítání v dvojkovém doplňkovém kódu::
-Při sčítání se přenosy se znaménkového bitu ignorují. Přetečení nastává, pokud se nerovná přenos ze znaménkového bitu do znaménkového bitu.
+Při sčítání se přenosy ze znaménkového bitu ignorují. Přetečení nastává, pokud se nerovná přenos ze znaménkového bitu přenosu do znaménkového bitu.
 
 .Sčítání v IEEE 754
 1. denormalizujeme - doplníme jedničku k mantise
 2. srovnáme exponenty
 3. sečteme
-4. zpátky normalizujeme - opět odebereme jedna od mantisy
+4. zpátky normalizujeme - opět odebereme jedničku od mantisy
