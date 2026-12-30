@@ -20,7 +20,7 @@ stem:[\text{div} j = \nabla^T j = (\partial_x, \partial_y) \cdot (j_1, j_2) = \p
 Laplacian stem:[\Delta]::
 Jak se mění teplota v daném místě s časem, proto to odpovídá derivaci teploty podle času.
 +
-Laplacian je vlastně divergence gradientu: stem:[\Delta u = \text{div}(\nabla f) = (\partial_x, \partial_y) \cdot (\partial_x u, \partial_y u) = \partial_{xx} u + \partial_{yy} u = u_{xx} + u_{yy}].
+Laplacian je vlastně divergence gradientu: stem:[\Delta u = \text{div}(\nabla u) = (\partial_x, \partial_y) \cdot (\partial_x u, \partial_y u) = \partial_{xx} u + \partial_{yy} u = u_{xx} + u_{yy}].
 
 == Difuze
 Imituje šíření tepla v 1D tyči / 2D ploše / ... Řídí se také rovnicí pro šíření tepla: stem:[u_t = \Delta u = u_{xx} + u_{yy}] (kde stem:[\Delta] je Laplaceův operátor).
@@ -52,15 +52,15 @@ Chceme vypočítat stem:[u_{ij}^{k + 1}] pomocí aproximace Taylorova rozvoje:
 [stem]
 ++++
 u_t = \frac{u_{ij}^{k + 1} - u_{ij}^k}{\Delta t} + O(\Delta t)\\
-u_{xx} = u_{i + 1, j}^k - 2u_{ij}^k + u_{i - 1, j}^k + O(\Delta x^2)\\
-u_{yy} = u_{i, j + 1}^k - 2u_{ij}^k + u_{i, j - 1}^k + O(\Delta y^2)
+u_{xx} = \frac{u_{i + 1, j}^k - 2u_{ij}^k + u_{i - 1, j}^k}{\Delta x^2} + O(\Delta x^2)\\
+u_{yy} = \frac{u_{i, j + 1}^k - 2u_{ij}^k + u_{i, j - 1}^k}{\Delta y^2} + O(\Delta y^2)
 ++++
 
 A z této rovnice už vyjádříme stem:[u_{ij}^{k + 1}]. (stem:[\Delta t] je časový krok, stem:[\Delta x] a stem:[\Delta y] jsou prostorové kroky)
 
 === Nelineární izotropní difuze
 
-Zobecníme funkci pro difuzi kombinací Fick’s law a Mass preservation: stem:[\partial_t u = \text{div} (g \cdot \nabla u)], kde stem:[\div] je divergence.
+Zobecníme funkci pro difuzi kombinací Fick’s law a Mass preservation: stem:[\partial_t u = \text{div} (g \cdot \nabla u)], kde stem:[\text{div}] je divergence.
 
 - *Lineární*
     * stem:[g = 1]
@@ -128,14 +128,14 @@ v_2 \perp \nabla u_\sigma, \lambda_2 = 1
 Kde funkce stem:[g] je funkce nepřímé úměry. Tím zajistíme, že rozmazání podél hran bude maximální a v ostatních směrech bude minimální.
 
 Coherence-enhancing difuzivita (difuzivita zvýrazňující koherenci)::
-Potřebujeme vypočítat difuzní tenzor a podle něj potom aplikujeme rozmazání. Tenzor je dán jako:
+Potřebujeme vypočítat strukturní tenzor a podle něj potom aplikujeme rozmazání. Tenzor je dán jako:
 +
 [stem]
 ++++
 D = \nabla u_\sigma \nabla u_\sigma^T
 ++++
 +
-My opět vytvoříme matici s vlastními vektory a čísly. Tentokrát vektory vezmeme z tensoru: Vlastní vektor tensoru s větším vl. číslem vede přes strukturu -> Dáme mu malé číslo blízko nuly; vlastní vektor s menším vl. číslem vede kolmo -> Dáme mu číslo podle rozdílu koherence (pokud je koherentní, nechceme rozmazávat tolik, může to být roh).
+My opět vytvoříme matici s vlastními vektory a čísly. Tentokrát vektory vezmeme z tensoru: Vlastní vektor tensoru s větším vl. číslem vede přes strukturu -> Dáme mu malé číslo blízko nuly; vlastní vektor s menším vl. číslem vede kolmo -> Dáme mu číslo podle rozdílu koherence (pokud není koherentní, nechceme rozmazávat tolik, může to být roh).
 +
 image::./img/pgv10_structure_tensor.png[width=600]
 
@@ -150,7 +150,7 @@ Při takovéto reprezentaci nemáme přístup přímo k hranici, ale můžeme j�
 +
 Toto všechno funguje i ve 3D, kde se ale bavíme o povrchu.
 
-Vývoj křivky můžeme definovat, jako stem:[\frac{\partial C}{\partial t} = \beta n] (kde stem:[n] je normála a stem:[\beta] řídí rychlost evoluce). Pokud ho chceme definovat v rámci obalující funkce stem:[u], můžeme ho zapsat, jako stem:[\partial_t u = \beta |\nabla u|]. stem:[\beta] v této rovnici ovlivňuje směr a rychlost pohybu křivky, stem:[|\nabla u|] je velikost gradientu.
+Vývoj křivky můžeme definovat, jako stem:[\frac{\partial C}{\partial t} = \beta n] (kde stem:[n] je normála a stem:[\beta] řídí rychlost evoluce). Pokud ho chceme definovat v rámci obalující funkce stem:[u], můžeme ho zapsat, jako stem:[\partial_t u = -\beta |\nabla u|]. stem:[\beta] v této rovnici ovlivňuje směr a rychlost pohybu křivky, stem:[|\nabla u|] je velikost gradientu.
 
 *Level set metody se snaží řešit tuto rovnici*. 
 
@@ -178,7 +178,7 @@ Všechny typy pohybu můžeme zapsat do jedné rovnice: stem:[u_t = -V \cdot \na
 
 
 === Fast marching algoritmus
-FMA je specifický případ Level set metody s pouze jedním typem pohybu ve směru normály stem:[\partial_t u = a |\nabla u|].
+FMA je specifický případ Level set metody s pouze jedním typem pohybu ve směru normály stem:[\partial_t u = -a |\nabla u|].
 
 Pro různé případy můžeme volit různé hodnoty stem:[a].
 
