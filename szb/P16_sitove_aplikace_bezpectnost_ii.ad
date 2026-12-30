@@ -91,10 +91,10 @@ V Česku zajišťuje: Česká pošta, První certifikační autorita, eIdentity.
 Protokol IPv4 nebyl vyvinut pro bezpečnost. IPSec jsou rozšíření, která se toto snaží napravit. Umožňuje zabezpečit datové toky mezi dvěma uzly bez nutnosti upravovat aplikace.
 
 Authentication Header (AH)::
-Autentizuje odesílatele a zajišťuje integritu l hlavičky, ale ne integritu těla zprávy nebo jeho důvernost.
+Autentizuje odesílatele a zajišťuje integritu hlavičky (kromě měnitelných polí) i těla zprávy, ale ne jeho důvěrnost.
 
 Encapsulating Security Payload (ESP)::
-Autentizuje odesílatele. Dovede zajistit integritu těla zprávy nebo jeho důvěrnost, ale ne obojí najednou a nezajišťuje ani integritu hlavičky.
+Autentizuje odesílatele. Dovede zajistit integritu těla zprávy i jeho důvěrnost, a to i obojí najednou, ale nezajišťuje integritu IP hlavičky.
 
 Security Associations (SA)::
 Balík algoritmů, které řeší, jak si komunikující strany vykomunikují parametry, aby mohly komunikovat bezpečně pomocí AH a ESP.

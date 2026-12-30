@@ -38,7 +38,7 @@ digraph {
 }
 ....
 
-Simple Message Transfer Protocol (SMTP)::
+Simple Mail Transfer Protocol (SMTP)::
 Protokol pro *posílání* pošty. (Nikoliv její přijímání.) Poštu posílá klient na server a servery mezi sebou. Používá port 25. SMTP zpráva má:
 * obálku -- adresu odesílatele, adresu příjemce, ...
 * vlastní zprávu s 
@@ -68,7 +68,7 @@ World Wide Web (WWW) je systém prohlížení propojených dokumentů uloženýc
 
 NOTE: Takže zejména stem:[\text{Web} \ne \text{Internet}].
 
-Hypertext Transport Protocol (HTTP)::
+Hypertext Transfer Protocol (HTTP)::
 Umožňuje přístup k datům na Webu. Klient pošle požadavek na dokument a WWW server vrátí odpověď. Komunikují spolu pomocí TCP na portu 80 (443 v případě HTTPS). Dnes se používá HTTP/2 (a stále HTTP/1.1) a vyvíjí se HTTP/3.
 
 Uniform Resource Locator::
