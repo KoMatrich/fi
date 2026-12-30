@@ -59,7 +59,7 @@ Pokud stem:[\alpha \to \beta] a stem:[\gamma\beta \to \delta], pak stem:[\gamma\
 
 == Normalizace
 
-Proces dekompozice a reorganizace relačního schématu tak, aby se s ním lépe pracovalo. Vede k omezení redundance a zlepšení konzistence databáze, ale vede jen k zanadbatelnému navýšení jejího výkonu.
+Proces dekompozice a reorganizace relačního schématu tak, aby se s ním lépe pracovalo. Vede k omezení redundance a zlepšení konzistence databáze, ale vede jen k zanedbatelnému navýšení jejího výkonu.
 
 - _1NF_ -- atributy jsou atomické.
 - _2NF_ -- 1NF + neklíčové atributy jsou plně závislé na každém kandidátním klíči.
@@ -88,7 +88,7 @@ Je v 1NF::
 
 === 2. normální forma (2NF)
 
-Schéma stem:[R] je v 2NF, pokud je v 1NF a každý atribut v stem:[R], který není součástí kandidátního klíče, tranzitivně závisí na každém kandidátním klíči plně (nikoliv na žádné jeho ostré podmnožině).
+Schéma stem:[R] je v 2NF, pokud je v 1NF a každý atribut v stem:[R], který není součástí kandidátního klíče, závisí na každém kandidátním klíči plně (nikoliv na žádné jeho ostré podmnožině).
 
 Není v 2NF::
 +
@@ -107,7 +107,7 @@ Alternativně, schéma stem:[R] je v 3NF, právě když pro každou funkční z�
 
 --
 * stem:[\alpha \to \beta] je triviální, tedy stem:[\beta \sube \alpha], nebo
-* stem:[\alpha] je kandidátní klíč, nebo
+* stem:[\alpha] je superklíč, nebo
 * každý atribut v stem:[\beta \setminus \alpha] je součástí nějakého kandidátního klíče.
 --
 
@@ -155,7 +155,7 @@ Není v BCNF, neboť v závislosti stem:[\text{Věk} \to \text{Ročník}] Věk n
 \text{BCNF} \sub \text{3NF} \sub \text{2NF} \sub \text{1NF}
 ++++
 
-*Příklad*: _Všechno, co je v BCNF je zároveň v 3NF, 2NF i 1NF. Existují však relace, které nejsou v BCNF, ale jsou v 3NF. Atd._
+*Příklad*: _Všechno, co je v BCNF, je zároveň v 3NF, 2NF i 1NF. Existují však relace, které nejsou v BCNF, ale jsou v 3NF. Atd._
 
 Vždy existuje převod do 3NF takový, že je bezztrátový a zachová funkční závislosti (který využívá dekompozici).
 
