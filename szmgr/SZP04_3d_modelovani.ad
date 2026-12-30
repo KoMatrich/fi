@@ -36,7 +36,7 @@ Manifoldy jsou typicky fyzikálně validní a efektivní (např. pomocí half-ed
 +
 * Souřadnicový prostor stem:[\mathbb{R}^n] je stem:[n]-manifold.
 * Libovolný diskrétní prostor je 0-manifold.
-* Kruh je 1-manifold.
+* Kružnice je 1-manifold.
 * Torus (donut) a Kleinova láhev je 2-manifold (povrch).
 * Každý povrch je 2-manifold až na neuzavřené hrany. <<pa010-2021>>
 * stem:[n]-dimenzionální koule je stem:[n]-manifold.
@@ -56,7 +56,7 @@ ____
 ====
 Möbiova páska je neorientovatelná, protože po oběhnutí pásu se změní orientace.
 
-Kleinova láhev je orientovatelná, protože po oběhnutí láhve se orientace nezmění.
+Kleinova láhev je taky neorientovatelná, protože po oběhnutí láhve se orientace může změnit.
 
 image:./img/szp04_mobius_strip.jpg[Möbiova páska, 50%]
 image:./img/szp04_klein_bottle.jpg[Kleinova láev, 30%]
@@ -135,7 +135,7 @@ Z Euler-Poincaré plyne, že
 
 [stem]
 ++++
-V = 2 + E - F = 2 + \frac{3}{2} F - F = 2 + \frac{1}{2} F \sim \frac{1}{2}
+V = 2 + E - F = 2 + \frac{3}{2} F - F = 2 + \frac{1}{2} F \sim \frac{1}{2} F
 ++++
 
 --
@@ -175,7 +175,7 @@ Matice vertexů říkající, zda-li je mezi vertexy hrana. Nijak nereprezentuje
 image::./img/szp04_adjacency_matrix.png[width=500]
 
 Corner table / tabulka rohů::
-Pro každý vertex udává sousední rohy. Fajn, pokud nás zajímá sousednost vertexů. Trochu redundantní. Použitelná jen pro trojúhelníkové sítě.
+Pro každý roh udává jeho vertex, trojúhelník a sousední rohy. Fajn, pokud nás zajímá sousednost vertexů. Trochu redundantní. Použitelná jen pro trojúhelníkové sítě.
 +
 --
 * stem:[c.v] -- vertex rohu,
@@ -280,7 +280,7 @@ Ač Eulerových operátorů se dá zadefinovat mnoho, v praxi stačí:
 |====
 
 Regularizované booleovské operátory / regularized boolean operators::
-Reprezentace těles pomocí booleovských operací. _Regularizované_ značí, že výsledek je vždy platné 2-manifold těleso.
+Reprezentace těles pomocí booleovských operací. _Regularizované_ značí, že výsledek je vždy platné těleso (bez "visících" stěn, hran a bodů). Nemusí to ale být 2-manifold.
 +
 --
 * `AND` - průnik stem:[\cap^*]
@@ -438,7 +438,7 @@ Kvadriky / kvadratické plochy::
 .An ellipsoid by link:https://commons.wikimedia.org/w/index.php?curid=18447750[Sam Derbyshire]
 image::./img/szp04_ellipsoid.png[width=200]
 
-* _Hyperboloid_ (třeba kužel): stem:[\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1],
+* _Hyperboloid_ (třeba chladicí věž): stem:[\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1],
 +
 .A one-sheeted hyperboloid by link:https://commons.wikimedia.org/w/index.php?curid=18447776[Sam Derbyshire]
 image::./img/szp04_hyperboloid.png[width=200]
