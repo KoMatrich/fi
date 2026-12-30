@@ -17,11 +17,11 @@ Programovací jazyk je prostředek zápisu algoritmů -- posloupností příkaz�
 Netypovaný::
 Nemá typy. Např.: `bash`, kde je všechno řetězec.
 
-Slabě typované::
+Dynamicky typované::
 Překladač / runtime přiděluje proměnné typ až při použití. Proměnná navíc mnohdy smí měnit typ. Např.: Python, JavaScript.
 
-Silně typované::
-Striktní pravidla pro deklaraci proměnných včetně typů. Obsahují malé množství implicitních konverzí mezi typy. Např.: C, C#, Haskell.
+Staticky typované::
+Striktní pravidla pro deklaraci proměnných včetně typů. Typy se kontrolují už při překladu. Např.: C, C#, Haskell.
 
 Imperativní::
 Kladou důraz na přesné instrukce a jejich pořadí.
@@ -72,7 +72,7 @@ Znakové::
 Char, Wide char
 
 Ukazatele::
-Obvykle s pojí s datovým typem hodnoty, na kterou ukazují -- např.: `char*` nebo `struct time_t*`. Obecný ukazatel do paměti se v C značí `void*`.
+Obvykle s pojí s datovým typem hodnoty, na kterou ukazují -- např.: `char*` nebo `struct tm*`. Obecný ukazatel do paměti se v C značí `void*`.
 
 Definované uživatelem::
 Struktury (`struct`), uniony, výčtové typy (`enum`), funkční ukazatele, ...
