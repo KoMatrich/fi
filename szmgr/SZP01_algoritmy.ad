@@ -20,7 +20,7 @@ ____
 I thought dynamic programming was a good name. It was something not even a Congressman could object to. So I used it as an umbrella for my activities.
 ____
 
-Intutivně je _dynamické programování_ spojením dvou věcí: "rozbalené" rekurze (taky se tomu říká _bottom-up přístup_) a _memoizace_.
+Intuitivně je _dynamické programování_ spojením dvou věcí: "rozbalené" rekurze (taky se tomu říká _bottom-up přístup_) a _memoizace_.
 
 --
 * Je použitelné na problémy, které lze rozdělit na podproblémy.
@@ -50,13 +50,13 @@ TIP: V pseudokódu se označuje jako stem:[M] (asi memory), stem:[A] (asi array)
 
 ==== Bottom-up
 
-Rekurze tradičně řeší problém _zeshora_ -- začně celým problémem, který si rozdělí na podproblémy, a ty na podpodproblémy, atd. Bottom-up approach jde na to obráceně. Začně těmi nejmenšími podproblémy a postupně se prokousává k rešení celku.
+Rekurze tradičně řeší problém _zeshora_ -- začne celým problémem, který si rozdělí na podproblémy, a ty na podpodproblémy, atd. Bottom-up approach jde na to obráceně. Začne těmi nejmenšími podproblémy a postupně se prokousává k rešení celku.
 
-Jediným háček je v tom přijít na to, které podproblémy jsou ty nejmenší a v jakém pořádí je musíme spočítat, aby byly všechny připravené pro výpočet větších podproblémů. Bez tohohle algoritmus nebude fungovat korektně.
+Jediný háček je v tom přijít na to, které podproblémy jsou ty nejmenší a v jakém pořádí je musíme spočítat, aby byly všechny připravené pro výpočet větších podproblémů. Bez tohohle algoritmus nebude fungovat korektně.
 
 [NOTE]
 ====
-Zjednodušeně jde o to přetransformovat rekurzi na cykly. Pěkný vedlejším efektem je, že je jednodušší určit složitost algoritmu.
+Zjednodušeně jde o to přetransformovat rekurzi na cykly. Pěkným vedlejším efektem je, že je jednodušší určit složitost algoritmu.
 ====
 
 ==== Kuchařka
@@ -104,7 +104,7 @@ Problém::
 --
 Máme matice stem:[A_1, A_2, ..., A_n], které chceme pronásobit.
 
-Potřebujeme najít index stem:[k] takový, že stem:[\textcolor{red}{(A_1 \cdot ... \cdot A_k)} \cdot \textcolor{blue}{(A_{k+1} \cdot ... \cdot A_n)}] je nefektivnější. To nám problém rozděluje na dva podproblémy: červený a modrý.
+Potřebujeme najít index stem:[k] takový, že stem:[\textcolor{red}{(A_1 \cdot ... \cdot A_k)} \cdot \textcolor{blue}{(A_{k+1} \cdot ... \cdot A_n)}] je nejefektivnější. To nám problém rozděluje na dva podproblémy: červený a modrý.
 
 --
 
@@ -224,7 +224,7 @@ Sudoku::
 Hledá řešení tak, že pro pole vybere možné řešení a zanoří se, pokud funguje tak _hurá_, pokud ne, tak backtrackuje a zkusí jinou možnou cifru.
 
 Eight queens::
-Jak rozestavit osm šachových královen na šachovnic tak, aby se vzájemně neohrožovaly?
+Jak rozestavit osm šachových královen na šachovnici tak, aby se vzájemně neohrožovaly?
 
 
 == Amortizovaná analýza
@@ -234,10 +234,10 @@ ____
 _amortize(v)_::
 * _amortisen_ -- "to alienate lands", "to deaden, destroy"
 * _amortir_ (Old French) -- "deaden, kill, destroy; give up by right"
-* _*admortire_ (Vulgar Latin) -- to extinquish
+* _*admortire_ (Vulgar Latin) -- to extinguish
 ____
 
-Umožňuje přesnější analýzu časové a prostorové složitosti, protože uvažujeme kontext, ve které se analyzovaný algoritmus používá. Určujeme složitost operace v *posloupnosti operací*, [.underline]#*ne samostatně*#.
+Umožňuje přesnější analýzu časové a prostorové složitosti, protože uvažujeme kontext, ve kterém se analyzovaný algoritmus používá. Určujeme složitost operace v *posloupnosti operací*, [.underline]#*ne samostatně*#.
 
 
 .Připomenutí
@@ -251,7 +251,7 @@ Základními pojmy analýzy složitosti jsou:
 Funkce velikosti vstupu stem:[n] algoritmu. Počítá počet _kroků_ (nějaké výpočetní jednotky) potřebných k vyřešení problému.
 
 Prostorová složitost::
-Funkce velikosti vstup stem:[n] algoritmu. Počítá počet _polí_ (nějaké jednotky prostoru), která algoritmus potřebuje navštívit k vyřešení problému.
+Funkce velikosti vstupu stem:[n] algoritmu. Počítá počet _polí_ (nějaké jednotky prostoru), která algoritmus potřebuje navštívit k vyřešení problému.
 
 Asymptotická notace::
 Umožňuje zanedbat hardwarové rozdíly. Popisuje, že složitost roste _alespoň tak_, _nejvýš tak_ nebo _stejně_ jako jiná funkce.
@@ -314,7 +314,7 @@ IMPORTANT: Pokud je po celou dobu provádění operací stav účtu *nezáporný
 
 WARNING: Pokud stav účtu *kdykoliv během posloupnosti* klesne pod nulu, pak jsou kreditové ceny nastaveny [.underline]#*špatně*#!
 
-TIP: Tato metoda se dá upravit tak, že kredity náleží individuálním objektům ve struktuře místo struktury jako celku. Cena operace se pak platí z kreditů objektů, nad kterým operace probíhá.
+TIP: Tato metoda se dá upravit tak, že kredity náleží individuálním objektům ve struktuře místo struktury jako celku. Cena operace se pak platí z kreditů objektů, nad kterými operace probíhá.
 
 .Zásobník (kredity)
 ====
@@ -341,7 +341,7 @@ Invariant::
 Počet kreditů na účtu je rovný počtu prvků na zásobníku.
 
 Důkaz::
-* Invariant platí pro prádný zásobník.
+* Invariant platí pro prázdný zásobník.
 * S `Push` operací se na účet připíše právě 1 kredit. (Čímž se předplatí `Pop` nebo `Multi-Pop`.)
 * `Pop` a `Multi-Pop` operace spotřebují právě 1 kredit z účtu za každý odebraný prvek.
 * Tedy stav účtu nikdy neklesne pod 0.
@@ -436,14 +436,14 @@ Důkaz (případ `Multi-Pop`)::
 Důkaz (závěr)::
 * Amortizovaná cena všech operací je stem:[\hat{c_i} \le 2].
 * Součet amortizovaných cen posloupnosti stem:[n] operací je pak stem:[\sum_{i=1}^n \hat{c_i} \le 2n].
-* Z potenciálnové věty plyne, že skutečná cena posloupnosti je stem:[\le 2n].
+* Z potenciálové věty plyne, že skutečná cena posloupnosti je stem:[\le 2n].
 
 ====
 
 ---
 
 .Slavné potenciálové funkce
-Fibonnacciho halda::
+Fibonacciho halda::
 +
 [stem]
 ++++
