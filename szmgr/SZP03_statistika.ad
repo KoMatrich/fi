@@ -18,7 +18,7 @@ TIP: Viz bakalářské otázky link:../../szb/kombinatorika-a-pravdepodobnost/[K
 Statistika::
 Zabývá se sbíráním, organizací, analýzou, interpretací a prezentací dat. <<statistics>>
 +
-* _Popisná / decriptive_: shrnuje data, která máme,
+* _Popisná / descriptive_: shrnuje data, která máme,
 * _Inferenční / inferential_: předpokládá, že data která máme jsou jen součástí celku; pracuje s modely celé populace a hypotézami o ní.
 
 Základní prostor stem:[\Omega]::
@@ -125,7 +125,7 @@ F(x) &= \int_{-\infty}^{x} f(x) dx & \text{pro spojité NV}
 
 Charakterizuje rozdělení, kterému náhodná veličina stem:[X] podléhá.
 
-Pro spojité NV je to plocha pod křivkou hustoty pravděpodobnosti. A taky se dá použít k vyjádření pravdepodobnosti:
+Pro spojité NV je to plocha pod křivkou hustoty pravděpodobnosti. A taky se dá použít k vyjádření pravděpodobnosti:
 
 [stem]
 ++++
@@ -307,7 +307,7 @@ Průměr hodnot veličiny vážený jejich pravděpodobností. Značí se stem:[
 NOTE: Taky někdy označovaný jako _obecný moment prvního řádu / první obecný moment_. <<moment>>
 
 stem:[\alpha]-kvantil stem:[Q_\alpha]::
-Dělí statický soubor na stejně velké části.
+Dělí statistický soubor na stejně velké části.
 
 Medián::
 Prostřední prvek uspořádaného statistického souboru. Kvantil stem:[Q_{0.5}].
@@ -331,7 +331,7 @@ Hodnota s největší četností. Je akceptovatelné, že je _modů_ vícero (bi
 [quote]
 Jak moc se od sebe prvky liší (nezávisle na konstantním posunutí)?
 
-Rozpyl / variance::
+Rozptyl / variance::
 Vyjadřuje, jak moc se NV odchyluje od své střední hodnoty. Značí se stem:[\sigma^2], stem:[\text{var}(X)] nebo stem:[D(X)].
 +
 [stem]
@@ -407,7 +407,7 @@ Mějme NV stem:[X]. Pokud je stem:[X] součtem stem:[n] vzájemně nezávislých
 
 .Výpočet s CLV
 ====
-Nechť stem:[X] je náhodná proměnná popisují jak padá 6, když hodíme kostkou 100krát. Tedy:
+Nechť stem:[X] je náhodná proměnná popisující, jak padá 6, když hodíme kostkou 100krát. Tedy:
 
 [stem]
 ++++
@@ -470,7 +470,7 @@ Konzistentní odhad / consistent estimator::
 Metoda odhadu parametru stem:[\theta] taková, že s počtem vzorků stem:[n] konverguje k stem:[\theta] pro stem:[n \to \infty]. <<consistent-estimator>>
 
 (Výběrová) statistika / (sample) statistic::
-Náhodná veličina dána funkcí, která bere výběrový soubor a vrací číslo. Máme například:
+Náhodná veličina daná funkcí, která bere výběrový soubor a vrací číslo. Máme například:
 +
 --
 * _Výběrový průměr / sample mean_,
@@ -577,7 +577,7 @@ Cílem testování hypotéz je ověřit, že data *nepopírají* nějakou hypot�
 +
 --
 * _Null hypothesis stem:[H_0]_: "výchozí nastavení"; často tvrdí, že nějaká vlastnost neexistuje.
-* _Alternative hypothesis stem:[H_1]_: "to co, chceme dokázat"; opak stem:[H_0].
+* _Alternative hypothesis stem:[H_1]_: "to, co chceme dokázat"; opak stem:[H_0].
 --
 +
 Alternativní hypotézu _potvrzujeme_ tak, že _vyvracíme_ nulovou hypotézu. Pokud se nám nepodaří vyvrátit stem:[H_0], pak o stem:[H_1] nevíme nic. <<null>>
@@ -594,7 +594,7 @@ ____
 
 .Metafora se soudem
 ====
-Platí presumpce nevinny. Předpokládáme, že člověk zločin nespáchal, dokud tuhle hypotézu nevyvrátíme.
+Platí presumpce neviny. Předpokládáme, že člověk zločin nespáchal, dokud tuhle hypotézu nevyvrátíme.
 
 * _stem:[H_0]_: "Obžalovaný *neukradl* papamobil."
 * _stem:[H_1]_: "Obžalovaný *ukradl* papamobil."
@@ -655,7 +655,7 @@ Náhodné jevy stem:[A] a stem:[B] jsou stochasticky nezávislé, pokud stem:[P(
 *Výskyt stem:[A] nemá vliv na výskyt stem:[B].*
 +
 
-* "Při při prvním hodu padne 6" a "při druhém hodu padne 6" jsou *nezávislé* jevy.
+* "Při prvním hodu padne 6" a "při druhém hodu padne 6" jsou *nezávislé* jevy.
 * Naproti tomu jev, že padne 6 při prvním hodu kostkou a jev, že součet čísel zaznamenaných v prvním a druhém pokusu je 8, jsou *závislé* jevy. <<nezavislost>>
 ====
 
@@ -682,7 +682,7 @@ Pokud stem:[X], stem:[Y] a stem:[Z] jsou spojité náhodné veličiny a mají sp
 f_{X,Y|Z}(x,y|z) = f_{X|Z}(x|z) \cdot f_{Y|Z}(y|z)
 ++++
 
-pro všechna stem:[x], stem:[y] a stem:[z] takové, že stem:[f_Z(z) > 0].
+pro všechna stem:[x], stem:[y] a stem:[z] taková, že stem:[f_Z(z) > 0].
 --
 
 [quote, Wikipedia: Statistická nezávislost]
@@ -694,7 +694,7 @@ Regrese::
 Analýza vztahu mezi dvěma závislými NV.
 
 Lineární regrese::
-Regrese s předpokladem, že vztah dvě NV jsou závislé lineárně. Rovnici regresní přímky zapisujeme jako:
+Regrese s předpokladem, že dvě NV jsou závislé lineárně. Rovnici regresní přímky zapisujeme jako:
 +
 [stem]
 ++++
