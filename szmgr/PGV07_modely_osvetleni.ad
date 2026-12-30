@@ -29,7 +29,7 @@ image::./img/pgv07_phong_overview.png[width=600]
 
 === Ambientní osvětlení
 
-Ambientní světlo dopadá na celý povrch rovnoměrně nerávisle na jeho pozici a orientaci. Pokud vykreslíme pouze ambient, dostáváme siluetu objektu.
+Ambientní světlo dopadá na celý povrch rovnoměrně nezávisle na jeho pozici a orientaci. Pokud vykreslíme pouze ambient, dostáváme siluetu objektu.
 
 image:./img/pgv07_phong_ambient1.png[width=300]
 image:./img/pgv07_phong_ambient2.png[width=200]
@@ -44,7 +44,7 @@ image:./img/pgv07_phong_diffuse3.png[width=300]
 
 === Spekulární osvětlení
 
-Spekulární osvětlení vytváří odlesky na povrchu objektu. Je závislé na úhlu stem:[\beta] mezi vektorem ke světlu a vektorem ke kameře.
+Spekulární osvětlení vytváří odlesky na povrchu objektu. Je závislé na úhlu stem:[\beta] mezi vektorem odraženého světla a vektorem ke kameře.
 
 image::./img/pgv07_phong_specular1.png[width=600]
 image:./img/pgv07_phong_specular2.png[width=500]
@@ -65,7 +65,7 @@ Uvedené podmínky jsou v rovnici pro odstranění odlesků na zadní straně ob
 
 == Bidirectional Reflectance Distribution Function (BRDF)
 
-Funkce popisující poměr mezi dopajícím a odraženým světlem na povrchu objektu.
+Funkce popisující poměr mezi dopadajícím a odraženým světlem na povrchu objektu.
 
 [stem]
 ++++
@@ -85,7 +85,7 @@ BRDF je řešena pomocí ray tracingu, radiosity, nebo nějakým hybridním ře�
 
 
 == Ray tracing (sledování paprsků)
-Metoda, kdy simulujeme paprsky světla vycházející ze zdroje světla a dopadající na scénu. Používá se jak k lokální tak globální iluminaci. Počítáme však jen to, co vidí kamera, jelikož posíláme paprsky skrze pixely. Pokud se kamera pohne, musíme znovu paprsky zpravidla počítat znovu.
+Metoda, kdy simulujeme paprsky světla vycházející ze zdroje světla a dopadající na scénu. Používá se jak k lokální tak globální iluminaci. Počítáme však jen to, co vidí kamera, jelikož posíláme paprsky skrze pixely. Pokud se kamera pohne, musíme paprsky zpravidla počítat znovu.
 
 Obecný postup:
 
@@ -104,16 +104,16 @@ Když světlo přechází z jednoho prostředí do druhého, mění se jeho rych
 +
 Index refrakce stem:[n] je poměr rychlosti světla ve vakuu a rychlosti světla v daném prostředí. Pro vzduch je to 1, pro vodu 1.33, pro sklo 1.5, atd.
 +
-stem:[frac{\sin \alpha'}{\sin \alpha} = \frac{n_1}{n_2}]
+stem:[\frac{\sin \alpha'}{\sin \alpha} = \frac{n_1}{n_2}]
 +
 image::./img/pgv07_snell.png[width=300]
 
 == Radiosity (metoda osvětlení)
-Metoda, kdy scénu rozdělíme na malé segmenty plochy a simulujeme "přelévání" světla mezi segmenty. Je vypočetně náročné, ale nezávisí na pozici a směru kamery. Počítáme pouze difuzní osvětlení. Řešíme pomocí soustavy lineárních rovnic iterativně (např. Gauss-Seidel).
+Metoda, kdy scénu rozdělíme na malé segmenty plochy a simulujeme "přelévání" světla mezi segmenty. Je výpočetně náročné, ale nezávisí na pozici a směru kamery. Počítáme pouze difuzní osvětlení. Řešíme pomocí soustavy lineárních rovnic iterativně (např. Gauss-Seidel).
 
 stem:[KB = E]
 
-Vytvoříme matici stem:[K], kde stem:[K_{ij}] je množství světla, které se přelilo z segmentu stem:[i] do segmentu stem:[j] (form faktor stem:[K_{ij} = F_{ij}]). Zároveň máme vektor stem:[E], který určuje emitované světlo v každém segmentu. Výsledný vektor stem:[B] je vektor světla v každém segmentu.
+Vytvoříme matici stem:[K], kde stem:[K_{ij} = \delta_{ij} - \rho_i F_{ij}]. Form faktor stem:[F_{ij}] je podíl světla, které se přelilo ze segmentu stem:[i] do segmentu stem:[j], a stem:[\rho_i] je odrazivost segmentu. Zároveň máme vektor stem:[E], který určuje emitované světlo v každém segmentu. Výsledný vektor stem:[B] je vektor světla v každém segmentu.
 
 Výhodou je, že se dá použít pro scény, kde se pohybuje kamera bez nutnosti přepočítávat. Zároveň funguje pro plošné světelné zdroje. Nevýhodou je obrovská paměťová náročnost a složitost výpočtu. Zároveň vypočítáváme pouze difuzní osvětlení.
 
@@ -124,7 +124,7 @@ image::./img/pgv07_radiosity.png[width=500]
 
 Fotonová mapa je kombinace dvou předchozích metod: ray tracing a radiosity. Nejprve trasujeme fotony od světla (náhodný směr, součet energií by měl odpovídat energii světla) na objekty ve scéně a ukládáme informace o dopadu (_radiosity map_). Poté trasujeme paprsky od kamery, pro každý paprsek hledáme nejbližší foton a podle něj určujeme barvu pixelu.
 
-Narozdíl od Raytracingu a Radiosity dokáže Photon maping simulovat i náročné efekty, jako je color bleed, nebo _caustics_ (efekt, kdy se svělo lomí typicky na hladině vody, nebo ve sklenici a vytváří místa s intenzivnějším a méně intenzivním světlem).
+Na rozdíl od klasického Raytracingu dokáže Photon mapping simulovat i náročné efekty, jako je color bleed, nebo _caustics_ (efekt, kdy se světlo lomí typicky na hladině vody, nebo ve sklenici a vytváří místa s intenzivnějším a méně intenzivním světlem).
 
 image::./img/pgv07_photonmap.png[width=600]
 
@@ -139,10 +139,10 @@ Participující média jsou média, která nejsou zcela průhledná, ale nejsou 
 Physically based rendering (PBR) je způsob renderování, který se snaží co nejvíce aproximovat realitu pomocí fyzikálních modelů světla, stínů, materiálů, očí, atd. <<pv227-2022>> Aproximuje efekty jako absorpci světla nebo jeho rozptyl pod povrchem objektů.
 
 Absorption and scattering / absorpce a rozptyl::
-Materiály mohou světlo buď absorbovat (v takovém případě jsou alespoň částěčně průhledné) nebo odrážet a rozptylovat (objekty jsou matné). Většina materiálů kombinuje oba efekty. Světlo se může rozpylovat i pod povrchem (subsurface scattering).
+Materiály mohou světlo buď absorbovat (v takovém případě jsou alespoň částečně průhledné) nebo odrážet a rozptylovat (objekty jsou matné). Většina materiálů kombinuje oba efekty. Světlo se může rozptylovat i pod povrchem (subsurface scattering).
 
 Reflection / odraz světla::
-V nejjednodušším případě se úhel odrazu rovná úhlu dopadu. V realitě úhel odrazu však záleží na mnoha faktorech jako je i vlnová délka světla. Toto chování popisují Fresnelovy rovnice. Znamená to, že odraz má barvu. V praxi používáme Schlickovu aproximaci:
+V nejjednodušším případě se úhel odrazu rovná úhlu dopadu. V realitě však množství odraženého světla záleží na mnoha faktorech, jako je úhel dopadu i vlnová délka světla. Toto chování popisují Fresnelovy rovnice. Znamená to, že odraz má barvu. V praxi používáme Schlickovu aproximaci:
 +
 [stem]
 ++++
@@ -194,7 +194,7 @@ Ne všechny objekty jsou ploché. Většina má nerovnosti, které jsou menší 
 +
 image::./img/vph01_microfacets.png[width=500rem]
 +
-Existuje řada modelů chování microfacet, např. Cook-Torrance, Oren-Nayar, Ashnikmin-Shirley, Normalized Blinn-Phong, atd.
+Existuje řada modelů chování microfacet, např. Cook-Torrance, Oren-Nayar, Ashikhmin-Shirley, Normalized Blinn-Phong, atd.
 
 Cook-Torrance model::
 Cook-Torrance je osvětlovací model založený na mikrofacetách. Materiál má jeden parametr, který určuje, jak moc je povrch hrubý (stem:[0 \leq m \leq 1]). 
@@ -206,7 +206,7 @@ Postupná ztráta "intenzity" paprsku v důsledku geometrie objektu.
 * *Masking* -- facet nejde vidět, protože ho zastiňuje jiný facet.
 * *Interreflection* -- světlo se odráží mezi facety, než je odraženo zpátky ke kameře.
 
-=== Fyzikální věličiny radiometrie
+=== Fyzikální veličiny radiometrie
 
 Radiant energy / energie záření (Q)::
 "Energy per one photon."
@@ -254,9 +254,9 @@ Jednotka: Watt per square meter per steradian (stem:[\frac{W}{m^2 \cdot sr}])
 Tahle část otázky by si možná zasloužila rozšířit, ale bohužel tomu víc nerozumím :D 
 ====
 
-IBL využívá envitornmentálních textur (HDR CubeMap, ...) pro vyhodnocení světla z každého směru scény.
+IBL využívá environmentálních textur (HDR CubeMap, ...) pro vyhodnocení světla z každého směru scény.
 
-Pro výpočet difuzního osvětlení musíme matematicky spočítat integrál nad celým povrchem sféry (hemisféry) okolo bodu, který chceme osvětlit a pro každý směr světla z envitornmentální textury spočítat osvětlení. V praxi to provedeme výpočtem několika vzorků a jejich průměrem.
+Pro výpočet difuzního osvětlení musíme matematicky spočítat integrál nad celým povrchem sféry (hemisféry) okolo bodu, který chceme osvětlit a pro každý směr světla z environmentální textury spočítat osvětlení. V praxi to provedeme výpočtem několika vzorků a jejich průměrem.
 
 Pro výpočet spekulárního osvětlení se používá zrcadlový vektor a Fresnelova rovnice. Chování materiálu popisuje Cook-Torrance model materiálu.
 
