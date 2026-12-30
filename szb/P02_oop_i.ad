@@ -1,4 +1,4 @@
-= Objektově orientované programovaní I
+= Objektově orientované programování I
 :url: ./objektove-orientovane-programovani-i/
 :page-group: prg
 :page-order: P02
@@ -61,7 +61,7 @@ public class Train
 
 == Dědičnost
 
-Princip sdílění proměnných a funkcích mezi třídami. Umožnuje modelovat některé vztahy v reálném světě. Vzniká _hierarchie_ tříd.
+Princip sdílení proměnných a funkcí mezi třídami. Umožňuje modelovat některé vztahy v reálném světě. Vzniká _hierarchie_ tříd.
 
 === V C++
 
