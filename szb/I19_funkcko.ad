@@ -113,7 +113,7 @@ Pokud výpočet skončí, výsledek nezáleží na zvolené redukční strategii
 
 == Lambda funkce
 
-Nepojmenovaná funkce, která je defininována přímo v místě použití.
+Nepojmenovaná funkce, která je definována přímo v místě použití.
 
 _Lambda abstrakce_ je proces tvorby lambda funkcí. Mějme výraz stem:[M \equiv x + 42]. stem:[M] je tělo funkce, z něhož lambda funkci vyrobíme takto: stem:[\lambda x . M \equiv \lambda x . (x + 42)].
 
@@ -124,7 +124,7 @@ Například v Haskellu:
 map (\x -> x + 42) [1, 2, 3, 4, 5]
 ----
 
-je ekvivaletní s
+je ekvivalentní s
 
 [source, haskell]
 ----
@@ -141,7 +141,7 @@ a vrátí
 
 == Haskell
 
-Funkcionální programovací jazyk. Používá _línou redukční strategii_, ale zastaví už v _weak head normal form_ (WHNF) -- formě která sice zjednodušit jde, ale nejvnějšnější výraz je konstruktor nebo lambda.
+Funkcionální programovací jazyk. Používá _línou redukční strategii_, ale zastaví už v _weak head normal form_ (WHNF) -- formě, která sice zjednodušit jde, ale nejvnějšnější výraz je konstruktor nebo lambda.
 
 Základní datové typy::
 `Int`, `Float`, `Double`, `Char`, `String`, `Bool`.
@@ -166,4 +166,4 @@ Funkce a typy mohou chtít pracovat s libovolnými typy, které splňují nějak
 ----
 
 Referenční transparence::
-Haskell je referenčně transparentní -- výsledek výrazu nezávisí na kontextu, ve kterém se vyhodnocuje. Může mít veldejší efekt, ale ten nesmí ovlivnit výsledek.
+Haskell je referenčně transparentní -- výsledek výrazu nezávisí na kontextu, ve kterém se vyhodnocuje. Může mít vedlejší efekt, ale ten nesmí ovlivnit výsledek.
