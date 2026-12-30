@@ -77,6 +77,7 @@ Co se týče složitosti, v nejhorším případě může mít jejich konstrukce
 
 == Objemem ohraničující tělesa a jejich hierarchie (Bounding volume hierarchies)
 _Object-centric:_ Každý objekt je aproximován jednodušším objektem (koulí, kvádrem, ...) s jednodušším výpočtem kolizí. Tyto aproximace jsou dále hierarchicky uspořádány. Tento přístup je vhodný pro dynamické scény, kde se objekty pohybují a mění svou pozici.
+
 * Koule, AABB: rychlý test + horší aproximace → ideální pro rapid prototyping
 * k-dop, OBB OBB, konvexní obal: pomalejší test + lepší aproximace → používané v praxi
 
