@@ -135,7 +135,7 @@ Minimalizaci funkcionálu chceme opět udělat Euler-Lagraneovou rovnicí, tedy:
 
 [stem]
 ++++
-\alpha p''(s) + \beta p'''(s) - \nabla P = 0 \text{, kde } p(0), p'(0), p(1), p'(1) \text{ jsou zadané}.
+2 \alpha p''(s) - 2 \beta p''''(s) - \nabla P = 0 \text{, kde } p(0), p'(0), p(1), p'(1) \text{ jsou zadané}.
 ++++
 
 Na derivace můžeme použít finite differences a přepíšeme výsledek do matice stem:[AX = F_{ext}]. Blbý ale je, že F_{ext} závisí na p a p závisí na F_{ext}. Proto se to řeší iterativně stem:[\frac{\partial p}{\partial t} = F_{int}(p) + F_{ext}(p)\\p(s, 0) = p_0(s)]
@@ -176,7 +176,7 @@ image::./img/pgv09_gvf2.png[width=600]
 
 Hloupé na hadech (to, co jsem popisoval doteď) je, že závisí na parametrizaci (rozložení bodů na křivce). GAC naopak na parametrizaci nezávisí.
 
-Pro křivku minimalizujeme funkcionál (_Chceme co nejmenší délku křivky && co nejnižší celkový gradient_): +
+Pro křivku minimalizujeme funkcionál (_Chceme co nejmenší délku křivky && co nejvyšší gradient pod křivkou_): +
 [stem]
 ++++
 E_{GAC}(C) = \int_0^1 g(\underbrace{\lvert \nabla G_{\sigma} * I(C(q)) \rvert}_{\text{Vyhlazený obrázek}})   \underbrace{\lvert C'(q) \rvert}_{\text{Délka křivky}}   dq
@@ -199,10 +199,10 @@ E_{CV}(\underbrace{C}_{\text{Křivka}}, \underbrace{c_1}_{\substack{\text{Odhad}
 
 - **Regularity term** - délka dělící křivky
 - **Data term (2x)** - rozdíl částí (fg,bg; stem:[\Omega_1, \Omega_2]) od konstantního odhadu stem:[c_1, c_2]
-- Parametry stem:[\mu, \lambda_1, \lambda_2] určují vyhlazení, variabilitu pozadí a popředí respectively
+- Parametry stem:[\mu, \lambda_1, \lambda_2] určují vyhlazení, variabilitu popředí a pozadí respectively
 - Pro danou křivku C jsou optimální stem:[c_1, c_2] s průměrnou hodnotou
 
-Abychom se zbavili integrálů přes část oblasti, můžeme použít Harveside funkci, která vrací 0 pro nulu a 1 jinak. Tím dostaneme:
+Abychom se zbavili integrálů přes část oblasti, můžeme použít Heavisideovu funkci, která vrací 0 pro záporné hodnoty a 1 jinak. Tím dostaneme:
 
 [stem]
 ++++
