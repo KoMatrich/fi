@@ -6,13 +6,13 @@ Bentley-Ottmann algorithm::
 Hledá všechny vzájemné průniky v množině úseček. Úsečky seřadíme podle osy x a procházíme zleva doprava jen ty, které protínají imaginární přímku stem:[l].
 
 Convex set::
-Množina bodu, která obsahuje čáru mezi každými dvěma body.
+Množina bodů, která obsahuje čáru mezi každými dvěma body.
 
 Convex hulls::
 Pro množinu stem:[S] je to nejmenší konvexní množina obsahující stem:[S].
 
 Gift wrapping algorithm::
-Počítá convex hull. Začne v bodě stem:[p_0], který určitě na convex hullu leží, pak vybere takový bod stem:[p_k], že všechny body jsou napravo od čáry stem:[p_{k-1}p_k]. Opakuje dokud se nevrátí do stem:[p_0]. V nehorším případě má složitost stem:[\mathcal{O}(n^2)].
+Počítá convex hull. Začne v bodě stem:[p_0], který určitě na convex hullu leží, pak vybere takový bod stem:[p_k], že všechny body jsou napravo od čáry stem:[p_{k-1}p_k]. Opakuje dokud se nevrátí do stem:[p_0]. V nejhorším případě má složitost stem:[\mathcal{O}(n^2)].
 
 Graham scan::
 Rozdělí body na dvě množiny podle osy x. Sestaví upper convex hull a lower convex hull a pak je spojí. Každou polovinu sestaví za použití zásobníku. stem:[\mathcal{O}(n \log n)].
@@ -31,10 +31,10 @@ Pokud je polygon y-monotonní, stačí jít zvrchu dolů (sweep) a přidávat di
 Pokud polygon není y-monotonní, musíme ho nejdřív rozsekat na části, které y-monotonní jsou a ty zpracovat (v stem:[\mathcal{O}(n \log n)] čase).
 
 Binary Space Partition (BSP) tree::
-Rekurzivní binarní dělení scény nadrovinou.
+Rekurzivní binární dělení scény nadrovinou.
 
 Quad tree & KD tree::
-Speciální případy BSP stromů s kolmými nadrovinami. Quad tree dělí na vždy na 4 části. KD strom střídá osy a je vyvážený, pokud se dělí v mediánu.
+Speciální případy BSP stromů s kolmými nadrovinami. Quad tree dělí vždy na 4 části. KD strom střídá osy a je vyvážený, pokud se dělí v mediánu.
 
 == Hierarchical representations
 
@@ -49,7 +49,7 @@ Collision detection using BVH.
 AABB
 
 stem:[k]-discrete orientation polytope (k-DOP)::
-Zobecněná bounding box pro stem:[k] směrů.
+Zobecněný bounding box pro stem:[k] směrů.
 
 Oriented Bounding Box (OBB)::
 Líp sedí na objekt, ale hůř se staví.
@@ -74,7 +74,7 @@ Množina obsahující ty objekty, které jde možná vidět. Varianty:
 * Dynamická -- on-the-fly přístup pro scény, kde se věci hýbou a kdy redukce viditelných objektů závisí na cullingu.
 
 Culling::
-Techniky výběru jen těch objektů a částí objektů, které příspějí do finálního obrazu.
+Techniky výběru jen těch objektů a částí objektů, které přispějí do finálního obrazu.
 
 Back-face culling::
 Nerenderuj polygony, které jsou orientované směrem od kamery.
@@ -97,7 +97,7 @@ Je daný objekt uvnitř kumulativní projekce occluderů? Rekurzivní test na HO
 2. Pro aktuální level HOM (začni tím nejvyšším s nejnižším rozlišením):
 ** Pokud mají všechny pixely AABB hodnotu 1, vrať `occluded`.
 ** Pokud mají všechny pixely AABB hodnotu 0, vrať `not occluded`.
-** Pokud jsi na nejnižší úrovni HOB, vrať `not occluded`.
+** Pokud jsi na nejnižší úrovni HOM, vrať `not occluded`.
 ** Opakuj 2. pro nižší level HOM.
 
 Depth Estimation Buffer (DEB)::
@@ -123,7 +123,7 @@ Pro složité objekty si předpočítáme jejich zjednodušené verze. V závisl
 == Shadows
 
 Depth perception::
-Stíny napomáhají vnímání hloubky obrazu, vzájemné pozici objektů a jejich velikosti. Kromě stínů pomáhá třeba motion parallax (pohyb krajiny vzhledem k pohybujímu se pozorovateli).
+Stíny napomáhají vnímání hloubky obrazu, vzájemné pozici objektů a jejich velikosti. Kromě stínů pomáhá třeba motion parallax (pohyb krajiny vzhledem k pohybujícímu se pozorovateli).
 
 Hard shadows::
 Stíny s ostrými hranami vyzařované bodovými světly.
@@ -132,26 +132,26 @@ Soft shadows::
 Stíny s "polostíny" (penumbra) vyzařované plošnými světly.
 
 Planar shadows::
-Historický algoritmus, kdy scénu renderujeme nejprve osvětlenou a poté znovu pro každou plochu, na kterou má dopadat stín. Pro objekty, které hážou stín musíme navíc počítat projection matrix pro každou plochju a renderovat je znova.
+Historický algoritmus, kdy scénu renderujeme nejprve osvětlenou a poté znovu pro každou plochu, na kterou má dopadat stín. Pro objekty, které hážou stín musíme navíc počítat projection matrix pro každou plochu a renderovat je znova.
 +
 Dochází k Z-fightingu. Objekty nemohou házet stín jeden na druhý.
 
 Projective textures::
 Vyrenderuj BW obraz stínícího objektu z perspektivy světla do textury.
 +
-Praktické jen pro malé množství, velkých shadow receiverů.
+Praktické jen pro malé množství velkých shadow receiverů.
 
 Ray-traced shadows::
 Ten aktuálně nejvíc cool způsob, jak počítat stíny. Z každého(R) pixelu kamery vystřelíš do scény paprsek a sleduješ, do čeho narazíš.
 
 === Shadow maps
 
-Textura obsahující pouze depth buffer z pohledu světla. Při renderování objektů ve scéně se do téhle textury dívám, porovnávám vzdálenost od světla s hodnotu v shadow mapě. Pokud je vzdálenost větší než hodnota v depth bufferu, pak je fragment ve stínu.
+Textura obsahující pouze depth buffer z pohledu světla. Při renderování objektů ve scéně se do téhle textury dívám, porovnávám vzdálenost od světla s hodnotou v shadow mapě. Pokud je vzdálenost větší než hodnota v depth bufferu, pak je fragment ve stínu.
 
 image::./img/shadow_map.png[]
 
 Shadow acne::
-Artefakty způsobené tím, že show mapy jsou nepřesné a objekty stíní samy sebe chuybně, a taky tím, že jeden texel shadow mapy může zabrat velkou část scény. Vypadá to jak zebra. Dají se řešit vykreslováním jen zadních stěn do shadow mapy nebo připočítáním nějakého biasu při porovnávání.
+Artefakty způsobené tím, že shadow mapy jsou nepřesné a objekty stíní samy sebe chybně, a taky tím, že jeden texel shadow mapy může zabrat velkou část scény. Vypadá to jak zebra. Dají se řešit vykreslováním jen zadních stěn do shadow mapy nebo připočítáním nějakého biasu při porovnávání.
 +
 image:./img/shadow_acne.png[]
 
@@ -159,10 +159,10 @@ Peter Panning::
 Když nastavíš bias blbě a stíny ti lítají. Na oblých površích se zmírňuje tím, že bias pronásobíš směrnicí povrchu (dot produkt normály povrchu a light vektoru).
 
 Focus::
-Performace shadow map se dá zlepšit lepším využíváním textury přenastavením near and far planes kamery.
+Performance shadow map se dá zlepšit lepším využíváním textury přenastavením near and far planes kamery.
 
 Percentage Closer Filtering::
-Sampluješ víc texelů vedle sebe s bilineární filtrem.
+Sampluješ víc texelů vedle sebe s bilineárním filtrem.
 
 Warping::
 Zhušťování prostoru blízko hráče, aby víc pixelů shadow mapy vyšlo na to, na co se hráč soustředí (_Perspective Shadow Map_).
@@ -172,7 +172,7 @@ Kaskáda vícera shadow map, každá pro jinou vzdálenost od hráče.
 
 === Shadow volumes
 
-Reprezentují oblasti scény, kterou jsou ve stínu. Pro každý objekt, který hází stín, vyrábím shadow volume. Tedy pro každý jeho polygon extruduju pyramidu se zdrojem světla na vrcholu do nekonečna.
+Reprezentují oblasti scény, které jsou ve stínu. Pro každý objekt, který hází stín, vyrábím shadow volume. Tedy pro každý jeho polygon extruduju pyramidu se zdrojem světla na vrcholu do nekonečna.
 
 Jak poznáme, že je fragment ve stínu? Počítáme, kolikrát projdeme předními a zadními stěnami shadow volumes.
 
@@ -193,13 +193,13 @@ Oko ve stínu::
 Pokud je kamera ve stínu, pak `stencil == 0` neznamená nutně, že objekt není ve stínu. Řešeními jsou:
 +
 * explicitně testovat, že oko je ve stínu, což je drahé.
-* oříznou shadow volumes o view frustum, což je komplikované.
+* oříznout shadow volumes o view frustum, což je komplikované.
 * z-fail.
 
 Stencil Buffer Algorithm (z-fail) (Carmack's reverse)::
-Jako z-pass, ale začneš v nekonečnu a míříš k oko. Máš jistotu, že nezačneš ve stínu.
+Jako z-pass, ale začneš v nekonečnu a míříš k oku. Máš jistotu, že nezačneš ve stínu.
 +
-* Vykresli shadow volume -- nejdřív front-faces (*-1, pokud z-fail*), pak back-baces (*+1, pokud z-fail*).
+* Vykresli shadow volume -- nejdřív front-faces (*-1, pokud z-fail*), pak back-faces (*+1, pokud z-fail*).
 
 === Soft shadows
 
@@ -216,19 +216,19 @@ Fake Soft Shadows with Smoothies::
 Vyrenderuješ si "outline" objektů a použiješ je k rozmazání okraje stínů.
 
 Percentage Closer Soft Shadows (PCSS)::
-Shadow mapa, ale navíc při samplovaní odhadneš velikost penumbry z velikosti plochy světla a vzdálenosti od něj.
+Shadow mapa, ale navíc při samplování odhadneš velikost penumbry z velikosti plochy světla a vzdálenosti od něj.
 
 === Ambient Occlusion
 
 Snižuje nerealističnost ambientního osvětlení nerealistickými stíny. Výsledek vydává dojem, že se světlo odráží.
 
 Precomputed Ambient Occlusion::
-Okolo každého bodu tě zajímá hemisféra. Na základě toho, kolik samplů z té hemisféry nejde vidět (třeba protože jsou uvnitř objektů).
+Okolo každého bodu tě zajímá hemisféra. Na základě toho, kolik samplů z té hemisféry nejde vidět (třeba protože jsou uvnitř objektů), bod ztmavíš.
 
 Screen Space Ambient Occlusion (SSAO)::
-Napodobuješ samplování hemisféry okolo bodů samplovaním depth bufferu okolních fragmentů. Je potřeba nejdřív scénu vyrenderovat do separátního framebufferu (deferred shading).
+Napodobuješ samplování hemisféry okolo bodů samplováním depth bufferu okolních fragmentů. Je potřeba nejdřív scénu vyrenderovat do separátního framebufferu (deferred shading).
 
-Horizon Based Ambiend Occlusion (HBAO)::
+Horizon Based Ambient Occlusion (HBAO)::
 Lepší, fyzikálně korektnější aproximace SSAO.
 
 HBAO+::
@@ -249,7 +249,7 @@ Množina bodů, kterou transformuji tak, aby byla co nejpodobnější modelu.
 
 Workflow::
 1. Extrahuj point set a případně charakterizuj jeho okolí (feature extraction).
-2. Najdi _Corresponding Point-Sets (PCS)_ -- podmnožiny point-setů, které spolu po indexech souvísí.
+2. Najdi _Corresponding Point-Sets (CPS)_ -- podmnožiny point-setů, které spolu po indexech souvisí.
 3. Najdi nejlepší transformaci mezi CPS:
 +
 [stem]
@@ -275,7 +275,7 @@ Minimalizuje rozdíly mezi dvěma point cloudy. Hledá rigidní transformaci (za
 5. Opakuj 2-4., dokud stem:[d_k - d_{k+1}] není menší než tolerance.
 
 Hledání nejbližších bodů::
-Pokud je model množina trojúhelníků, dá se použít _Binary Space Partioning (BSP)_ strom.
+Pokud je model množina trojúhelníků, dá se použít _Binary Space Partitioning (BSP)_ strom.
 +
 Pokud je model parametrická nebo implicitní entita, použiješ numerickou optimalizaci.
 
@@ -319,12 +319,12 @@ Point-based image registration::
 2. Feature correspondence -- párujeme body ze _source_ s body z _reference_.
 3. Optimal transformation computation.
 
-Scale Invartiant Feature Transform (SIFT)::
+Scale Invariant Feature Transform (SIFT)::
 Lokální deskriptor, který funguje podobně jako vidění primátů.
 +
 1. Scale space peak selection -- hledáme potenciální lokace key pointů.
 2. Key point localization -- hledáme x, y, a scale klíčových bodů.
-3. Orientation assignement -- pro každý klíčový bod hledáme optimální rotaci.
+3. Orientation assignment -- pro každý klíčový bod hledáme optimální rotaci.
 4. Key point descriptor -- vyplivneme vektor, který key point popisuje.
 ** Orientation histogram pro každý kvadrant -- velikosti a orientace gradientu v každém bodě.
 
@@ -340,7 +340,7 @@ SSD = \frac{1}{n} \sum_i^n | A(i) - B'(i) |^2, \forall i \in A \cap B'
 ++++
 
 Normalized Correlation Coefficient::
-Míra podobnosti obrazů, kteá se používá, pokud předpokládáme, že mezi intenzitami obrazů je lineární vztah. Často se počítá Fourierovou transformací.
+Míra podobnosti obrazů, která se používá, pokud předpokládáme, že mezi intenzitami obrazů je lineární vztah. Často se počítá Fourierovou transformací.
 +
 [stem]
 ++++
