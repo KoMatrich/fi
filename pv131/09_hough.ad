@@ -22,11 +22,11 @@ takto:
 
 ***
 
-image::pv131/2a.png[]
+image::./img/2a.png[]
 
 Obsah akumulátoru závisí na počtu přímek, které připadají v úvahu. Nicméně, pokud má rozumnou velikost, pak v jeho
 grafu bude 4 oblouků, které odpovídají rohům čtverce a které se protínají v šesti bodech. Souřadnice těchto bodů
-budou stem:[(3a, \pi/2), (a, \pi/2), (3a, 0), (a, 0), (sqrt(2) * 2a, \pi/4), (0, 3\pi/4)]. Odpovídají postupně 4 stranám
+budou stem:[(3a, \pi/2), (a, \pi/2), (3a, 0), (a, 0), (\sqrt{2} * 2a, \pi/4), (0, 3\pi/4)]. Odpovídají postupně 4 stranám
 a 2 úhlopříčkám čtverce.
 
 [.question]
