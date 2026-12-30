@@ -27,10 +27,10 @@ Bezkontextové jazyky jsou generovány bezkontextovými gramatikami.
 Gramatika s pravidly tvaru stem:[A \to \alpha], kde stem:[A] je neterminál a stem:[\alpha] je řetězec terminálů a neterminálů nenulové délky. Výjimkou je stem:[S \to \varepsilon], pokud se počáteční neterminál stem:[S] nevyskytuje na pravé straně žádného pravidla.
 
 Nenormovaný neterminál stem:[X]::
-Nelze se z nich dostat na řetěz terminálů. Neexistuje derivace stem:[X \Rightarrow^* w], pro nějaké stem:[w \in \Sigma^*].
+Nelze se z něj dostat na řetěz terminálů. Neexistuje derivace stem:[X \Rightarrow^* w], pro nějaké stem:[w \in \Sigma^*].
 
-Nedosažitelné symbol stem:[X]::
-Nelze se do něj dostat z stem:[S]. Neexistuje derivace stem:[S \Rightarrow^* w X y] pro nějaká stem:[w,y \in \Sigma^*].
+Nedosažitelný symbol stem:[X]::
+Nelze se do něj dostat z stem:[S]. Neexistuje derivace stem:[S \Rightarrow^* \alpha X \beta] pro nějaká stem:[\alpha, \beta \in (N \cup \Sigma)^*].
 
 Nepoužitelný symbol stem:[X]::
 Neexistuje derivace stem:[S \Rightarrow^* w X y \Rightarrow^* wxy] pro nějaká stem:[w,x,y \in \Sigma^*].
@@ -38,7 +38,7 @@ Neexistuje derivace stem:[S \Rightarrow^* w X y \Rightarrow^* wxy] pro nějaká 
 Redukovaná CFG::
 Neobsahuje nenormované neterminály ani nedosažitelné symboly.
 
-CFG stem:[\eps]-pravidel::
+CFG bez stem:[\eps]-pravidel::
 Neobsahuje žádné stem:[\eps]-pravidlo, nebo obsahuje právě pravidlo stem:[S \to \eps] a stem:[S] se nevyskytuje na pravé straně žádného pravidla.
 
 Jednoduché pravidlo::
@@ -48,7 +48,7 @@ Necyklická gramatika::
 Neexistuje neterminál stem:[A \in N], který by se po nenulovém počtu kroků přepsal sám na sebe stem:[A \Rightarrow^+ A].
 
 Vlastní CFG::
-Je necyklická CFG bez nepoužitelných symbolů a bez stem:[\eps]-pravidel. Ke každému CFL existuje vlastní CFG.
+Je necyklická CFG bez nepoužitelných symbolů a bez stem:[\eps]-pravidel. Ke každému neprázdnému CFL existuje vlastní CFG.
 
 Chomského normální forma::
 CFG je v Chomského normální formě, právě když je bez stem:[\eps]-pravidel a každé pravidlo je v jednom z tvarů:
@@ -67,14 +67,14 @@ CFG je v Greibachové normální formě, právě když je bez stem:[\eps]-pravid
 
 === Zásobníkový automat (PDA)
 
-Šestice stem:[M = (Q, \Sigma, \Gamma, \delta, q_0, Z_0, F)], kde
+Sedmice stem:[M = (Q, \Sigma, \Gamma, \delta, q_0, Z_0, F)], kde
 
 * stem:[Q] je neprázdná konečná množina stavů,
 * stem:[\Sigma] je konečná vstupní abeceda,
 * stem:[\Gamma] je konečná zásobníková abeceda,
 * stem:[\delta : Q \times (\Sigma \cup \{\varepsilon\}) \times \Gamma \to \mathcal{P}_\text{Fin}(Q \times \Gamma^*)] je parciální přechodová funkce,
 * stem:[q_0 \in Q] je počáteční stav,
-* stem:[Z_0 \in \Gamma]je počáteční symbol na zásobníku,
+* stem:[Z_0 \in \Gamma] je počáteční symbol na zásobníku,
 * stem:[F \sube Q] je množina akceptujících stavů.
 
 NOTE: stem:[\mathcal{P}_{Fin}(Q \times \Gamma^*)] značí množinu všech konečných podmnožin stem:[Q \times \Gamma^*].
@@ -85,28 +85,28 @@ Stav PDA. stem:[(p, \omega, \alpha) \in Q \times \Sigma^* \times \Gamma^*].
 Krok výpočtu::
 stem:[(p, a \omega, Z \alpha) \ustep{M} (q, \omega, \gamma \alpha) \iff \exists (q, \gamma) \in \delta(p, a, Z), \text{kde } a \in \Sigma \cup \{\eps\}]
 +
-stem:[\oustep{M}{*}] je tranzitivní uzávěr nad stem:[\ustep{M}].
+stem:[\oustep{M}{*}] je reflexivní a tranzitivní uzávěr nad stem:[\ustep{M}].
 
-Jazyk akceptovaný konvovým stavem::
+Jazyk akceptovaný koncovým stavem::
 stem:[L(M) = \{w \in \Sigma^* : (q_0, w, Z_0) \oustep{M}{*} (q_f, \eps, \alpha), q_f \in F, \alpha \in \Gamma^*\}]
 
 Jazyk akceptovaný prázdným zásobníkem::
-stem:[L_e(M) = \{w \in \Sigma* : (q_0, w, Z_0) \oustep{M}{*} (q, \eps, \eps), q \in Q\}]
+stem:[L_e(M) = \{w \in \Sigma^* : (q_0, w, Z_0) \oustep{M}{*} (q, \eps, \eps), q \in Q\}]
 
 === Deterministický zásobníkový automat (DPDA)
 
-Zásobnikový automat stem:[M = (Q, \Sigma, \Gamma, \delta, q_0, Z_0, F)] je deterministický, pokud platí:
+Zásobníkový automat stem:[M = (Q, \Sigma, \Gamma, \delta, q_0, Z_0, F)] je deterministický, pokud platí:
 
 * Pro všechna stem:[q \in Q] a stem:[Z \in \Gamma] platí, že kdykoliv stem:[\delta(q, \eps, Z) \neq \emptyset], pak stem:[\delta(q, a, Z) = \emptyset] pro všechna stem:[a \in \Sigma].
 ** _(Když má stav přechod pod stem:[\eps], pak tam není žádný jiný.)_
-* Pro každé stem:[q \in Q, Z \in \Gamma, a \in \Sigma \cup {\eps}] obsahuje stem:[\delta(q, a, Z)] nejvýše jeden prvek.
+* Pro každé stem:[q \in Q, Z \in \Gamma, a \in \Sigma \cup \{\eps\}] obsahuje stem:[\delta(q, a, Z)] nejvýše jeden prvek.
 ** _(Vždycky je maximálně jedna cesta, kam se dá při daném stavu a písmenech jít.)_
 
 Jazyk je deterministický bezkontextový, pokud existuje DPDA, který ho akceptuje koncovým stavem. Deterministické bezkontextové jazyky jsou podmnožinou bezkontextových jazyků.
 
 === Rozšířený zásobníkový automat
 
-Šestice stem:[R = (Q, \Sigma, \Gamma, \delta, q_0, Z_0, F)] lišící se od PDA jen v typu stem:[\delta]:
+Sedmice stem:[R = (Q, \Sigma, \Gamma, \delta, q_0, Z_0, F)] lišící se od PDA jen v typu stem:[\delta]:
 
 * stem:[\delta : Q \times (\Sigma \cup \{\eps\}) \textcolor{red}{\times \Gamma^*} \to \mathcal{P}_\text{Fin}(Q \times \Gamma^*)] je parciální přechodová funkce.
 
@@ -115,7 +115,7 @@ NOTE: Činí rozhodnutí ne na základě vrcholu zásobníku, ale na základě l
 Ke každému rozšířenému PDA existuje ekvivalentní PDA.
 
 Krok výpočtu stem:[\ustep{R}]::
-stem:[(p, aw, \gamma_2\alpha) \ustep{R} (q, w, \gamma_2\alpha) \iff \exists (q, \gamma_2) \in \delta(p, a, \gamma_1), \text{kde } a \in \Sigma \cup \{\eps\}]
+stem:[(p, aw, \gamma_1\alpha) \ustep{R} (q, w, \gamma_2\alpha) \iff \exists (q, \gamma_2) \in \delta(p, a, \gamma_1), \text{kde } a \in \Sigma \cup \{\eps\}]
 
 === Uzávěrové vlastnosti CFL
 
@@ -154,7 +154,7 @@ stem:[(p, aw, \gamma_2\alpha) \ustep{R} (q, w, \gamma_2\alpha) \iff \exists (q, 
 |===
 | Operace | Formulka | Uzavřenost
 
-| Doplňek
+| Doplněk
 | stem:[\overline{L}]
 | ✓
 
@@ -176,7 +176,7 @@ stem:[(p, aw, \gamma_2\alpha) \ustep{R} (q, w, \gamma_2\alpha) \iff \exists (q, 
 Nechť stem:[L] je bezkontextový jazyk. Pak existují stem:[p, q \in \mathbb{N}] (závisející na stem:[L]) taková, že každé slovo stem:[z \in L, |z| > p] lze psát ve tvaru stem:[z = \alpha . \psi . \beta . \omega . \gamma], kde
 
 * stem:[\psi . \omega \ne \varepsilon] (alespoň jedno ze slov stem:[\psi, \omega] je neprázdné),
-* stem:[|\alpha . \beta . \gamma | \le q] a
+* stem:[|\psi . \beta . \omega | \le q] a
 * stem:[\alpha . \psi^i . \beta . \omega^i . \gamma \in L] pro všechna stem:[i \in \mathbb{N}].
 
 == Nedeterministická syntaktická analýza
@@ -194,14 +194,14 @@ Od počátečního neterminálu stem:[S] dolů přes levé derivace (rozvíjíme
 1. Mějme dvojici stem:[(w, S)], kde stem:[w] je analyzované slovo.
 2. Pokud prvky dvojice začínají stejným terminálem, odstraníme ho u obou stem:[(a . x, a . \alpha) \ostep{a} (x, \alpha)]
 3. Pokud druhý prvek začíná neterminálem, zkus ho rozvinout podle nějakého jeho pravidla.
-4. Pokud prvky dvojice začínájí různými neterminály, tak tudy cesta nevede.
+4. Pokud prvky dvojice začínají různými terminály, tak tudy cesta nevede.
 5. Pokud dvojice je stem:[(\eps, \eps)], tak je slovo generováno danou gramatikou.
 
 Zdola nahoru::
 Od analyzovaného slova stem:[w] až k počátečnímu neterminálu stem:[S] pomocí rozšířeného PDA.
 +
 1. Mějme trojici stem:[(q, w, \bot)], kde stem:[q \in Q] a stem:[\bot \in \Gamma] je nově přidaný počáteční symbol na zásobníku.
-2. Postupně načítám písmena zleva a přidávám je zprava do zásobníku (za stem:[\bot], protože tady píšeme vrchol vlevo).
+2. Postupně načítám písmena zleva a přidávám je zprava do zásobníku (za stem:[\bot], protože tady píšeme vrchol vpravo).
 3. Když můžu, přepíšu symboly vpravo od stem:[\bot] na nějaký neterminál (v takovém případě čtu stem:[\eps]).
 4. Snažím se vyprázdnit zásobník (dostat se do akceptujícího stavu a načíst celé slovo).
 
