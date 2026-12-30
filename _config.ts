@@ -121,7 +121,7 @@ site.add("index.md");
 site.add("scripts");
 site.add("styles");
 site.add([".md", ".ad"]);
-site.add([".png", ".jpg", ".jpeg", ".gif", ".svg"])
+site.add([".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"])
 site.use(finder());
 site.use(pagefind({
     indexing: {

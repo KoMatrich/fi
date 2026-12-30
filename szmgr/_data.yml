@@ -35,14 +35,14 @@ nav:
       - href: SZP10_analyza_obrazu.ad
   - title: Vývoj počítačových her
     children:
-      - href: VPH01_pokrocila_grafika.ad
-      - href: VPH02_graficke_a_fyzikalni_principy.ad
+      - href: VPH01_graficke_principy_ve_vyvoji_her.ad
+      - href: VPH02_fyzikalni_principy_ve_vyvoji_her.ad
       - href: VPH03_herni_design_i.ad
       - href: VPH04_herni_design_ii.ad
       - href: VPH05_vyvoj_her.ad
       - href: VPH06_ai_ve_hrach.ad
       - href: VPH07_gpu_rendering.ad
-      - href: VPH08_modelovani_3d_postav.ad
+      - href: VPH08_3d_modelovani.ad
   - title: Počítačová grafika a vizualizace
     children:
       - href: PGV01_zaklady_vizualizace.ad
