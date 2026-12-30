@@ -91,5 +91,7 @@ Kolize se detekují v každém kroku fyzikální simulace. Výpočetně nenáro�
 Continous collision detection (CCD)::
 Kolize se detekují v "průběhu pohybu" objektů -- pomocí supersamplingu, raycastingu, swept spheres, atd. Výpočetně náročné.
 
+[bibliography]
 == Zdroje
-* [[[pa199-2022,9]]] link:https://is.muni.cz/auth/el/fi/podzim2022/PA199/um/[Chmelík, Trtík, PA199 Advanced Game Development]
+
+* [[[pa199-2022,1]]] link:https://is.muni.cz/auth/el/fi/podzim2022/PA199/um/[Chmelík, Trtík, PA199 Advanced Game Development]
