@@ -33,7 +33,7 @@ Body, kde stem:[w = 0] jsou body v nekonečnu. Využívá se pro popis pohybu k 
 
 == MVP matice
 
-IMPORTANT: Pro implementaci v OpenGL viz link:../renderovani-s-vyuzitim-gpu/[Renderování s využitím GPU].
+IMPORTANT: Pro implementaci v OpenGL viz link:../vykreslovani-s-vyuzitim-gpu/[Vykreslování s využitím GPU].
 
 WARNING: Při zápisu matic bacha na to, jestli jsou row-major nebo column-major. Třeba v OpenGL to znamená, že se všechny matice píší v transponované podobě, jelikož OpenGL je column-major a v takovém pořádí jsou i parametery `mat2`, `mat3` a `mat4` V GLSL.
 
