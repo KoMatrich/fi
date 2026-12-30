@@ -2,7 +2,7 @@
 
 == Waypoint tactics
 
-Waypoint uzel v pathfindingu s přidanou taktickou hodnotou.
+Waypoint je uzel v pathfindingu s přidanou taktickou hodnotou.
 
 What is the tactical location?::
 Waypointy pro taktické situace jako jsou úkryty a pasti.
@@ -28,7 +28,7 @@ Discuss the importance of particular extensions of tactical locations.::
 4. Compound tactics (fuzzy logika).
 
 Why is the simple tactical movement weak?::
-Používá se decision tree. Postva jen hledá taktický waypoint, až ho potřebuje (protože jí došly náboje). Vůbec nezohledňuje taktické informace při rozhodování. Ten úkryt ani nemusí být dostupný!
+Používá se decision tree. Postava jen hledá taktický waypoint, až ho potřebuje (protože jí došly náboje). Vůbec nezohledňuje taktické informace při rozhodování. Ten úkryt ani nemusí být dostupný!
 
 Can you show an example of how tactical information can be included in the decision making process?::
 Viz slide 278.
@@ -46,7 +46,7 @@ How can be visibility points and shadow points computed?::
 
 How can be waypoints generated automatically?::
 1. Pozorováním lidských hráčů.
-2. Zkoušel všechny body, vyřazuj, kodenzuj.
+2. Zkoušej všechny body, vyřazuj, kondenzuj.
 
 == Tactical analyses, tactical pathfinding, coordinated action.
 
