@@ -20,7 +20,7 @@ image::./img/szp08_right_hand_rule.svg[Right-hand rule]
 TIP: Osa X je dána ukazováčkem, osa Y prostředníčkem, osa Z palcem. Pokud Y míří nahoru, pak ano, člověk si u toho může vykroutit ruku, ale alespoň si to zapamatuje.
 
 Kartézská soustava souřadnic::
-Right-handed systém definován třemi kolmými osami. Ve 2D jsou to stem:[x] a stem:[y]. Ve 3D jsou to stem:[x], stem:[y] a stem:[z]. Jsou na sebe v zájemně kolmé. Počátek je v bodě, kde se protínají všechny osy, označovaném jako stem:[0].
+Right-handed systém definován třemi kolmými osami. Ve 2D jsou to stem:[x] a stem:[y]. Ve 3D jsou to stem:[x], stem:[y] a stem:[z]. Jsou na sebe vzájemně kolmé. Počátek je v bodě, kde se protínají všechny osy, označovaném jako stem:[0].
 
 Homogenní souřadnice::
 Hack, kdy reprezentujeme souřadnici v 3D prostoru pomocí 4 čísel, abychom mohli zapsat translaci pomocí matice. Využívá se v projektivní geometrii, pro projekci 3D scén na 2D plochu.
@@ -35,7 +35,7 @@ Body, kde stem:[w = 0] jsou body v nekonečnu. Využívá se pro popis pohybu k 
 
 IMPORTANT: Pro implementaci v OpenGL viz link:../vykreslovani-s-vyuzitim-gpu/[Vykreslování s využitím GPU].
 
-WARNING: Při zápisu matic bacha na to, jestli jsou row-major nebo column-major. Třeba v OpenGL to znamená, že se všechny matice píší v transponované podobě, jelikož OpenGL je column-major a v takovém pořádí jsou i parametery `mat2`, `mat3` a `mat4` V GLSL.
+WARNING: Při zápisu matic bacha na to, jestli jsou row-major nebo column-major. Třeba v OpenGL to znamená, že se všechny matice píší v transponované podobě, jelikož OpenGL je column-major a v takovém pořadí jsou i parametry `mat2`, `mat3` a `mat4` v GLSL.
 
 Modelová matice stem:[M]::
 Převádí souřadnice z prostoru objektu (local space) do prostoru světa (world space). Využívá se pro rotaci (stem:[R]), škálování (stem:[S]) a translaci (stem:[T]) objektu.
@@ -109,7 +109,7 @@ Je dána 6 parametry:
 * stem:[\text{far}] - daleká hranice (Z).
 --
 
-Společně definují boxík, kde je stem:[(\text{left}, \text{bottom}, -\text{near})] levý spodní roh a stem:[(\text{right}, \text{top}, -\text{far})] pravý horní roh. Úkolem matice stem:[P_\text{ortho}] je nasoukat tento boxík do krychle stem:[(-1, -1, -1) \to (1, 1, 1)] (a navíc flipnou Z, protože OpenGL mění handedness).
+Společně definují boxík, kde je stem:[(\text{left}, \text{bottom}, -\text{near})] levý spodní roh a stem:[(\text{right}, \text{top}, -\text{far})] pravý horní roh. Úkolem matice stem:[P_\text{ortho}] je nasoukat tento boxík do krychle stem:[(-1, -1, -1) \to (1, 1, 1)] (a navíc flipnout Z, protože OpenGL mění handedness).
 
 [stem]
 ++++
@@ -197,7 +197,7 @@ T =
 \end{bmatrix}
 ++++
 +
-NOTE: Všimni si, že. Pokud používáme 4-parametrickou verzi, tak je to matice identity a tím pádem není potřeba.
+NOTE: Všimni si, že pokud používáme 4-parametrickou verzi, tak je to matice identity a tím pádem není potřeba.
 
 Perspective divide::
 Objekty blíže k rovině stem:[\text{near}] budou větší než objekty dále. Rovina stem:[\text{near}] reprezentuje plochu obrazovky, na kterou jsou všechny body promítány.
@@ -205,7 +205,7 @@ Objekty blíže k rovině stem:[\text{near}] budou větší než objekty dále. 
 .Perspective divide <<perspective>>
 image::./img/szp08_perspective_divide.png[width=500]
 +
-V obrázku výše je bod stem:[(x, y, z)] promítnut na rovinu stem:[\text{near}] jako stem:[(x', y', near)]. Vznikají tak dva trojúhelníky, které jsou si sobě podobné a proto mají stejné poměry stran. Platí tedy stem:[\frac{y'}{\text{near}} = \frac{y}{z}]. Pak stem:[y' = \frac{y \cdot \text{near}}{z}]. Chceme tedy, aby platilo:
+V obrázku výše je bod stem:[(x, y, z)] promítnut na rovinu stem:[\text{near}] jako stem:[(x', y', near)]. Vznikají tak dva trojúhelníky, které jsou si podobné a proto mají stejné poměry stran. Platí tedy stem:[\frac{y'}{\text{near}} = \frac{y}{z}]. Pak stem:[y' = \frac{y \cdot \text{near}}{z}]. Chceme tedy, aby platilo:
 +
 [stem]
 ++++
@@ -215,7 +215,7 @@ V obrázku výše je bod stem:[(x, y, z)] promítnut na rovinu stem:[\text{near}
 \end{aligned}
 ++++
 +
-Což můžeme vyjádřit v homogenních souřadnicích vyjadřít dělením stem:[w] jako:
+Což můžeme v homogenních souřadnicích vyjádřit dělením stem:[w] jako:
 +
 [stem]
 ++++
