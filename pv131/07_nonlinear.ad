@@ -7,10 +7,10 @@ stem:[A(B(I))=B(A(I))].
 Ne. Představte si za I šachovnici, za A max filtr a za B min filtr. (Viz slide č. 46.)
 
 [.question]
-Mějme 2D diskrétní obrázek stem:[I], 2D nelineární filtr stem:[A] a 2D lineární filtr stem:[B[]. Rozhodněte, zda
+Mějme 2D diskrétní obrázek stem:[I], 2D nelineární filtr stem:[A] a 2D lineární filtr stem:[B]. Rozhodněte, zda
 platí stem:[A(B(I))=B(A(I))].
 
-Ne. Představte si zašumelý obrázek, za A median a za B gaussian. (Viz slide č. 47.)
+Ne. Představte si zašuměný obrázek, za A median a za B gaussian. (Viz slide č. 47.)
 
 [.question]
 Vysvětlete princip efektivní implementace 1D mediánového filtru pomocí klouzajícího okna.
@@ -29,7 +29,7 @@ Založeno na myšlence difúze z fyziky.
 +
 [stem]
 ++++
-\partial_t u = \text{div}(g * \nabla u) = g * \text{div} (\nabla u)
+\partial_t u = \text{div}(g * \nabla u)
 ++++
 +
 Pokud g je konstanta, pak se jedná o lineární difúzi.
