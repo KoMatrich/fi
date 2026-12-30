@@ -94,7 +94,7 @@ Celá čísla stem:[a] a stem:[b] jsou _nesoudělná_, právě tehdy když 1 je 
 NOTE: 1 je nesoudělná se vším!
 
 Prvočíslo::
-Číslo stem:[p], které je dělitelné pouze číslem 1 a sebou samým. Nebo jinými slovy, stem:[p] není násobkem žádných dvou menších celých čísel různých od 1.
+Číslo stem:[p > 1], které je dělitelné pouze číslem 1 a sebou samým. Nebo jinými slovy, stem:[p] není součinem žádných dvou menších přirozených čísel různých od 1.
 
 Bezoutovy koeficienty::
 Čísla stem:[m, n] z věty výše. Počítají se jako vedlejší produkt Euklidova algoritmu.
@@ -118,7 +118,6 @@ Najde největšího společného dělitele (GCD) dvou celých čísel.
 [source,python]
 ----
 def gcd(a: int, b: int) -> int:
-    # `a` must be greater than `b`
     a = a % b
     if a == 0:
         return b
@@ -203,7 +202,7 @@ stem:[\begin{aligned}
 právě jedno řešení v stem:[[0, m_1 \cdot m_2)].
 
 Řád čísla::
-Pro stem:[a \in \mathbb{Z}, m \in \mathbb{N}, \text{GCD}(a,m) = 1] je řád čísla nejmenší stem:[n \in \mathbb{N}] takové, že stem:[a^n \equiv 1 \pmod{m}].
+Pro stem:[a \in \mathbb{Z}, m \in \mathbb{N}, \text{GCD}(a,m) = 1] je řád čísla nejmenší kladné stem:[n \in \mathbb{N}] takové, že stem:[a^n \equiv 1 \pmod{m}].
 
 Primitivní kořen::
 Pro stem:[m \in \mathbb{N}] je primitivní kořen číslo stem:[g \in \mathbb{Z}, \text{GCD}(g, m) = 1] takové, že jeho řád je roven stem:[\varphi(m)].

@@ -39,7 +39,7 @@ Geometricky, vlastní vektor je vektor, jehož směr se po aplikaci transformace
 Vlastní vektory příslušející různým vlastním číslům jsou _lineárně nezávislé_.
 
 Vlastní prostor stem:[\text{Eigen}(\lambda)]::
-Množina všech vlastních vektorů příslušejících jednomu vlastnímu číslu stem:[\lambda].
+Množina všech vlastních vektorů příslušejících jednomu vlastnímu číslu stem:[\lambda], doplněná o nulový vektor.
 
 Algebraická násobnost vlastního čísla stem:[\lambda]::
 Násobnost stem:[\lambda] jako kořenu charakteristického polynomu.
