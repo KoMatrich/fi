@@ -17,16 +17,16 @@ image::./img/formal_neuron.png[]
 * stem:[y] -- výstup
 * stem:[y = \sigma(\xi)] -- aktivační funkce udávající výstup
 * bias -- udává "jak těžké" je pro neuron se aktivovat (čím vyšší číslo, tím těžší je pro neuron vydat nenulový výstup)
-* stem:[x_0] -- pro snažší implementaci se závádí dodatečný vstup, který má vždy hodnotu 1 a váhu rovnu -bias
+* stem:[x_0] -- pro snažší implementaci se zavádí dodatečný vstup, který má vždy hodnotu 1 a váhu rovnu -bias
 
-NOTE: Vnitřní potenciál funguje jako nadrovina (čára při 2D, rovina při 3D, nepředstavitelný mostrum ve vyšších dimenzí), která rozděluje prostor vstupů na část, kde je stem:[\xi < 0] a kde stem:[\xi > 0].
+NOTE: Vnitřní potenciál funguje jako nadrovina (čára při 2D, rovina při 3D, nepředstavitelné monstrum ve vyšších dimenzích), která rozděluje prostor vstupů na část, kde je stem:[\xi < 0] a kde stem:[\xi > 0].
 
-NOTE: Vnitřní potenciál se u některých typů sítí počítá jako vzdálenost od vstupu od vah:
+NOTE: Vnitřní potenciál se u některých typů sítí počítá jako vzdálenost vstupu od vah:
 stem:[\xi = \| \vec{x} - \vec{w} \|]
 
 [NOTE]
 ====
-Jedním neuronem neuronem nelze oddělit spočítat XOR (oddělit nuly od jedniček) v:
+Jedním neuronem nelze spočítat XOR (oddělit nuly od jedniček) v:
 
 image::./img/xor.png[]
 
@@ -44,9 +44,9 @@ Typ neuronové sítě je dán její architekturou (způsobem zapojení), aktivit
 Architektura::
 Neuron může být input, output nebo hidden. Může být dokonce input i output najednou. Hidden je, právě když není input ani output.
 +
-Síť být cyklická -- _recurrent_ -- nebo acyklická -- _feed-forward_.
+Síť může být cyklická -- _recurrent_ -- nebo acyklická -- _feed-forward_.
 
-Stav síťe::
+Stav sítě::
 Vektor výstupů všech neuronů sítě (nejen output).
 
 Stavový prostor sítě::
@@ -89,4 +89,4 @@ Unsupervised learning::
 Síť se učí na základě vstupů, pro které *neznáme* správnou odpověď. Cílem je zjistit něco o distribuci vstupů.
 --
 
-NOTE: Mějmě síť s stem:[n] neurony, z toho stem:[k] input a stem:[l] output. Nechť stem:[A \sube \Reals^k] a stem:[B \sube \Reals^l]. Předpokládejme, že výpočet je na každém prvku stem:[A] konečný. Pak řekneme, že ta síť počítá funkci stem:[F : A \to B], pokud pro každý vstup stem:[\vec{x}] platí, že stem:[F(\vec{x}) \in B] je výstupem sítě po té, co výpočet na stem:[\vec{x}] zastaví.
+NOTE: Mějme síť s stem:[n] neurony, z toho stem:[k] input a stem:[l] output. Nechť stem:[A \sube \Reals^k] a stem:[B \sube \Reals^l]. Předpokládejme, že výpočet je na každém prvku stem:[A] konečný. Pak řekneme, že ta síť počítá funkci stem:[F : A \to B], pokud pro každý vstup stem:[\vec{x}] platí, že stem:[F(\vec{x}) \in B] je výstupem sítě poté, co výpočet na stem:[\vec{x}] zastaví.
