@@ -40,8 +40,8 @@ Entita obsahující data příslušící některému ze vztahů.
 
 * entity -> obdélníky
 * atributy -> kolečka
-* vztahy -> hrany
-* kardinalita -> vztah na příslušných koncích hran
+* vztahy -> kosočtverce spojené hranami s entitami
+* kardinalita -> číslo na příslušných koncích hran
 
 image::./img/p19_chen.png[width=500rem]
 
