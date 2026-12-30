@@ -41,7 +41,7 @@ Billboarding::
 Vykreslujeme pouze body, nebo obdélníky na místech, kde se body nacházejí. Body mohou být billboardované (otočené ke kameře), nebo využít normálnových dat v bodech (= Splatting).
 
 Surface Splatting::
-Normála povrchu odpovídá normále tečné plochy v každém bodě. Pro každý bod najdeme k bodů v okolí, které minimalizuje vzdálenost těchto bodů od naší roviny stem:[n = \arg \min_{|n| = 1} \sum_{i=1}^k ((p_i - p) \cdot n)^2 ]. <<pa213>>
+Normála povrchu odpovídá normále tečné plochy v každém bodě. Pro každý bod najdeme k bodů v okolí a normálu, která minimalizuje vzdálenost těchto bodů od naší roviny stem:[n = \arg \min_{|n| = 1} \sum_{i=1}^k ((p_i - p) \cdot n)^2 ]. <<pa213>>
 +
 Pro nalezení normál využijeme PCA (Principal Component Analysis), normála poté odpovídá vlastnímu vektoru s nejmenší vlastní hodnotou. PCA však vrátí nekonzistentně otočené normály, které můžeme opravit buď otočením všech normál ke kameře, nebo iterativně opravováním sousedství.
 +
@@ -54,7 +54,7 @@ image::./img/pgv06_splatting2.png[width=600]
 === Rekonstrukce povrchu
 
 Delaunay triangulation::
-Vytváří trojúhelníkovou síť, tak že žádný bod se nenáchází ve vepsané kružnici žádného trojúhelníku. Maximalizuje nejmenší úhel trojúhelníků. <<delaunay-triangulation>>
+Vytváří trojúhelníkovou síť, tak že žádný bod se nenachází v opsané kružnici žádného trojúhelníku. Maximalizuje nejmenší úhel trojúhelníků. <<delaunay-triangulation>>
 +
 image::./img/vph01_delaunay.svg[width=300]
 +
@@ -130,7 +130,7 @@ image::./img/pgv06_dual_contouring.png[width=500]
 
 === Direct volume rendering (přímé renderování objemu)
 
-Nerekonstruujeme povrch, ale mapujeme data na _optické_ vlastnosti jako je barva a průhlednost. Během renderování se pak využívá path tracing, a tyto vlastnosti se akumulují podél jednotlivých paprsků. <<gpugems>>
+Nerekonstruujeme povrch, ale mapujeme data na _optické_ vlastnosti jako je barva a průhlednost. Během renderování se pak využívá ray casting a tyto vlastnosti se akumulují podél jednotlivých paprsků. <<gpugems>>
 
 V realitě tohle chování paprsku popisujeme integrály. V počítačové grafice se ale využívá aproximace pomocí sumy.
 

@@ -72,7 +72,7 @@ image::./img/pgv05_bsp.png[width=600]
 
 Jedno z využití BSP stromů je pro vykreslování objektů ve scéně správném pořadí. Vždy zkontrolujeme úhel dělící roviny vůči kameře a pak s jistotou víme, který podstrom je celý před kterým.
 
-Co se týče složitosti, v nejhorším případě může mít jejich konstrukce složitost až stem:[O(n^3)]. Při konstrukci je možné, že dojde k rozdělení jednoho objektu na mnoho menších, což může způsobit exponenciální nárůst počtu objektů (opět až stem:[O(n^3)]).
+Co se týče složitosti, v nejhorším případě může mít jejich konstrukce složitost až stem:[O(n^3)]. Při konstrukci je možné, že dojde k rozdělení jednoho objektu na mnoho menších, což může způsobit kubický nárůst počtu objektů (opět až stem:[O(n^3)]).
 
 
 == Objemem ohraničující tělesa a jejich hierarchie (Bounding volume hierarchies)
@@ -90,7 +90,7 @@ image::./img/pgv05_b_volumes.png[width=600]
     * Vybereme náhodný bod A
     * Vybereme nejvzdálenější bod B od bodu A
     * Vybereme nejvzdálenější bod C od bodu B
-    * Položíme kouli tak, aby procházela body B a A a její poloměr byl stem:[\frac{B-C}{2}]
+    * Položíme kouli tak, aby procházela body B a C a její poloměr byl stem:[\frac{B-C}{2}]
     * Pro každý bod v objektu upravíme kouli tak, aby obsahovala i tento bod
 
 image::./img/pgv05_sphere.png[width=400]
@@ -103,7 +103,7 @@ image::./img/pgv05_sphere.png[width=400]
 
 === k-DOP (Discrete Oriented Polytope)
 
-- Konvexní mnohostěn, který je definován jako průnik pevně otočenými podprostory.
+- Konvexní mnohostěn, který je definován jako průnik pevně otočených poloprostorů.
 - k znamená maximální počet hran mnohoúhelníka / stěn mnohostěnu (= počet různě otočených poloprostorů / polorovin).
 - Ve 2D 8-dop znamená 8 hran oročených +/- {45, 90, 135, 180} stupňů.
 
