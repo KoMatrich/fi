@@ -213,7 +213,7 @@ image::./img/szp04_half_edge.png[width=500]
 
 === Modelování
 
-IMPORTANT: Tahle sekce má docela průnik s otázkou link:../modelovani-3d-postav/[Modelování 3D postav].
+IMPORTANT: Tahle sekce má docela průnik s otázkou link:../principy_3d_modelovani/[Principy 3D modelování].
 
 Boundary representation model (B-rep)::
 Modelování objektů pomocí jejich hranic -- boundaries (hrany, stěny, atd.).
@@ -375,7 +375,7 @@ image::./img/szp04_bilateral_filter.png[width=400]
 
 === Změna struktury sítě
 
-IMPORTANT: Modifikace meshů mají značný přesah do otázky link:../krivky-a-povrchy/[Křivky a povrchy] a taky link:../pokrocila-pocitacova-grafika/[Pokročilá počítačová grafika]
+IMPORTANT: Modifikace meshů mají značný přesah do otázky link:../krivky-a-povrchy/[Křivky a povrchy] a taky link:../principy_3d_modelovani/[Principy 3D modelování]
 
 Překlápění hrany / edge flip::
 Lokální změna, která nahradí hranu stem:[(b,c)] hranou stem:[(a,d)]. Trojúhelníky stem:[(a,b,c)] a stem:[(b,d,c)] se stanou stem:[(a,d,c)] a stem:[(a,b,d)]. <<pa010-2021>>
@@ -540,11 +540,11 @@ image::./img/szp04_metaballs.png[width=100%]
 
 * [[[pa010-2021,1]]] Byška, Furmanová, Kozlíková, Trtík: PA010 Intermediate Computer Graphics (podzim 2021)
 * [[[pa010-2020,2]]] Sochor: PA010 Intermediate Computer Graphics (podzim 2020)
-* [[[notes-pa010,3]]] link:/fi/pa010/[Moje poznámky z PA010 (podzim 2020)]
+* [[[notes-pa010,3]]] link:/pa010/[Moje poznámky z PA010 (podzim 2020)]
 * [[[manifold-wiki,4]]] link:https://en.wikipedia.org/wiki/Topological_manifold[Wikipedia: Topological manifold]
 * [[[klein-bottle,5]]] link:https://plus.maths.org/content/imaging-maths-inside-klein-bottle[Konrad Polthier: Imaging maths - Inside the Klein bottle ]
 * [[[genus,6]]] link:https://www.researchgate.net/publication/228393582_Notes_on_the_complex_of_curves[Saul Schleimer: Notes on the complex of curves]
-* [[[topology, 7]]] link:https://www.austincc.edu/herbling/shape-of-space.pdf[Topology vs. Geometry]
+* [[[topology, 7]]] link:https://web.archive.org/web/20240423200430/https://www.austincc.edu/herbling/shape-of-space.pdf[Topology vs. Geometry]
 * [[[boundaries, 8]]] link:https://link.springer.com/book/10.1007/978-1-84628-616-2[Ian Stroud: Boundary Representation Modelling Techniques]
 * [[[rbo, 9]]] link:https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/model/closure.html[Interior, Exterior and Closure]
 * [[[validity,10]]] link:https://www.sciencedirect.com/science/article/pii/S0010448500000476[Representational validity of boundary representation models]
