@@ -24,7 +24,7 @@ Vektorový prostor stem:[V] nad polem skalárů stem:[\mathbb{K}] je množina s 
 | -- | --
 | Distributivita násobení vektoru skalárem vzhledem ke sčítání vektorů | stem:[x \cdot (a + b) = x \cdot a + x \cdot b]
 | Distributivita násobení vektoru skalárem vzhledem ke sčítání skalárů | stem:[(x + y) \cdot a = x \cdot a + y \cdot a]
-| Asociativita k násobení | stem:[(a \cdot b) \cdot c = a \cdot (b \cdot c)]
+| Asociativita k násobení | stem:[(x \cdot y) \cdot a = x \cdot (y \cdot a)]
 | Neutrální prvek k násobení | stem:[(\exists 1 \in \mathbb{K})(1 \cdot a = a)]
 |===
 
@@ -44,7 +44,7 @@ Lineární kombinace::
 Lineární kombinace vektorů je výraz tvaru stem:[a_1 \cdot v_1 + a_2 \cdot v_2 + ... + a_n \cdot v_n], kde stem:[v_i] jsou vektory a stem:[a_i] jsou skaláry.
 
 Lineárně nezávislé vektory::
-Vektory stem:[v_1, v_2, ..., v_n] jsou lineárně nezávislé, jestliže jediná jejich lineární kombinace je ta s nulovými stem:[a_i].
+Vektory stem:[v_1, v_2, ..., v_n] jsou lineárně nezávislé, jestliže jediná jejich lineární kombinace rovná nulovému vektoru je ta s nulovými stem:[a_i].
 
 Lineární zobrazení::
 Zobrazení stem:[f] je lineární, pokud stem:[f(a + b) = f(a) + f(b)] a stem:[f(\alpha \cdot a) = \alpha \cdot f(a)], kde stem:[a, b] jsou vektory a stem:[\alpha] je skalár.
@@ -53,9 +53,9 @@ Zobrazení stem:[f] je lineární, pokud stem:[f(a + b) = f(a) + f(b)] a stem:[f
 
 Skalární součin na vektorovém prostoru stem:[V] nad stem:[\mathbb{R}] je zobrazení stem:[\langle , \rangle : V \times V \to \mathbb{R}], které je symetrické, lineární a takové, že stem:[\langle v, v \rangle \ge 0] a stem:[\lVert v \rVert^2 = \langle v, v \rangle = 0], právě tehdy když stem:[v = 0].
 
-Ve vektorových prostorech tvaru stem:[\mathbb{R}^n] (n-tice) platí stem:[\langle v, w \rangle = (v_1 \cdot w_1, v_2 \cdot w_2, ..., v_n \cdot w_n)].
+Ve vektorových prostorech tvaru stem:[\mathbb{R}^n] (n-tice) platí stem:[\langle v, w \rangle = v_1 \cdot w_1 + v_2 \cdot w_2 + ... + v_n \cdot w_n].
 
-Geometricky, jestliže stem:[\langle v, w \rangle = 0], pak vektory stem:[v, w] jsou kolmé (ortogonální). Obecněji, výsledek je délka vektoru, který vznikne promítáním stem:[v] na stem:[w]:
+Geometricky, jestliže stem:[\langle v, w \rangle = 0], pak vektory stem:[v, w] jsou kolmé (ortogonální). Obecněji, výsledek je délka vektoru, který vznikne promítáním stem:[v] na stem:[w], vynásobená délkou stem:[w]:
 
 [stem]
 ++++
@@ -84,10 +84,10 @@ Matice stem:[A] typu stem:[m \mid n] (někdy taky stem:[m \times n]) nad stem:[\
 NOTE: Matice je také obdélkové schéma s stem:[m] řádky a stem:[n] sloupci, ale v tomhle kontextu je to spíš to zobrazení.
 
 Řádky matice stem:[A]::
-stem:[(a_{i_1}, a_{i_2}, ..., a_{i_n}) \in \mathbb{K}^n, i \le m] jsou řádky matice stem:[A].
+stem:[(a_{i,1}, a_{i,2}, ..., a_{i,n}) \in \mathbb{K}^n, i \le m] jsou řádky matice stem:[A].
 
 Sloupce matice stem:[A]::
-stem:[(a_{j_1}, a_{j_2}, ..., a_{j_m}) \in \mathbb{K}^m, j \le n] jsou sloupce matice stem:[A].
+stem:[(a_{1,j}, a_{2,j}, ..., a_{m,j}) \in \mathbb{K}^m, j \le n] jsou sloupce matice stem:[A].
 
 Diagonály::
 (Hlavní) diagonála je stem:[(a_{1,1}, a_{2,2}, ...)]. Vedlejší diagonála je stem:[(a_{1,n}, a_{2, n-1}, ...)].
@@ -111,7 +111,7 @@ Transponovaná matice stem:[A^T]::
 Řádky a sloupce z stem:[A] má prohozené.
 
 Hodnost (rank)::
-Počet lineárně nezávislých řádků nebo sloupců matice. Ten menší z nich.
+Počet lineárně nezávislých řádků nebo sloupců matice. Vyjdou vždy stejně.
 
 === Sčítání matic
 
@@ -123,7 +123,7 @@ Pro matici stem:[A = (a_{i,j})] typu stem:[m \mid n] a matici stem:[B = (b_{j,k}
 
 [stem]
 ++++
-c_{i_j} = \sum_{j=1}^{n} a_{i,j} \cdot b_{j,k}, \text{ kde } 1 \le i \le m, 1 \le k \le q
+c_{i,k} = \sum_{j=1}^{n} a_{i,j} \cdot b_{j,k}, \text{ kde } 1 \le i \le m, 1 \le k \le q
 ++++
 
 NOTE: Hlavně si pamatuj, že *řádkem* z stem:[A] násobíš *sloupec* z stem:[B]. To pořadí je stejné jako souřadnice prvků matice.
@@ -141,7 +141,7 @@ Matice se dá použít k zápisu systému lineárních rovnic.
 
 Pokud vyjde např. stem:[0x = 1], soustava rovnic nemá řešení.
 
-Pokud v matici vyjde nulový řádek, má soustava rovnic nekonečně mnoho řešení. Výsledek je parametrizovaný.
+Pokud má soustava řešení a v matici vyjde méně nenulových řádků než proměnných, je řešení nekonečně mnoho. Výsledek je parametrizovaný.
 
 == Gaussova eliminace
 
@@ -152,7 +152,7 @@ Metoda úpravy matice pomocí elementárních řádkových operací, kterou lze 
 * Nulové řádky jsou úplně dole.
 * Vedoucí (první nenulové) číslo řádku je vždy napravo od vedoucího čísla řádku předešlého.
 * Na každém řádku je vedoucím číslem 1.
-* Každý sloupec obsahující 1, má 0 všude jinde.
+* Každý sloupec obsahující vedoucí 1 má 0 všude jinde.
 
 [stem]
 ++++
@@ -196,7 +196,7 @@ kde
 
 1. Vyber z matice řádek nebo sloupec, který obsahuje nejvíc nul.
 2. Pro nenulové prvky vypočítej jejich minor (determinant matice, která neobsahuje řádek a sloupec prvku).
-3. Vynásob minory jejich příslušným prvkem a stem:[sgn(i+j)], kde stem:[i,j] jsou souřadnice prvku.
+3. Vynásob minory jejich příslušným prvkem a stem:[(-1)^{i+j}], kde stem:[i,j] jsou souřadnice prvku.
 4. Všechno to sečti.
 
 Podle řádku stem:[i]:
