@@ -36,7 +36,7 @@ NOTE: Pole (komutativní těleso, těleso, field) je algebraická struktura, tro
 
 NOTE: Okruh (ring) je algebraická struktura, trojice stem:[(\mathcal{R}, +, \cdot)], kde stem:[(\mathcal{R}, +)] je komutativní grupa a stem:[(\mathcal{R}, \cdot)] je pologrupa.
 
-NOTE: Komutativní grupa (Abelova grupa) je algebraická struktura stem:[(\mathcal{G}, *)], která je grupa navíc je operace stem:[*] komutativní.
+NOTE: Komutativní grupa (Abelova grupa) je algebraická struktura stem:[(\mathcal{G}, *)], která je grupa a navíc je operace stem:[*] komutativní.
 
 NOTE: Grupa (group) je algebraická struktura stem:[(\mathcal{G}, *)], která je...
 
@@ -81,7 +81,7 @@ Výsledný vektor je kolmý na stem:[v] i stem:[w] a jeho velikost je rovna obsa
 
 Matice stem:[A] typu stem:[m \mid n] (někdy taky stem:[m \times n]) nad stem:[\mathbb{K}] je zobrazení stem:[A : \{1, ..., m\} \times \{1, ..., n\} \to \mathbb{K}].
 
-NOTE: Matice je také obdélkové schéma s stem:[m] řádky a stem:[n] sloupci, ale v tomhle kontextu je to spíš to zobrazení.
+NOTE: Matice je také obdélníkové schéma s stem:[m] řádky a stem:[n] sloupci, ale v tomhle kontextu je to spíš to zobrazení.
 
 Řádky matice stem:[A]::
 stem:[(a_{i,1}, a_{i,2}, ..., a_{i,n}) \in \mathbb{K}^n, i \le m] jsou řádky matice stem:[A].
@@ -105,7 +105,7 @@ Opačná matice::
 Matice stem:[-A] taková, že stem:[A + (-A) = 0].
 
 Schodovitá matice::
-Každý řádek má před prvním nenulovým číslem více nul než řádek přechozí. Pokud řádek neobsahuje nenulové číslo, je na konci.
+Každý řádek má před prvním nenulovým číslem více nul než řádek předchozí. Pokud řádek neobsahuje nenulové číslo, je na konci.
 
 Transponovaná matice stem:[A^T]::
 Řádky a sloupce z stem:[A] má prohozené.
@@ -119,7 +119,7 @@ Matice musí mít stejné rozměry. Sčítám skaláry na stejných souřadnicí
 
 === Násobení matice maticí
 
-Pro matici stem:[A = (a_{i,j})] typu stem:[m \mid n] a matici stem:[B = (b_{j,k})] typu stem:[n \mid q] na okruhem skaláru stem:[\mathbb{K}] je součin stem:[C = A \cdot B = (c_{i, k})] matice typu stem:[m \mid q], kde
+Pro matici stem:[A = (a_{i,j})] typu stem:[m \mid n] a matici stem:[B = (b_{j,k})] typu stem:[n \mid q] nad okruhem skalárů stem:[\mathbb{K}] je součin stem:[C = A \cdot B = (c_{i, k})] matice typu stem:[m \mid q], kde
 
 [stem]
 ++++
@@ -133,11 +133,11 @@ NOTE: Hlavně si pamatuj, že *řádkem* z stem:[A] násobíš *sloupec* z stem:
 Matice se dá použít k zápisu systému lineárních rovnic.
 
 1. Přepíš soustavu do tvaru rozšířené matice.
-2. Převeď matici do schodovitého tvaru pomocí elementářních řádkových úprav. Můžeš:
+2. Převeď matici do schodovitého tvaru pomocí elementárních řádkových úprav. Můžeš:
 ** Vyměnit dva řádky.
 ** Vynásobit řádek nenulovým skalárem.
 ** Přičíst řádek k jinému řádku.
-3. Zpětně dopočítej hodnoty proměnných odpovídajích sloupců.
+3. Zpětně dopočítej hodnoty proměnných odpovídajících sloupců.
 
 Pokud vyjde např. stem:[0x = 1], soustava rovnic nemá řešení.
 

@@ -168,11 +168,11 @@ Zobrazení stem:[f : \mathcal{A} \to \mathcal{B}] mezi afinními prostory je _af
 
 Afinní zobrazení jsou právě ta, co zachovávají afinní kombinace bodů.
 
-Afinní transformace jsou afinní zobrazení afinního prostoru na sebe samý stem:[t : \mathcal{A} \to \mathcal{A}], která zachovává rovnoběžnost. Každou afinní transformaci lze chápat jako složení lineárních transformací (zvětšení/zmenšení, rotace, zkosení, ...) a posunutí (translace).
+Afinní transformace jsou afinní zobrazení afinního prostoru na sebe samý stem:[t : \mathcal{A} \to \mathcal{A}], která zachovávají rovnoběžnost. Každou afinní transformaci lze chápat jako složení lineárních transformací (zvětšení/zmenšení, rotace, zkosení, ...) a posunutí (translace).
 
 Jelikož obyčejné násobení matic zobrazí počátek soustavy souřadnic sám na sebe, používají afinní transformace homogenní souřadnice. Vylezou o dimenzi výš, aby pak mohly tvrdit, že původní afinní prostor je na stem:[(a_1, a_2, ..., a_n, 1)].
 
-Homogenní souřadnice n-dimenzionálního afinního prostoru tedy mají tvar stem:[(a_1, ..., a_n, w)], kde stem:[w \in \mathbb{K}]. Před aplikací zobrazení je vstupnímu bodu dáno stem:[w = 1]. Po aplikaci lze výsledek převést zpět z homogonenních souřadnic takto
+Homogenní souřadnice n-dimenzionálního afinního prostoru tedy mají tvar stem:[(a_1, ..., a_n, w)], kde stem:[w \in \mathbb{K}]. Před aplikací zobrazení je vstupnímu bodu dáno stem:[w = 1]. Po aplikaci lze výsledek převést zpět z homogenních souřadnic takto
 
 [stem]
 ++++
@@ -219,7 +219,7 @@ Standardní bodový euklidovský prostor stem:[\mathcal{E}_n] je afinní prostor
 NOTE: Zdá se, že ,,standardní euklidovský prostor'' je prostě konečně-rozměrný vektorový prostor stem:[\mathbb{R}^n].
 
 Kartézská souřadná soustava::
-Afinní souradná soustava stem:[(A_0, \underline{u})] s ortonormální bází stem:[\underline{u}].
+Afinní souřadná soustava stem:[(A_0, \underline{u})] s ortonormální bází stem:[\underline{u}].
 
 Vzdálenost bodů stem:[a, b \in \mathcal{E}_n]::
 Velikost vektoru stem:[\lVert b - a \rVert]. Píšeme stem:[\rho(a, b)].
