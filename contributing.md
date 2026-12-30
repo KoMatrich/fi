@@ -1,6 +1,6 @@
 # Contribution Guidelines
 
-* All files must adhere use either [Markdown] or [AsciiDoc] syntax.
+* All files must use either [Markdown] or [AsciiDoc] syntax.
 * All notes should be written in Czech, Slovak, or English and be grammatically correct.
 * Pictures must be in an `img` folder closest to the file.
 * All pictures uploaded must be licensed in such a way that permits their use here.
