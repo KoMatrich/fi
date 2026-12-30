@@ -18,9 +18,7 @@ Tyhle 4 matice se znormalizují (vydělí počtem hodnot, které jsou v dané ma
 
 [stem]
 ++++
-A = [[1,2,1],
-     [2,4,2],
-     [1,2,1]]
+A = \begin{bmatrix} 1 & 2 & 1 \\ 2 & 4 & 2 \\ 1 & 2 & 1 \end{bmatrix}
 ++++
 
 Představte si, že následující matice jsou 8x8, jelikož 3-bitová čísla odpovídají intervalu stem:[[0, 8)]. Řádky a
@@ -31,14 +29,8 @@ kterémkoli směru._
 
 [stem]
 ++++
-C_{(1, 0)} = [[0,4,0,0],
-              [4,0,0,2],
-              [0,0,0,0],
-              [0,2,0,0]],
-C_{(0, 1)} = [[0,4,0,0],
-              [4,0,0,2],
-              [0,0,0,0],
-              [0,2,0,0]],
+C_{(1, 0)} = \begin{bmatrix} 0 & 4 & 0 & 0 \\ 4 & 0 & 0 & 2 \\ 0 & 0 & 0 & 0 \\ 0 & 2 & 0 & 0 \end{bmatrix}, \quad
+C_{(0, 1)} = \begin{bmatrix} 0 & 4 & 0 & 0 \\ 4 & 0 & 0 & 2 \\ 0 & 0 & 0 & 0 \\ 0 & 2 & 0 & 0 \end{bmatrix}
 ++++
 
 [stem]
