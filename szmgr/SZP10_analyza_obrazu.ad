@@ -64,7 +64,7 @@ Obraz je převeden na graf, kde každý pixel je vrchol a hrany jsou mezi soused
 IMPORTANT: Segmentace je problém nalezení oblastí. CCL je jen jedno z možných řešení.
 
 === Neuronové sítě
-Moderní přístup, vyžaduje velké množství parametrů a mohou být náročné na trénování, existuje mnoho předtrénovaných modelů.
+Moderní přístup, vyžaduje velké množství parametrů a může být náročný na trénování, existuje mnoho předtrénovaných modelů.
 
 *Plně konvoluční sítě* -- Všechny vrstvy jsou konvoluční, typicky Downsample + Upsample. Výstupy můžou být různé podle natrénované sítě.
 
@@ -109,7 +109,7 @@ a_{th} = \sum_{u,v} I(u,v) \cdot \frac{|\nabla I(u,v)|}{\sum_{i,j} |\nabla I(i,j
 ++++
 
 Unimodální histogram::
-Pro obrazy, kde je viditelné jediné výrazné maximum (pro pixely pozadí). Použijeme Trojúhelníkovou metodu:;
+Pro obrazy, kde je viditelné jediné výrazné maximum (pro pixely pozadí). Použijeme trojúhelníkovou metodu:
 +
 [stem]
 ++++
@@ -127,14 +127,14 @@ Používá dva prahy: _nízký_ a _vysoký_. S pixely mezi nimi zachází _vcelk
 +
 --
 * Pixely s hodnotou *vyšší* než _vysoký práh_ jsou označeny jako popředí.
-* Pixely s hodnotou *vyšší* než _nízký práh_ jsou oznaženy jako popředí, pokud obsahují alespoň jeden pixel získaný vysokým prahem.
+* Pixely s hodnotou *vyšší* než _nízký práh_ jsou označeny jako popředí, pokud obsahují alespoň jeden pixel získaný vysokým prahem.
 * Všechny ostatní pixely jsou označeny jako pozadí.
 --
 +
 image::./img/szp10_hysteresis.png[width=400]
 
 Víceúrovňové prahování::
-Pokud je obraz jednoduchá, pak histogram obsahuje více vysokých vrcholů s údolím mezi nimi. Práh lze potom snadno zvolit jako dno těchto údolí.
+Pokud je obraz jednoduchý, pak histogram obsahuje více vysokých vrcholů s údolím mezi nimi. Práh lze potom snadno zvolit jako dno těchto údolí.
 
 ==== Lokální (adaptivní) prahování
 Práh se mění podle pozice v obraze. Třeba podle průměru intenzit v okolí.
@@ -172,7 +172,7 @@ Descriptory dělíme na:
 ** Potřebujeme segmentaci.
 --
 
-Číselné charakteristiky intentizity::
+Číselné charakteristiky intenzity::
 Průměr, rozptyl, medián, kvantily, maximum, atd. přes intenzity pixelů objektu.
 
 Velikost / plocha::
@@ -221,7 +221,7 @@ Těžiště / hmotný střed / center of mass::
 Vážený průměr souřadnic pixelů objektu. Váhy jsou intenzity pixelů. Pokud je objekt homogenní, je těžiště totožné s geometrickým středem.
 
 Momenty / moments::
-Popisují tvar objektu. Používájí se ale i pro popis pravděpodobnostních rozdělení.
+Popisují tvar objektu. Používají se ale i pro popis pravděpodobnostních rozdělení.
 +
 Moment se obecně řídí vzorcem stem:[m_{pq}(R) = \sum_{(u,v) \in R} I(u,v) \cdot u^p v^q], kde stem:[I(u,v)] je intenzita pixelu na pozici stem:[(u,v)] a stem:[R] je oblast objektu.
 +
@@ -303,7 +303,7 @@ Shlukuje objekty podle těžišť. Počet shluků je pevně stanovený na stem:[
 +
 image::./img/szp10_k_means.png[width=300]
 
-=== Kvalita klasiﬁkace
+=== Kvalita klasifikace
 
 Typ výsledku::
 +
@@ -349,10 +349,10 @@ Informace o které víme, že je pravdivá. Její získání se liší problém 
 +
 --
 * _Není známa, je dána odborníky._
-** Velmi subjektivní, proto se může zapojit více odborníků. Výsledky jsou sločeny hlasováním.
+** Velmi subjektivní, proto se může zapojit více odborníků. Výsledky jsou sloučeny hlasováním.
 
 * _Je známa, určena z předchozích znalostí._
-** Získavají se z předchozích měření, nebo získané z jiných zdrojů.
+** Získávají se z předchozích měření nebo z jiných zdrojů.
 ** Standardizované testovací objekty, fantomy lidských orgánů, atd.
 
 * _Je známa přesně a úplně pro velký soubor dat._
@@ -579,8 +579,8 @@ ____
 Používá se k:
 +
 --
-* Nalezení instancí konkrétní konfigure pixelů. Například _izolovaných_ pixelů, které jen tak chillují uprostřed ničeho.
-* _Vytváření kostry / skeletonizing_: body kosty mají stejnou vzdálenost od hranice objektu.
+* Nalezení instancí konkrétní konfigurace pixelů. Například _izolovaných_ pixelů, které jen tak chillují uprostřed ničeho.
+* _Vytváření kostry / skeletonizing_: body kostry mají stejnou vzdálenost od hranice objektu.
 * _Ztenčování / thinning_: převod objektů bez děr na čáry; objektů s dírami na uzavřené smyčky.
 * _Scvrkávání / shrinking_: převod objektů bez děr na izolované body poblíž jejich těžiště; objektů s dírami na uzavřené smyčky.
 --
