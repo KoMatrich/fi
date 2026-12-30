@@ -13,7 +13,7 @@ _PV255_
 == Fyzikální simulace
 
 Rigid body::
-Aproximace reálného fyzikálního tělesa. Předpokládá uniformní hostotu a *neřeší:*
+Aproximace reálného fyzikálního tělesa. Předpokládá uniformní hustotu a *neřeší:*
 +
 --
 * deformace objektu,
@@ -50,7 +50,7 @@ V principu funguje detekce kolizí tak, že v každém kroku fyzikální simulac
 Fáze::
 1. Broad phase -- hledání kandidátů na kolize
 ** Např. pokud se dotýkají AABB nebo jsou objekty v přibližně stejné oblasti.
-** Využívají se struktury pro vyhledávání jako octree, k-D tree, BSP, atd, které je potřeba aktualizovat každé iteraci fyzikální simulace.
+** Využívají se struktury pro vyhledávání jako octree, k-D tree, BSP, atd, které je potřeba aktualizovat v každé iteraci fyzikální simulace.
 2. Narrow phase -- kontrola zda se kandidáti fakt srazili.
 
 Sweep and prune::
@@ -71,7 +71,7 @@ Výpočty s nimi jsou rychlé.
 image::./img/vph02_unity_colliders.png[width=500rem]
 
 Mesh collider::
-Neprimitivní collider objekt. Obvykle konvexní obal nějakého meshe. Vypočetně náročné.
+Neprimitivní collider objekt. Obvykle konvexní obal nějakého meshe. Výpočetně náročné.
 
 Compound collider::
 Collider složený z vícero primitivních colliderů. Rychlejší než mesh collider. Použitelný i na nekonvexní objekty.
@@ -80,7 +80,7 @@ Quickhull::
 Algoritmus pro výpočet konvexního obalu.
 
 Statické objekty::
-Terén, budovy, a podobné nehybné objekty. Nepůsobí na něj fyzikální síly, ale fungují jako collidery. Necollidují však vzájemně. Mívají komplexní tvar.
+Terén, budovy, a podobné nehybné objekty. Nepůsobí na ně fyzikální síly, ale fungují jako collidery. Nekolidují však vzájemně. Mívají komplexní tvar.
 
 Dynamické objekty::
 Působí na ně fyzika. Měly by mít jednodušší collidery.
@@ -88,7 +88,7 @@ Působí na ně fyzika. Měly by mít jednodušší collidery.
 Discrete collision detection::
 Kolize se detekují v každém kroku fyzikální simulace. Výpočetně nenáročné, ale může docházet k "tunelování" objektů skrz jiné objekty.
 
-Continous collision detection (CCD)::
+Continuous collision detection (CCD)::
 Kolize se detekují v "průběhu pohybu" objektů -- pomocí supersamplingu, raycastingu, swept spheres, atd. Výpočetně náročné.
 
 [bibliography]

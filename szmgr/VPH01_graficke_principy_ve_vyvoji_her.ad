@@ -20,7 +20,7 @@ Práce v iteracích pomáhá:
 +
 * udržet konzistenci,
 * mít přehled o objemu práce,
-* průběžně přídávat obsah a
+* průběžně přidávat obsah a
 * šetřit čas.
 
 Základní workflow::
@@ -49,7 +49,7 @@ Zjednodušené / low-poly / koupené / kradené modely nebo šedé / oranžové 
 == Modely nasvícení (illumination models)
 
 Lokální osvětlení (local illumination) / direct lighting::
-Berou v úvahu jen světlo, které dopadá přímo na daný bod/objekt. Neřeší okolní objekty, ani nepřímé osvětlení. Je založený na empirických znalostech o chování světla, spíš než simulaci fyzikálních zákonů.
+Bere v úvahu jen světlo, které dopadá přímo na daný bod/objekt. Neřeší okolní objekty, ani nepřímé osvětlení. Je založené na empirických znalostech o chování světla, spíš než simulaci fyzikálních zákonů.
 +
 Patří sem Blinn-Phong, pomineme-li jeho ambientní složku.
 
@@ -60,17 +60,17 @@ Ambient illumination::
 Aproximace globálního osvětlení pomocí konstantní ambientní barvy.
 
 Ray tracing::
-Metoda, kdy simulujeme paprsky světla vycházející ze zdroje světla a dopadající na scénu. Používá se jak k lokální tak globální iluminaci. Počítáme však jen to, co vidí kamera, jelikož posíláme paprsky skrze pixely. Pokud se kamera pohne, musíme znovu paprsky zpravidla počítat znovu.
+Metoda, kdy simulujeme paprsky světla vycházející ze zdroje světla a dopadající na scénu. Používá se jak k lokální tak globální iluminaci. Počítáme však jen to, co vidí kamera, jelikož posíláme paprsky skrze pixely. Pokud se kamera pohne, musíme paprsky zpravidla počítat znovu.
 
 Radiosity (metoda osvětlení)::
-Metoda, kdy scénu rozdělíme na segmenty a simulujeme "přelévání" světla mezi segmenty. Je vypočetně náročné, ale nezávisí na pozici a směru kamery.
+Metoda, kdy scénu rozdělíme na segmenty a simulujeme "přelévání" světla mezi segmenty. Je výpočetně náročná, ale nezávisí na pozici a směru kamery.
 
 == Physically based rendering (PBR)
 
 Physically based rendering (PBR) je způsob renderování, který se snaží co nejvíce aproximovat realitu pomocí fyzikálních modelů světla, stínů, materiálů, očí, atd. <<pv227-2022>> Aproximuje efekty jako absorpci světla nebo jeho rozptyl pod povrchem objektů.
 
 Absorption and scattering / absorpce a rozptyl::
-Materiály mohou světlo buď absorbovat (v takovém případě jsou alespoň částěčně průhledné) nebo odrážet a rozptylovat (objekty jsou matné). Většina materiálů kombinuje oba efekty. Světlo se může rozpylovat i pod povrchem (subsurface scattering).
+Materiály mohou světlo buď absorbovat (v takovém případě jsou alespoň částečně průhledné) nebo odrážet a rozptylovat (objekty jsou matné). Většina materiálů kombinuje oba efekty. Světlo se může rozptylovat i pod povrchem (subsurface scattering).
 
 Reflection / odraz světla::
 V nejjednodušším případě se úhel odrazu rovná úhlu dopadu. V realitě však množství odraženého světla záleží na mnoha faktorech, jako je úhel dopadu nebo vlnová délka světla. Toto chování popisují Fresnelovy rovnice. Znamená to, že odraz má barvu. V praxi používáme Schlickovu aproximaci:
@@ -121,11 +121,11 @@ Když neabsorbované světlo opustí objekt z jiného místa, než kam dopadlo.
 image::./img/vph01_subsurface_scattering.png[width=500rem]
 
 Microfacets / mikro-plošky::
-Ne všechny objekty jsou ploché. Většina má nerovnosti, které jsou menší než pixel, ale větší než vlnová délka dopadajícího světla, proto je modelujeme nějakou pravděpodobností distribucí (např. Gaussovou).
+Ne všechny objekty jsou ploché. Většina má nerovnosti, které jsou menší než pixel, ale větší než vlnová délka dopadajícího světla, proto je modelujeme nějakou pravděpodobnostní distribucí (např. Gaussovou).
 +
 image::./img/vph01_microfacets.png[width=500rem]
 +
-Existuje řada modelů chování microfacet, např. Cook-Torrance, Oren-Nayar, Ashnikmin-Shirley, Normalized Blinn-Phong, atd.
+Existuje řada modelů chování microfacet, např. Cook-Torrance, Oren-Nayar, Ashikhmin-Shirley, Normalized Blinn-Phong, atd.
 
 Geometrická atenuace::
 Postupná ztráta "intenzity" paprsku v důsledku geometrie objektu.
@@ -134,7 +134,7 @@ Postupná ztráta "intenzity" paprsku v důsledku geometrie objektu.
 * *Masking* -- facet nejde vidět, protože ho zastiňuje jiný facet.
 * *Interreflection* -- světlo se odráží mezi facety, než je odraženo zpátky ke kameře.
 
-=== Fyzikální věličiny radiometrie
+=== Fyzikální veličiny radiometrie
 
 Radiant energy / energie záření (Q)::
 "Energy per one photon."
@@ -176,7 +176,7 @@ Jednotka: Watt per square meter per steradian (stem:[\frac{W}{m^2 \cdot sr}])
 
 === Bidirectional Reflectance Distribution Function (BRDF)
 
-Funkce popisující poměr mezi dopajícím a odraženým světlem na povrchu objektu.
+Funkce popisující poměr mezi dopadajícím a odraženým světlem na povrchu objektu.
 
 [stem]
 ++++
@@ -194,7 +194,7 @@ Z pohledu teorie pravděpodobnosti / statistiky to ale není distribuční funkc
 
 Zobrazovací rovnice, ve které BRDF vystupuje, je řešena pomocí ray tracingu, radiosity, nebo nějakým hybridním řešením.
 
-== Optimizalizace výkonu vykreslování
+== Optimalizace výkonu vykreslování
 
 Level-of-detail (LOD) / úrovně detailů::
 Čím větší vzdálenost, tím méně detailů. <<pv255-2022>>
@@ -208,11 +208,11 @@ Dají se vytvořit _manuálně_ i _automaticky_ (pomocí algoritmů pro mesh red
 Diskrétní LOD::
 Existuje fixní počet variant meshe, mezi kterými se přepíná diskrétně. Nevýhodou je "popping" efekt.
 
-Continous LOD::
-Mezi variantami se nepřepíná "ráz naráz", ale postupně tak, že v jeden moment jsou vykresly dva LODy přes sebe a blendovány pomocí alpha kanálu.
+Continuous LOD::
+Mezi variantami se nepřepíná "ráz naráz", ale postupně tak, že v jeden moment jsou vykresleny dva LODy přes sebe a blendovány pomocí alpha kanálu.
 
 Geomorphic LOD::
-Redukuje popping postupnou "proměnnou" jednoho LODu na druhý odebíráním a přidáváním hran. Generuje approximované mezistavy.
+Redukuje popping postupnou "proměnou" jednoho LODu na druhý odebíráním a přidáváním hran. Generuje aproximované mezistavy.
 +
 .Geomorphing by link:https://commons.wikimedia.org/w/index.php?curid=24515584[Sirotk]
 image::./img/vph02_geomorphing.png[width=500rem]
@@ -234,7 +234,7 @@ ____
 +
 V zásadě LOD na texturách. Z velikosti stem:[\delta] otexturovaného polygonu je LOD stem:[D = \log_2(\max(\delta, 1))]. Výsledek je získán interpolací mezi LODy stem:[\lfloor D \rfloor] a stem:[\lceil D \rceil].
 +
-Mimojiné je to tedy přístup k texture filteringu, kdy aproximujeme velikost polygonu pomocí čtverce daného úrovní mipmapy.
+Mimo jiné je to tedy přístup k texture filteringu, kdy aproximujeme velikost polygonu pomocí čtverce daného úrovní mipmapy.
 +
 .Separate color channels of a mipmapped texture by link:https://commons.wikimedia.org/w/index.php?curid=27311755[Phorgan1]
 image::./img/vph02_mipmaps.png[width=300rem]
@@ -277,7 +277,7 @@ Obecné zásady::
 * Batching (Unity) -- shlukovat geometrie a vykreslovat naráz
 * Instancing -- vykreslovat vícero instancí stejného objektu naráz
 * Minimalizovat počet materiálů (např. spojováním textur).
-* Vypéct všechni nedynamické (statická světla, stíny, atd.)
+* Vypéct všechno nedynamické (statická světla, stíny, atd.)
 
 
 [bibliography]
