@@ -51,7 +51,7 @@ Lineární vs. logaritmická škála
 Bývá problematické rozlišit velikost, pokud je rozdíl malý.
 
 === Tvar
-Může být použit pro kategorické proměnné. Tvar zahrnují i písmena, typy čar, atd.
+Může být použit pro kategorické proměnné. Tvar zahrnuje i písmena, typy čar, atd.
 
 === Jas (value)
 Podobně, jako u velikosti je obtížné rozlišit jas, pokud je rozdíl malý.
@@ -142,7 +142,7 @@ Pokud nejsou datové body na mřížce, použijeme tzv. *Resampling* (převzorko
 
 === Slicing
 
-Použijeme rovinu (nebo více rovin), pomocí které provedeme řez objektem. Efektivně tím snižujeme počet dimenzí. Jednotlivé řezy potom můžeme znovu zobrazit ve 3D, připadně umožnit uživateli s nimi interagovat.
+Použijeme rovinu (nebo více rovin), pomocí které provedeme řez objektem. Efektivně tím snižujeme počet dimenzí. Jednotlivé řezy potom můžeme znovu zobrazit ve 3D, případně umožnit uživateli s nimi interagovat.
 
 image::./img/pgv01_clip_planes.png[width=500]
 
@@ -169,7 +169,7 @@ image::./img/pgv01_choropleth.png[width=300]
 
 === Kartogramy
 
-Snaha potlačit problémy choroletových map. Měníme velikost regionu v závislosti na hodnotě proměnné.
+Snaha potlačit problémy choropletových map. Měníme velikost regionu v závislosti na hodnotě proměnné.
 
 Kartogramy jsou několika typů:
 

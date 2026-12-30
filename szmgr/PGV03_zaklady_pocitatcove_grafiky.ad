@@ -37,7 +37,7 @@ image::./img/pgv03_with_shaders.png[width=600]
 
 GLSL shadery dohromady tvoří GLSL program, který se kompiluje a spouští na GPU. Paralelně lze spustit pouze jeden program na více vrcholech nebo fragmentech.
 
-Každý shader může odsahovat jedinou funkci `main`, která se spustí nad každým vrcholem nebo fragmentem.
+Každý shader může obsahovat jedinou funkci `main`, která se spustí nad každým vrcholem nebo fragmentem.
 
 == Vytvoření GLSL programu
 
@@ -98,7 +98,7 @@ image::./img/pgv03_creating_program.gif[width=350]
 
 - `float`, `double`, `int`, `uint`, `bool` - skalární typy
 - `vec2`, `vec3`, `vec4` - vektorové typy
-- `$vec2`, `§vec3`, `$vec4` - kde `$` je `b`, `i`, nebo `u` - vektory s boolean / celočíselnými / uint složkami
+- `$vec2`, `$vec3`, `$vec4` - kde `$` je `b`, `i`, nebo `u` - vektory s boolean / celočíselnými / uint složkami
 - `mat2`, `mat3`, `mat4` - matice
 - `sampler1D`, `sampler2D`, `sampler3D`, `samplerCube` - textury
 - struktury, pole, ...
@@ -388,7 +388,7 @@ Výhodami syntetizovaných textur je:
 
 [NOTE]
 ====
-Není na první pohled jasné, co je zamýšleno pod pojmem "syntéza textur". Pravděpodobně jsou myšleny popsané techniky generování textur pomocí shaderů. Jak ale podotknul Honza Byška, syntéza textur z definice popisuje proces vytváření velké textury z malých fragmentů jiných textur (listnatou louku z jednotlivých listů, kamenou dlažbu z kamenů, ...). Pro více informací koukněte na <<synthesis1>> a <<synthesis2>>.
+Není na první pohled jasné, co je zamýšleno pod pojmem "syntéza textur". Pravděpodobně jsou myšleny popsané techniky generování textur pomocí shaderů. Jak ale podotknul Honza Byška, syntéza textur z definice popisuje proces vytváření velké textury z malých fragmentů jiných textur (listnatou louku z jednotlivých listů, kamennou dlažbu z kamenů, ...). Pro více informací koukněte na <<synthesis1>> a <<synthesis2>>.
 ====
 
 
