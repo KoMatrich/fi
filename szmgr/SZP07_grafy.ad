@@ -89,7 +89,7 @@ Dá se z ní pěkně určit stupeň vrcholu.
 
 == Prohledávání grafu
 
-=== Prohlédávání do šířky / breadth-first search (BFS)
+=== Prohledávání do šířky / breadth-first search (BFS)
 
 Od zadaného vrcholu navštíví nejprve vrcholy vzdálené 1 hranou, poté vrcholy vzdálené 2 hranami, atd.
 
@@ -114,7 +114,7 @@ def bfs(graph: List[List[bool]], stamps: List[int], vertex: int) -> None:
                 queue.append(i)
 ----
 
-=== Prohlédávání do hloubky / depth-first search (DFS)
+=== Prohledávání do hloubky / depth-first search (DFS)
 
 Od zadaného vrcholu rekurzivně navštěvuje jeho nenavštívené následníky.
 
@@ -229,7 +229,7 @@ IMPORTANT: Téhle variantě se říká A* (A star). Věnuje se mu část otázky
 == Kostry
 
 Spanning tree / kostra::
-Kostra grafu stem:[G = (V, E)] je podgraf stem:[T \sube G] takový, že stem:[V(T) = V(G)] je stem:[T] je strom.
+Kostra grafu stem:[G = (V, E)] je podgraf stem:[T \sube G] takový, že stem:[V(T) = V(G)] a stem:[T] je strom.
 +
 image::./img/szp07_spanning_tree.svg[width=400]
 
@@ -280,7 +280,7 @@ Kruskalův algoritmus::
 Princip: Seřaď hrany podle ceny vzestupně. Postupně přidávej hrany do kostry, vynechej ty, které by vytvořily cyklus.
 +
 --
-1. Seřad hrany podle ceny vzestupně.
+1. Seřaď hrany podle ceny vzestupně.
 2. Použij _union-find_ na udržování komponent grafu.
 3. Procházej hrany postupně. Pokud oba konce hrany patří do různých množin, přidej ji.
 --
@@ -311,7 +311,7 @@ _Složitost:_
 +
 --
 * Počet komponent v první fázi: stem:[\lvert V \rvert].
-* V každé fázi se zmenší počet komponent na polovin. Tím pádem bude stem:[\log \lvert V \rvert] fází.
+* V každé fázi se zmenší počet komponent na polovinu. Tím pádem bude stem:[\log \lvert V \rvert] fází.
 * Každá fáze zabere stem:[\mathcal{O}( \lvert E \rvert )] času, protože procházíme všechny hrany.
 * Celková složitost: stem:[\mathcal{O}( \lvert E \rvert \log \lvert V \rvert )]
 --
@@ -362,7 +362,7 @@ Je funkce stem:[f: E \rightarrow \mathbb{R}^+], která splňuje:
 +
 --
 * podmínku kapacity: stem:[(\forall e \in E)(f(e) \ge 0 \land f(e) \leq c(e))]
-** _tok hranou je nezáporný a nepřevyšuje povolennou kapacitu_
+** _tok hranou je nezáporný a nepřevyšuje povolenou kapacitu_
 * podmínku kontinuity: stem:[(\forall v \in V \setminus \{s, t\})(\sum_{e \in \delta^+(v)} f(e) = \sum_{e \in \delta^-(v)} f(e))]
 ** _tok do vrcholu je stejný jako tok z vrcholu_
 --
@@ -377,7 +377,7 @@ Hodnota toku stem:[f]::
 === Ford-Fulkerson
 
 Residual network::
-Síť, která vzniká, když je už část kapacity hrany využívána tokem stem:[f]. Umožnuje algoritmům změnit přechozí rozhodnutí a získat využitou kapacitu zpět.
+Síť, která vzniká, když je už část kapacity hrany využívána tokem stem:[f]. Umožňuje algoritmům změnit předchozí rozhodnutí a získat využitou kapacitu zpět.
 +
 Je to pětice stem:[G_f = (V, E_f, s, t, c_f)], kde
 +
@@ -456,7 +456,7 @@ _Ne-tak-docela tok._
 Funkce stem:[f] taková, že
 +
 * platí _kapacitní podmínka_: stem:[(\forall e \in E)(0 \le f(e) \le c(e))],
-* platí _relaxováné zachování toku_: stem:[
+* platí _relaxované zachování toku_: stem:[
     (\forall v \in V - \{ s, t \})(\sum_{e \text{ do } v} f(e) \ge \sum_{e \text{ ven z } v} f(e))
 ].
 
@@ -621,11 +621,11 @@ Maximum cardinality matching (MCM) v bipartitním grafu::
 Problém nalezení maximálního párování v grafu. Ve speciálním případě, kdy graf je bipartitní, se tento problém dá převést na problém nalezení maximálního toku v síti: <<mcm>>
 +
 --
-1. Mejmě bipartitní graf stem:[G=(X+Y,E)].
+1. Mějme bipartitní graf stem:[G=(X+Y,E)].
 +
 image::./img/szp07_mcm_01.png[width=150]
 2. Přidej zdroj stem:[s] a hranu stem:[(s, v)] pro každý vrchol stem:[v] z stem:[X].
-3. Přidej stok stem:[t] a ranu stem:[(v, t)] pro každý vrchol stem:[v] z stem:[Y].
+3. Přidej stok stem:[t] a hranu stem:[(v, t)] pro každý vrchol stem:[v] z stem:[Y].
 +
 image::./img/szp07_mcm_02.png[width=300]
 4. Každé hraně dej kapacitu 1.
