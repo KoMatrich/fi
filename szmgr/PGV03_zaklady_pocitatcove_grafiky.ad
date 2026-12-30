@@ -339,7 +339,7 @@ Trojúhelník::
 
 Při rasterizaci trojúhelníku můžeme použít Pinedaův algoritmus <<pb009>>. Pro každý trojúhelník zjistíme jeho bounding box a pro každý pixel v bounding boxu pomocí edge function zjistíme, zda leží uvnitř trojúhelníku.
 
-Edge function využívá vlastností dot-productu: stem:[E_{ABP} = (A - B).x * (P - B).y - (A - B).y * (P - B).x]. Výsledek funkce může být kladný, záporný, nebo nulový. Pokud je výsledek kladný, bod leží vlevo od úsečky AB, pokud je záporný, bod leží vpravo od úsečky AB, pokud je nulový, bod leží na úsečce AB. Edge funkci můžeme zkontrolovat pro všechny hrany trojúhelníka a pokud se znaménka rovnají (akceptujeme 0 pro kladná i záporná), bod leží uvnitř trojúhelníka a vykreslíme ho.
+Edge function využívá vlastností dot-productu: stem:[E_{ABP} = (A - B).x * (P - B).y - (A - B).y * (P - B).x]. Výsledek funkce může být kladný, záporný, nebo nulový. Pokud je výsledek kladný, bod leží vpravo od úsečky AB, pokud je záporný, bod leží vlevo od úsečky AB, pokud je nulový, bod leží na úsečce AB. Edge funkci můžeme zkontrolovat pro všechny hrany trojúhelníka a pokud se znaménka rovnají (akceptujeme 0 pro kladná i záporná), bod leží uvnitř trojúhelníka a vykreslíme ho.
 
 image::./img/pgv03_rast_triangle.png[width=300]
 
