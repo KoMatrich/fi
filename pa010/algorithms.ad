@@ -2,8 +2,8 @@
 
 == Computational geometry
 
-Bentley-Ottman algorithm::
-Hledá průniky přímky s množinou čar. Čáry seřadíme osy x a procházíme zleva doprava jen ty, které protínají imaginární přímku stem:[l].
+Bentley-Ottmann algorithm::
+Hledá všechny vzájemné průniky v množině úseček. Úsečky seřadíme podle osy x a procházíme zleva doprava jen ty, které protínají imaginární přímku stem:[l].
 
 Convex set::
 Množina bodu, která obsahuje čáru mezi každými dvěma body.
@@ -34,7 +34,7 @@ Binary Space Partition (BSP) tree::
 Rekurzivní binarní dělení scény nadrovinou.
 
 Quad tree & KD tree::
-Speciální případy BSP stromů s kolmými nadrovinami. Quad tree dělí na vždy na 4 části. KD strom je vyvážený, protože střídá osy.
+Speciální případy BSP stromů s kolmými nadrovinami. Quad tree dělí na vždy na 4 části. KD strom střídá osy a je vyvážený, pokud se dělí v mediánu.
 
 == Hierarchical representations
 
@@ -272,7 +272,7 @@ Minimalizuje rozdíly mezi dvěma point cloudy. Hledá rigidní transformaci (za
 3. Spočítej dvojici stem:[(\vec{q}_k, d_k) = Q(Y_0, X_k)], kde stem:[\vec{q}_k] je duální quaternion reprezentující rigidní transformaci, a stem:[d_k] je mean squared error.
 ** Všimni si, že abys nenásobil chyby, tak transformuješ stem:[Y_0 = Y] na stem:[X_k].
 4. Transformuj _source_ pomocí stem:[q_k]: stem:[Y_{k+1} = \vec{q}_k(Y_0)].
-5. Opakuj 1-3., dokud stem:[d_{k+1} - d_k] není menší než tolerance.
+5. Opakuj 2-4., dokud stem:[d_k - d_{k+1}] není menší než tolerance.
 
 Hledání nejbližších bodů::
 Pokud je model množina trojúhelníků, dá se použít _Binary Space Partioning (BSP)_ strom.
@@ -280,7 +280,7 @@ Pokud je model množina trojúhelníků, dá se použít _Binary Space Partionin
 Pokud je model parametrická nebo implicitní entita, použiješ numerickou optimalizaci.
 
 Hledání rigidní registrace::
-Původní paper používá algoritmus založený na quaternionech. Dá se použít taky _Single Value Decomposition (SVD)_.
+Původní paper používá algoritmus založený na quaternionech. Dá se použít taky _Singular Value Decomposition (SVD)_.
 
 === Image registration
 
@@ -336,7 +336,7 @@ Míra podobnosti obrazů, která se používá, pokud předpokládáme, že obra
 +
 [stem]
 ++++
-SSD = \frac{1}{n} \sum_i^n | A(i) - B'(i) |^2, \forall i \in A \cup B'
+SSD = \frac{1}{n} \sum_i^n | A(i) - B'(i) |^2, \forall i \in A \cap B'
 ++++
 
 Normalized Correlation Coefficient::
