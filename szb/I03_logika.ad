@@ -57,7 +57,7 @@ Splnitelná formule::
 Formule stem:[\varphi] je splnitelná, jestliže existuje valuace, při níž je pravdivá.
 
 Tautologie::
-Formule, které je pravdivá při každé valuaci.
+Formule, která je pravdivá při každé valuaci.
 
 Ekvivalentní formule::
 Formule stem:[\varphi, \psi] jsou ekvivalentní, psáno stem:[\varphi \approx \psi], jestliže pro každou valuaci stem:[v] platí stem:[v(\varphi) = v(\psi)].
@@ -92,7 +92,7 @@ Formule stem:[\psi] je dokazatelná z předpokladů stem:[T], psáno stem:[T \vd
 
 == Predikátová logika
 
-Zabývá se pravdivostí a dokazetelností vlastností objektů -- predikátů.
+Zabývá se pravdivostí a dokazatelností vlastností objektů -- predikátů.
 
 === Syntax
 
@@ -102,7 +102,7 @@ Abecedu predikátové logiky pro jazyk stem:[\L] tvoří
 
 --
 * spočetně mnoho znaků pro proměnné: stem:[\s{x_1}, \s{x_2}, ...],
-* mimologické symboly, t.j. predikátové a funkční symboly stem:[\L],
+* mimologické symboly, tj. predikátové a funkční symboly stem:[\L],
 * logické spojky,
 * kvantifikátory: stem:[\s{\forall}, \s{\exists}],
 * závorky a čárka.
@@ -121,7 +121,7 @@ Formule jazyka stem:[\L] je slovo stem:[\varphi] nad abecedou predikátové logi
 * stem:[\s{P(}t_1\s{,} ...\s{,} t_n\s)], kde stem:[P] je predikátový symbol jazyka stem:[\L] arity stem:[n] a stem:[t_i] jsou termy jazyka stem:[\L].
 * stem:[\s\neg \psi], kde stem:[\psi] je formule,
 * stem:[\s(\psi_1 \circ \psi_2 \s)], kde stem:[\psi_1, \psi_2] jsou formule a stem:[\circ] je symbol logické spojky,
-* stem:[\s\forall \psi] nebo stem:[\s\exists \psi], kde stem:[\psi] je formule.
+* stem:[\s\forall \s{x} \psi] nebo stem:[\s\exists \s{x} \psi], kde stem:[\psi] je formule.
 --
 
 === Sémantika
@@ -129,7 +129,7 @@ Formule jazyka stem:[\L] je slovo stem:[\varphi] nad abecedou predikátové logi
 Realizace stem:[\M] jazyka stem:[\L] je zadána
 --
 * neprázdným souborem stem:[M] -- univerzem (nosičem), jehož prvky jsou individua,
-* přiřazením, které každému stem:[n]-árnímu predikátovém symbolu stem:[P] přiřadí relaci stem:[P_\M \sube M^n],
+* přiřazením, které každému stem:[n]-árnímu predikátovému symbolu stem:[P] přiřadí relaci stem:[P_\M \sube M^n],
 * přiřazením, které každému stem:[m]-árnímu funkčnímu symbolu stem:[f] přiřadí funkci stem:[f_\M : M^m \to M].
 --
 
@@ -140,7 +140,7 @@ Realizace termu stem:[t] při ohodnocení stem:[e] v realizaci stem:[\M]::
 Psáno stem:[t^\M[e\]] (případně jen stem:[t[e\]], je-li stem:[\M] jasné z kontextu), definujeme induktivně
 +
 * stem:[\s{x}[e\] = e(\s{x})],
-* stem:[\s{f(} t_1 \s{,} t_2 \s{,} ... \s{,} t_n \s) = f_\M(t_1[e\], t_2[e\], ..., t_n[e\])].
+* stem:[\s{f(} t_1 \s{,} t_2 \s{,} ... \s{,} t_n \s)[e\] = f_\M(t_1[e\], t_2[e\], ..., t_n[e\])].
 
 Pravdivost formule::
 Formule stem:[\varphi] je pravdivá v realizaci stem:[\M] při ohodnocení stem:[e], jestliže stem:[\M \models \varphi[e\]].
@@ -163,13 +163,13 @@ Disjunkce klauzulí obsahujících konjunkce.
 Příklad: stem:[(D \land E) \lor (B \land C) \lor \neg A]
 
 Úplná konjunktivní/disjunktivní forma::
-Každá klazule obsahuje všechny proměnné.
+Každá klauzule obsahuje všechny proměnné.
 
 Prenexní normální forma::
 Kvantifikátory má pouze na začátku a vnitřek je v KNF (resp. DNF).
 +
 1. Eliminuj zbytečné kvantifikátory.
-2. Přejmenuj proměnné tak, aby u každé kvantifikátoru byla jiná.
+2. Přejmenuj proměnné tak, aby u každého kvantifikátoru byla jiná.
 3. Eliminuj spojky jiné než stem:[\s\land, \s\lor, \s\neg].
 4. Přesuň negace dovnitř.
 ** Zaměň stem:[\s{\neg\forall x} \varphi] za stem:[\s{\exists x \neg} \varphi].
@@ -189,6 +189,6 @@ Příklad: stem:[(P \lor \neg Q \lor \neg R)] je stem:[\{P, \neg Q, \neg R\}]
 +
 Dělíme je na
 +
-* fakta -- max jeden positivní literál,
+* fakta -- právě jeden pozitivní a žádný negativní literál,
 * pravidla -- právě jeden pozitivní a alespoň jeden negativní literál, a
 * cíle -- bez pozitivních literálů.
