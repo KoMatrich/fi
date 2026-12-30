@@ -20,7 +20,7 @@ MLP je feed-forward architektura NN, kde jsou neurony rozděleny do vrstev -- je
 * stem:[x_0 = 1] -- hodnota formálního jednotkového vstupu (kvůli biasům)
 * stem:[w_{ji}] -- váha spojení *z* neuronu stem:[i] *do* neuronu stem:[j] (dst <- src)
 * stem:[w_{j0} = -b_j] -- bias -- váha z formální jednotky do neuronu stem:[j]
-* stem:[j_{\leftarrow}] -- množina neuronů stem:[i], jenž mají spojení *do* stem:[j] (j <- i)
+* stem:[j_{\leftarrow}] -- množina neuronů stem:[i], které mají spojení *do* stem:[j] (j <- i)
 * stem:[j^{\rightarrow}] -- množina neuronů stem:[i], do nichž vede spojení *z* stem:[j] (j -> i)
 
 [#activity]
@@ -98,14 +98,14 @@ Věta::
 *Třívrstvý* MLP, kde každý neuron má za stem:[\sigma] *unit step function*, dovede aproximovat libovolnou "rozumnou" podmnožinu vstupního prostoru.
 
 Důkaz::
-Daná podmnožina se dá obalit hyperkostkami (t.j. čtverci 2D, kostkami ve 3D, ...) -- na to stačí dvě vrstvy (první udává nadroviny, druhá volí, která "strana" nadroviny ohraničuje hyperkostku). Třetí vrstva je pak OR, který spojuje hyperkostky nadefinované v prvních dvou vrstvách.
+Daná podmnožina se dá obalit hyperkostkami (t.j. čtverci ve 2D, kostkami ve 3D, ...) -- na to stačí dvě vrstvy (první udává nadroviny, druhá volí, která "strana" nadroviny ohraničuje hyperkostku). Třetí vrstva je pak OR, který spojuje hyperkostky nadefinované v prvních dvou vrstvách.
 
 '''
 
 === Podmnožiny vstupního prostoru (2 vrstvy)
 
 Věta (Cybenko 1989)::
-*Dvouvrstvý* MLP, kde každý _hidden_ neuron má za stem:[\sigma] nějakou *sigmoidal funcion*, tedy platí:
+*Dvouvrstvý* MLP, kde každý _hidden_ neuron má za stem:[\sigma] nějakou *sigmoidal function*, tedy platí:
 +
 [stem]
 ++++
@@ -159,7 +159,7 @@ Slova stem:[\omega \in \{0, 1\}^+] kódujeme jako reálná čísla následujíc�
 \delta(\omega) = \frac{1}{2^{|\omega| + 1}} + \sum_{i = 1}^{|\omega|} \frac{\omega(i)}{2^i}
 ++++
 
-WARNING: Takže např. z stem:[\omega = 101010] bude stem:[\delta(\omega) = 0.101010\bold{1}]. Všimni si té zaražející jedničky na konci. Jak jinak bys poznal, že to slovo skončilo.
+WARNING: Takže např. z stem:[\omega = 101010] bude stem:[\delta(\omega) = 0.101010\bold{1}]. Všimni si té zarážející jedničky na konci. Jak jinak bys poznal, že to slovo skončilo.
 
 Síť *rozpoznává jazyk* stem:[L \sube \{0, 1\}^+], pokud počítá funkci stem:[F : A \to \Reals], kde stem:[A \sube \Reals], takovou, že:
 
@@ -170,7 +170,7 @@ Síť *rozpoznává jazyk* stem:[L \sube \{0, 1\}^+], pokud počítá funkci ste
 
 [NOTE]
 ====
-Rekurentní neuronové sítě s racionálními vahamy jsou *ekvivalentní* Turingovým strojům.
+Rekurentní neuronové sítě s racionálními vahami jsou *ekvivalentní* Turingovým strojům.
 
 * Pro každý *rekurzivně spočetný* jazyk stem:[L \sube \{0, 1\}^+] existuje taková síť s méně než 1000 neurony, která jej rozpoznává.
 * Problém zastavení je nerozhodnutelný pro takové sítě s alespoň 25 neurony.
