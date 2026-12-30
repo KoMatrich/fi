@@ -21,7 +21,7 @@ Konvexní obal je nejmenší konvexní mnohoúhelník, který obsahuje všechny 
 
 === Naivní algoritmus
 
-Pokud hledáme konvexní obal, pak můžeme postupně vyzkoušet všechny dvojice bodů stem:[(p, q)] a pro každou ověřit, že vlevo od ní (pomocí link:../zaklady_pocitacove_grafiky[edge funkce]) neleží žádný bod. Úsečky, pro které toto platí jsou poté součástí konvexního obalu.
+Pokud hledáme konvexní obal, pak můžeme postupně vyzkoušet všechny dvojice bodů stem:[(p, q)] a pro každou ověřit, že vlevo od ní (pomocí link:../zaklady_pocitatcove_grafiky/[edge funkce]) neleží žádný bod. Úsečky, pro které toto platí jsou poté součástí konvexního obalu.
 
 Tento algoritmus je velice hloupý a má složitost stem:[O(n^3)], kde n je počet bodů.
 
@@ -34,7 +34,7 @@ Seřadíme si všechny body podle vzrůstající souřadnice X. Poté řešíme 
 Pro horní obálku si vytvoříme prázdný zásobník. Postupně procházíme body a pro každý bod uděláme následující:
 
 1. Přidáme bod na zásobník.
-2. Dokud na zásobníku máme alespoň 3 body a tyto tři body netvoří "zatáčku vpravo", odstraníme prostřední bod ze zásobníku. Toto ověříme opět pomocí link:../zaklady_pocitacove_grafiky[edge funkce].
+2. Dokud na zásobníku máme alespoň 3 body a tyto tři body netvoří "zatáčku vpravo", odstraníme prostřední bod ze zásobníku. Toto ověříme opět pomocí link:../zaklady_pocitatcove_grafiky/[edge funkce].
 
 image::./img/pgv04_hull_upperlower_invalid.png[width=400] 
 
@@ -153,6 +153,7 @@ image::./img/pgv04_halfedges.png[width=400]
 Můžeme zvolit libovolnou korektní triangulaci a poté se zbavit "ilegálních" hran tzv. lokální výměnou v zámci konvexních čtyřúhelníků.
 
 Opakujeme, dokud dochází ke změnám:
+
 1. Najdeme dva trojúhelníky, které tvoří konvexní čtyřúhelník a jejichž společná hrana je ilegální (kružnice opsaná libovolnému z těchto trojúhelníků obsahuje chybějící čtvrtý bod).
 2. Legalizujeme tuto hranu (_edge flip_) (odstraníme ji a přidáme novou hranu mezi druhými dvěma body).
 
