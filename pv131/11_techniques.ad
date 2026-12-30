@@ -5,11 +5,11 @@ Zaveďte vhodnou míru, která bude vyhodnocovat míru podobnosti dvou obrázků
 a to na základě jejich intenzit. Míru formálně nadefinujte a nastavte tak, aby pro naprosto shodné obrázky vracela
 hodnotu "1", naopak pro zcela odlišné obrázky hodnotu "0".
 
-Předpokládejme BÚNO, že intenzita spadá do intervalu stem:[\[0, 1\]], pak pro obrázky A a B:
+Předpokládejme BÚNO, že intenzita spadá do intervalu stem:[[0, 1\]], pak pro obrázky A a B:
 
 [stem]
 ++++
-R = \frac{\sum_i A[i] * B[i]}{\text{pixelCount}}
+R = 1 - \frac{\sum_i |A[i] - B[i]|}{\text{pixelCount}}
 ++++
 
 [.question]
@@ -48,7 +48,7 @@ Grafové řezy jsou přístup k segmentaci, jenž se snaží najít minimum rovn
 ++++
 E_\text{total}(\text{model}) = \alpha * E_\text{internal}(\text{model}) + \beta * E_\text{external}(\text{model, image})
 ++++
-pomocí grafů. Další metodou jsou Deformable Models, jenž jsou popsány buď parametricky, a nebo implicitně.
+pomocí grafů. Další metodou jsou Deformable Models, jež jsou popsány buď parametricky, a nebo implicitně.
 
 Takže grafové řezy jsou vlastně taková redukce z problému segmentace na problém nejkratší cesty:
 
@@ -56,19 +56,19 @@ Takže grafové řezy jsou vlastně taková redukce z problému segmentace na pr
 * 4/8-sousedé -> hrany
 * váhy hran jsou pravděpodobnosti, že dva sousední pixely jsou součástí jednoho objektu
 * nízká váha hrany -> mezi pixely nejspíš prochází hrana objektu
-* váhové funkce bývají založeny na inverzi gradientu, např. G-aussian |\Delta I| nebo MaxIntensity - |\Delta I|
+* váhové funkce bývají založeny na inverzi gradientu, např. Gaussian stem:[|\Delta I|] nebo stem:[\text{MaxIntensity} - |\Delta I|]
 
-Tenhle převod je dále rozšířen o přidání source a sink uzlu. Vysledkem pak není nejkratší cesta, ale dvě plochy,
+Tenhle převod je dále rozšířen o přidání source a sink uzlu. Výsledkem pak není nejkratší cesta, ale dvě plochy,
 pozadí a popředí. Váhy mezi obrazem a novými uzly jsou dány pravděpodobností, že pixel je součástí pozadí/popředí.
 
 [.question]
 Nakreslete hrubé schéma konvoluční neuronové sítě a popište stručně, k čemu slouží jednotlivé komponenty, resp. jaké
 operace jsou v nich vykonávány.
 
-image::pv131/cnn.png[]
+image::./img/cnn.png[]
 
 Neuronky mají, podobně jako cibule, zlobři a `.psd` soubory, vrstvy. Pro učení neuronek se používá backpropagation
-alogoritmus s cross-entropy loss, whatever that is.
+algoritmus s cross-entropy loss, whatever that is.
 
 Fully connected layer::
 * každý neuron ve skryté vrstvě je napojen na každý neuron ve vstupní vrstvě
@@ -88,7 +88,7 @@ Max pooling layer::
 
 ReLU (Rectified Linear Unit) layer::
 * nuluje záporné hodnoty
-* nelinární operace (filtry lineární jsou, proto nás to zajímá
+* nelineární operace (filtry lineární jsou, proto nás to zajímá)
 
 SoftMax layer::
-* pro počítání predikce pravděpobnosti, že obrázek náleží do některé z mutually exlusive kategorií
+* pro počítání predikce pravděpodobnosti, že obrázek náleží do některé z mutually exlusive kategorií
