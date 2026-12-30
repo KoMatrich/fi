@@ -47,7 +47,7 @@ h_{tk} &= \sigma
 \vec{y_t} &= (y_{t1}, ..., y_{tN}) \\
 y_{tk} &= \sigma
     \left(
-        \sum_{k'=1}^H V_{kk} \cdot h_{tk'}
+        \sum_{k'=1}^H V_{kk'} \cdot h_{tk'}
     \right) \\
 \end{aligned}
 ++++
@@ -71,7 +71,7 @@ Pro output sekvenci pak:
 ++++
 \begin{aligned}
 
-\bold{y} &= \vec{h}_1, ..., \vec{h}_T \\
+\bold{y} &= \vec{y}_1, ..., \vec{y}_T \\
 \vec{y_t} &= \sigma(V \cdot \vec{h}_t) \\
 
 \end{aligned}
@@ -174,7 +174,7 @@ Matrix product.
 Operace stem:[\circ]::
 Component-wise product.
 
-Forget gate stem:[\vec{f}_t = \sigma(W_f \cdot \vec{h}_{t-1} + U_o \cdot \vec{x}_t)]::
+Forget gate stem:[\vec{f}_t = \sigma(W_f \cdot \vec{h}_{t-1} + U_f \cdot \vec{x}_t)]::
 Umožňuje si něco z minulého stavu stem:[\vec{C}_{t-1}] ponechat nebo zapomenout.
 
 Input gate stem:[\vec{i}_t = \sigma(W_i \cdot \vec{h}_{t-1} + U_i \cdot \vec{x}_t)]::
@@ -184,7 +184,7 @@ Kandidátní stav stem:[\tilde{C}_t = \tanh(W_C \cdot \vec{h}_{t-1} + U_C \cdot 
 tanh vrstva z původního RNN vytváří kandidátní stav.
 
 Stav stem:[\vec{C}_t = \vec{f}_t \circ \vec{C}_{t-1} + \vec{i}_t \circ \tilde{C}_t]::
-Nový stav vznikne aplikací input gate a forget gate na kandidátní stav.
+Nový stav vznikne aplikací forget gate na minulý stav a input gate na kandidátní stav.
 
 Output gate stem:[\vec{o}_t = \sigma(W_o \cdot \vec{h}_{t-1} + U_o \cdot \vec{x}_t)]::
 Rozhoduje, co ze stavu stem:[\vec{C}_t] si záslouží dostat se ven z buňky.
