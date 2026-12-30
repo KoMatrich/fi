@@ -32,7 +32,7 @@ Rychlost / velocity::
 Změna pozice. Vektor stem:[(x, z)] nebo stem:[(x, y, z)].
 
 Úhlová rychlost / angular velocity / "rotace"::
-Změna rotace. Desetinné číslo z intervalu stem:[\lbrack 0, 2\pi )].
+Změna orientace. Desetinné číslo v radiánech za sekundu, znaménko určuje směr otáčení.
 
 Agent::
 Postava / objekt / entita vykonávájí pohyb a činící rozhodnutí.
@@ -60,9 +60,7 @@ void Update(float deltaTime)
     Position += Velocity * deltaTime;
     Orientation = (Orientation + (AngularVelocity * deltaTime))
         % (2 * Math.PI);
-    Velocity += SteeringLinear * deltaTime;
-    AngularVelocity = (AngularVelocity + (SteeringAngular * deltaTime))
-        % (2 * Math.PI);
+    // Velocity a AngularVelocity nastavuje přímo algoritmus pohybu (bez zrychlení).
 }
 ----
 
@@ -71,7 +69,7 @@ Algoritmy kinematického pohybu::
 * _Seek_: agent se snaží dostat k cíli. (`velocity = (target.pos - character.pos).normalized * maxSpeed`)
 * _Flee_: agent se snaží dostat od cíle. (`velocity = (character.pos - target.pos).normalized * maxSpeed`)
 * _Arrival_: agent se snaží dostat k cíli a zpomaluje, když je blízko.
-* _Wander_: agent se hýbe náhodně - náhodně mění rotaci a jde neustále vpřed. (`rotation = ranom(0, 1) - random(0, 1) * maxRotation`)
+* _Wander_: agent se hýbe náhodně - náhodně mění rotaci a jde neustále vpřed. (`rotation = (random(0, 1) - random(0, 1)) * maxRotation`)
 --
 
 === Dynamický pohyb
@@ -182,7 +180,7 @@ Shortest path algorithms / algoritmy pro nejkratší cestu::
 Hledají nejkratší cestu mezi dvěma uzly. Používají nějakou heuristiku stem:[f] pro výběr dalšího uzlu k prozkoumání.
 
 Dijkstra's algorithm / Dijkstrův algoritmus::
-Podobný BFS, ale snaží se najít nejkratší cestu, ne nutně prozkoumat celý graf. Hranám přiřazuje cenu a vybírá ty s nejnižší cenou -- stem:[f] je nejnižší vzdálenost od počátečního uzlu.
+Podobný BFS, ale snaží se najít nejkratší cestu, ne nutně prozkoumat celý graf. Uzlům přiřazuje cenu a vybírá ty s nejnižší cenou -- stem:[f] je nejnižší vzdálenost od počátečního uzlu.
 
 ====
 
@@ -201,8 +199,8 @@ record Node
     List<Node> Neighbors = new();
     
     // NB: We keep both scores because the heuristic is not guaranteed to be consistent.
-    float GScore = float.Infinity; // Distance from start
-    float FScore = float.Infinity; // Distance from start + heuristic
+    float GScore = float.PositiveInfinity; // Distance from start
+    float FScore = float.PositiveInfinity; // Distance from start + heuristic
     Node? CameFrom = null;
 }
 
@@ -213,12 +211,13 @@ List<Node> AStar(Node start, Node goal) {
     start.FScore = 0;
     toVisit.Enqueue(start, 0);
 
-    Node current = start;
-    while (current != goal) {
-        var (current, gCurrent) = toVisit.Dequeue();
+    while (toVisit.TryDequeue(out var current, out _)) {
+        if (current == goal) {
+            return ReconstructPath(goal);
+        }
 
         foreach (var neighbor in current.Neighbors) {
-            var gNeighbor = gCurrent + Distance(current, neighbor);
+            var gNeighbor = current.GScore + Distance(current, neighbor);
             if (gNeighbor < neighbor.GScore) {
                 neighbor.GScore = gNeighbor;
             }
@@ -289,7 +288,7 @@ D* algoritmus::
 Varianta A*, která se umí vyrovnat s dynamickými změnami v grafu.
 
 Iterative Deepening A* (IDA*)::
-Depth-first search s heuristikou. Iterative deepening znamená, že se postupně zvyšuje maximální hloubka prohledávání. <<ida-star>>
+Depth-first search s heuristikou. Iterative deepening znamená, že se prohledává opakovaně s postupně rostoucím limitem, kterým tu není hloubka, ale stem:[f = g + h]. <<ida-star>>
 
 Simplified Memory Bounded A* (SMA*)::
 A* co má nižší paměťové nároky.
@@ -552,7 +551,7 @@ Projdi strom a vyber nejlepší možný tah pro nás s ohledem na to, že soupe�
 * Výběr se opakuje až do listu stromu - koncový stav s danou hodnotou. V případě, že nejsme schopní z časových důvodů prohledat celý strom, můžeme použít heuristiku pro ohodnocení nody (třeba počet a ohodnocení bílích figurek - černých figurek).
 
 Alpha-beta pruning::
-Stromy pro hry jsou obvykle příliš velké na to, aby se daly prohledat celé (tic-tac-toe 9! stavů, šachy > 10^40 stavů). Zároveň ale nepotřebujeme prohledávat části, u kterých víme, že se určitě nestanou. Např. pokud najdeme v maxovi větev s hodnotou 5, nemusíme prohledávat podstrom mina, o kterém víme, že vybere menší hodnotu než 3. Této optimalizaci se říká _alpha-beta pruning_.
+Stromy pro hry jsou obvykle příliš velké na to, aby se daly prohledat celé (tic-tac-toe až 9! průběhů hry, šachy > 10^40 stavů). Zároveň ale nepotřebujeme prohledávat části, u kterých víme, že se určitě nestanou. Např. pokud najdeme v maxovi větev s hodnotou 5, nemusíme prohledávat podstrom mina, o kterém víme, že vybere menší hodnotu než 3. Této optimalizaci se říká _alpha-beta pruning_.
 
 [TIP]
 --
