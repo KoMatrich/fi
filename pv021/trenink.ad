@@ -45,7 +45,7 @@ je množina stem:[p] samplů, kde stem:[\vec{x} \in \Reals^{|X|}] jsou vstupní 
 \gdef\dk{\textcolor{green}{d_k}}
 \gdef\expecteds{\textcolor{green}{d_1, ..., d_p}}
 \gdef\input{\textcolor{green}{\vec{x_k}}}
-\gdef\squarederror{\textcolor{purple}{(d_k - b + \vec{w} \cdot \vec{x}_k)^2}}
+\gdef\squarederror{\textcolor{purple}{(d_k - b - \vec{w} \cdot \vec{x}_k)^2}}
 ++++
 
 Linear regression je metoda, kdy na základě naměřených dat hledáme linární model. Tedy výstup závisí na vstupech (Ano, může být víc než jeden.) lineárně. Uvažme neuron, kde:
@@ -87,15 +87,15 @@ Naším cílem je najít hodnoty pro červené parametry takové, že maximalizu
 L(\params)
 &= p(\expecteds \mid \params) \\
 &= \prod_{k=1}^p \mathcal{N}[\bias + \weights \cdot \input, \Var](\dk) \\ 
-&= \prod_{k=1}^p \frac{1}{\Var \sqrt{2 \pi}} \exp
+&= \prod_{k=1}^p \frac{1}{\SE \sqrt{2 \pi}} \exp
     \left(
-        -\frac{\textcolor{purple}{\squarederror}}{2\SE}
+        -\frac{\textcolor{purple}{\squarederror}}{2\Var}
     \right) \\
 
 \end{aligned}
 ++++
 
-Kde stem:[p] je hustota pravděpodobnosti, podle které byly očekávané hodnoty stem:[\color{green} d_1, ..., d_k] vygenerovány za předpokladu fixních stem:[\color{red} b, \vec{w}, \vec{\sigma}^2, \color{green} \vec{x}_1, ..., \vec{x}_p].
+Kde stem:[p] je hustota pravděpodobnosti, podle které byly očekávané hodnoty stem:[\color{green} d_1, ..., d_p] vygenerovány za předpokladu fixních stem:[\color{red} b, \vec{w}, \bar{\sigma}^2, \color{green} \vec{x}_1, ..., \vec{x}_p].
 
 Všimni si, že je tu podobné normální rozdělení jako u stem:[\color{purple} \varepsilon_k], ale střední hodnotu takovou, aby generovalo stem:[\color{green} d_k], pokud náš model funguje.
 
@@ -104,7 +104,7 @@ NOTE: Bez předpokladu normálnosti a vzájemné nezávislosti šumů by to neš
 Věta::
 Parametry stem:[(\bias, \weights)] maximalizují likelihood stem:[L(\bias, \weights, \Var)] pro libovolné stem:[\Var], právě když stem:[(\bias, \weights)] minimalizují squared error stem:[E(\bias, \weights) = \sum_{k=1}^p \squarederror].
 
-NOTE: Maximalizace/minimalizace stem:[(\bias, \weights)] je na odchylce šumu stem:[\Var] je nezávislá. stem:[\Var] je maximální, když stem:[\sigma^2 = \frac{1}{p} \sum_{k=1}^p \squarederror].
+NOTE: Maximalizace/minimalizace stem:[(\bias, \weights)] je na odchylce šumu stem:[\Var] nezávislá. Vzhledem k stem:[\Var] je likelihood maximální, když stem:[\bar{\sigma}^2 = \frac{1}{p} \sum_{k=1}^p \squarederror].
 
 Důkaz::
 +
@@ -114,9 +114,9 @@ Důkaz::
 
 LL(\params)
 &= \log p(\expecteds \mid \params) \\
-&= \log \prod_{k=1}^p \frac{1}{\Var \sqrt{2 \pi}} \exp
+&= \log \prod_{k=1}^p \frac{1}{\SE \sqrt{2 \pi}} \exp
     \left(
-        -\frac{\textcolor{purple}{\squarederror}}{2\SE}
+        -\frac{\textcolor{purple}{\squarederror}}{2\Var}
     \right) \\
 &= \sum_{k=1}^p \log \frac{1}{\SE \sqrt{2 \pi}}
     \space + \space
@@ -125,7 +125,7 @@ LL(\params)
 \end{aligned}
 ++++
 +
-Jelikož maximalizováním _logistic likelihood_ stem:[LL], maximalizujeme i stem:[L], pak stem:[L] je maximální (nezávisle na volbě stem:[\Var]), pokud stem:[E(\bias, \weights)] je minimální.
+Jelikož maximalizováním _log-likelihood_ stem:[LL], maximalizujeme i stem:[L], pak stem:[L] je maximální (nezávisle na volbě stem:[\Var]), pokud stem:[E(\bias, \weights)] je minimální.
 
 [#logistic-regression]
 == Logistic regression
@@ -185,7 +185,7 @@ Ale... vnitřní potenciál je taky lineární, ne?
 
 Takže klasifikaci vstupu jako 0 nebo 1 (stem:[\hat{y}]) aproximujeme pomocí funkce logistic sigmoid, pravděpodobností stem:[y].
 
-=== Minimalizace likelihoodu
+=== Maximalizace likelihoodu
 
 Likelihood v případě binární klasifikace si můžeš představit na hodech mincí (se stranami 0 a 1). Nechť je stem:[y] je odhad pravděpodobnosti tvého logistic sigmoid modelu, že spadne 1, a stem:[\mathcal{T} = \{ 1, 1, 0, 0, 1 \}] tvůj dataset. Pak likelihood, že tvůj model vygeneruje právě tenhle data set je:
 
@@ -201,7 +201,7 @@ Když upustíme od příkladu s mincí, pak pro obecnou binarní klasifikaci s d
 L = \prod_{k=1}^p y_k^{d_k} \cdot (1 - y_k)^{(1 - d_k)}
 ++++
 
-Násobení se nám nelíbí, takže stejně jako u linear regression budeme maximalizovat logistic likelihood:
+Násobení se nám nelíbí, takže stejně jako u linear regression budeme maximalizovat log-likelihood:
 
 [stem]
 ++++
@@ -248,7 +248,7 @@ Gradient descent funguje iterativně, přižemž v 0-té iteraci jsou váhy stem
 
 === ADALINE
 
-ADALINE je jeden neuron ze 60. let, co dělá lineární regresi. Pokud za stem:[E] zvolíme squared error stem:[E=\frac{1}{2} \sum_{k=1}^{p}(\vec{w} \cdot \vec{x} - d_k)^2]:
+ADALINE je jeden neuron ze 60. let, co dělá lineární regresi. Pokud za stem:[E] zvolíme squared error stem:[E=\frac{1}{2} \sum_{k=1}^{p}(\vec{w} \cdot \vec{x_k} - d_k)^2]:
 
 [stem]
 ++++
@@ -274,7 +274,7 @@ ADALINE je jeden neuron ze 60. let, co dělá lineární regresi. Pokud za stem:
     \left(
         \textcolor{blue}{\sum_{i=0}^{n}{\frac{\partial}{\partial w_l} w_i x_{ki}}}
         -
-        \textcolor{red}{\frac{\partial E}{\partial w_l} d_k}
+        \textcolor{red}{\frac{\partial}{\partial w_l} d_k}
     \right) \\
 &= \sum_{k=1}^{p}(\textcolor{green}{\vec{w} \cdot \vec{x_k}} - d_k) \textcolor{blue}{x_{kl}} \\
 
@@ -287,7 +287,7 @@ ADALINE je jeden neuron ze 60. let, co dělá lineární regresi. Pokud za stem:
 ====
 *Věta* (Widrow & Hoff)
 
-Pokud stem:[\varepsilon(t) = \frac{1}{2}], pak posloupnost stem:[\vec{w}^{(0)}], stem:[\vec{w}^{(1)}], ... konverguje ke globálnímu minimum stem:[E].
+Pokud stem:[\varepsilon(t) = \frac{1}{t}], pak posloupnost stem:[\vec{w}^{(0)}], stem:[\vec{w}^{(1)}], ... konverguje ke globálnímu minimum stem:[E].
 ====
 
 === Multilayer Perceptron
@@ -344,7 +344,7 @@ NOTE: Uvědom si, že tyhle stem:[\color{red}\frac{\partial E_k}{\partial y_j}] 
 2. forward pass -- vyhodnoť NN pro sample stem:[k] (t.j. stem:[y_j(\vec{w}, \vec{x_k})] pro všechny stem:[j \in Z])
 3. backward pass -- od konce pro každou vrstvu spočítej stem:[\frac{\partial E_k}{\partial y_j}]
   a. pokud stem:[j \in Y], pak stem:[\frac{\partial E_k}{\partial y_j} = y_j - d_{kj}]
-  b. pokud stem:[j \in Z \setminus Y \cup X ], a stem:[j] je v stem:[l]-té vrstvě, pak
+  b. pokud stem:[j \in Z \setminus (Y \cup X)], a stem:[j] je v stem:[l]-té vrstvě, pak
      stem:[\frac{\partial E_k}{\partial y_j} = \sum_{r \in j^{\rightarrow}} \frac{\partial E_k}{\partial y_r} \cdot \sigma'_r(\xi_r) \cdot w_{rj}]
 4. weight update -- pro všechna stem:[w_{ji}] spočítej
    stem:[\frac{\partial E_k}{\partial w_{ji}} := \frac{\partial E_k}{\partial y_j} \cdot \sigma'_j(\xi_j) \cdot y_i]
@@ -353,7 +353,7 @@ NOTE: Uvědom si, že tyhle stem:[\color{red}\frac{\partial E_k}{\partial y_j}] 
 
 NOTE: Tenhle algoritmus předpokládá za error function squared error a za stem:[\sigma] funkci, která fakt bere za parametr jen vnitřní potenciál jednoho neuronu a ne třeba celé vrstvy, jak to dělá softmax.
 
-NOTE: Co se časové složitosti týče, tak je tenhle algoritmus lineární vzhledem k počtu vrstev NN. Nicméně tohle je jen jedna iterace, časovou složitost minimalizace gradientu nejde odhadnout.
+NOTE: Co se časové složitosti týče, tak je tenhle algoritmus lineární vzhledem k počtu vrstev NN. Nicméně tohle je jen jedna iterace, časovou složitost minimalizace error function nejde odhadnout.
 
 Online Gradient Descent::
 Samply bereš po jednom stem:[k], takže:
@@ -427,7 +427,7 @@ Používá se při multi-class classification (např. číslice v MNISTu). Klasi
 \textcolor{blue}{\frac{\partial E_k}{\partial w_{ji}}}
 &= \textcolor{firebrick}{\frac{\partial E_k}{\partial \xi_j}}
     \cdot \textcolor{teal}{\frac{\partial \xi_j}{\partial w_{ji}}} \\
-&= \textcolor{firebrick}{(d_{kj} - y_j)}
+&= \textcolor{firebrick}{(y_j - d_{kj})}
     \cdot \textcolor{teal}{y_i}
 \end{aligned}
 ++++
