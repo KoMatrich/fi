@@ -41,7 +41,7 @@ image::./img/szp07_bipartite_graph.svg[width=400]
 Graf stem:[G] je souvislý, pokud pro každé dva vrcholy stem:[u, v \in V(G)] existuje cesta z stem:[u] do stem:[v].
 
 Slabá souvislost grafu / weakly connected graph::
-Graf stem:[G] je slabě souvislý, pokud je souvislý jeho podgraf stem:[G'] vzniklý odebráním orientace hran.
+Graf stem:[G] je slabě souvislý, pokud je souvislý graf stem:[G'] vzniklý odebráním orientace hran.
 +
 [quote]
 ____
@@ -54,7 +54,7 @@ Silně souvislá komponenta grafu stem:[G] je jeho maximální podgraf stem:[G']
 Planární / rovinný graf::
 Graf stem:[G] je planární, pokud se dá nakreslit do roviny tak, že se žádné dvě hrany nekříží.
 +
-Platí v nich Eulerova formule:
+Pokud je navíc souvislý, platí v něm Eulerova formule:
 +
 [stem]
 ++++
@@ -99,14 +99,19 @@ Od zadaného vrcholu navštíví nejprve vrcholy vzdálené 1 hranou, poté vrch
 
 [source, python]
 ----
-def dfs(graph: List[List[bool]], stamps: List[int], vertex: int) -> None:
-    if stamps[vertex] == -1:
-        stamps[vertex] = 0
-    stamp = stamps[vertex]
-    for i in range(0, len(graph)):
-        if graph[vertex][i] and stamps[i] != -1:
-            stamps[i] = stamp + 1
-            dfs(graph, stamps, i)
+def bfs(graph: List[List[bool]], stamps: List[int], vertex: int) -> None:
+    stamp = 0
+    queue = deque()
+    queue.append(vertex)
+    while len(queue) > 0:
+        current = queue.popleft()
+        if stamps[current] != -1:
+            continue
+        stamps[current] = stamp
+        stamp += 1
+        for i in range(0, len(graph)):
+            if graph[current][i] and stamps[i] == -1:
+                queue.append(i)
 ----
 
 === Prohlédávání do hloubky / depth-first search (DFS)
@@ -120,17 +125,14 @@ Od zadaného vrcholu rekurzivně navštěvuje jeho nenavštívené následníky.
 
 [source, python]
 ----
-def bfs(graph: List[List[bool]], stamps: List[int], vertex: int) -> None:
-    stamp = 0
-    queue = deque()
-    queue.append(vertex)
-    while len(queue) > 0:
-        current = queue.popleft()
-        stamps[current] = stamp
-        stamp += 1
-        for i in range(0, len(graph)):
-            if graph[current][i] and stamps[i] == -1:
-                queue.append(i)
+def dfs(graph: List[List[bool]], stamps: List[int], vertex: int) -> None:
+    if stamps[vertex] == -1:
+        stamps[vertex] = 0
+    stamp = stamps[vertex]
+    for i in range(0, len(graph)):
+        if graph[vertex][i] and stamps[i] == -1:
+            stamps[i] = stamp + 1
+            dfs(graph, stamps, i)
 ----
 
 == Nejkratší vzdálenosti
@@ -202,9 +204,9 @@ def dijkstra(graph: List[List[Tuple[int, int]]], s: int) \
 
     queue = list(range(0, len(graph)))
     while len(queue) > 0:
-        u = min(queue, lambda v: distance[v])
+        u = min(queue, key=lambda v: distance[v])
         queue.remove(u)
-        for edge in graph[current]:
+        for edge in graph[u]:
             (v, w) = edge
             if distance[u] + w < distance[v]:
                 distance[v] = distance[u] + w
@@ -240,10 +242,10 @@ w(M) \le w(T)
 ++++
 
 Fundamental cycle::
-Fundamental cycle je cyklus stem:[C] v grafu stem:[G] takový, že odebráním libovolné hrany stem:[e \in C] získáme kostru.
+Fundamental cycle je cyklus stem:[C], který vznikne přidáním hrany stem:[f \notin T] ke kostře stem:[T]. Odebráním libovolné hrany stem:[e \in C] z stem:[T \cup \{ f \}] získáme kostru.
 
 Fundamental cutset / řez::
-Fundamental cutset je množina hran stem:[D] v grafu stem:[G] taková, že přidáním libovolné hrany stem:[e \in D] získáme kostru.
+Fundamental cutset je množina hran stem:[D] grafu stem:[G], které spojují dvě komponenty vzniklé odebráním hrany stem:[f] z kostry stem:[T]. Přidáním libovolné hrany stem:[e \in D] do stem:[T \setminus \{ f \}] získáme kostru.
 
 Red rule::
 Najdi cyklus bez červených hran, vyber v něm *neobarvenou* hranu s *nejvyšší* cenou a obarvi ji červeně.
@@ -384,7 +386,7 @@ Je to pětice stem:[G_f = (V, E_f, s, t, c_f)], kde
 * stem:[
     c_f(e) = \begin{cases}
         c(e) - f(e) & \text{ pokud } e \in E \\
-        f(e)        & \text{ pokud } e^R \in E
+        f(e^R)      & \text{ pokud } e^R \in E
     \end{cases}
 ]
 
@@ -488,7 +490,7 @@ Pro (reziduálně-grafovou) hranu stem:[(v, w)] se pokusí přesunout excess flo
 +
 [source, subs=normal]
 ----
-// Assumptions: e_f[v] > 0, c_f( (v, w) > 0) > 0, h[v] > h[w]
+// Assumptions: e_f[v] > 0, c_f(v, w) > 0, h[v] > h[w]
 *Push*(f, h, v, w)
 {
     delta_f = min(e_f[v], c_f(v, w))
@@ -574,7 +576,7 @@ _Korektnost_: V průběhu výpočtu platí:
 _Složitost_:
 +
 --
-* Nejvýše stem:[2^n] Relabelů.
+* Nejvýše stem:[2n^2] Relabelů.
 * stem:[2nm] saturujících Push.
 * stem:[4n^2m] nesaturujících Push.
 * Relabel i Push jsou v stem:[\mathcal{O}(1)].
