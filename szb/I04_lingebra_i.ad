@@ -32,13 +32,13 @@ Prvky stem:[V] nazýváme vektory.
 
 WARNING: Z definice výše neplyne nutně, že vektory jsou n-tice.
 
-NOTE: Pole (komutativní těleso, těleso, field) je algebraická struktura, trojice stem:[(\mathcal{T}, +, \cdot)], která je okruh a navíc má násobení inverzní prvek a je komutativní.
+NOTE: Pole (komutativní těleso, těleso, field) je algebraická struktura, trojice stem:[(\mathcal{T}, +, \cdot)], která je okruh a navíc je násobení komutativní, má neutrální prvek stem:[1 \ne 0] a ke každému nenulovému prvku existuje prvek inverzní.
 
-NOTE: Okruh (ring) je algebraická struktura, trojice stem:[(\mathcal{R}, +, \cdot)], kde stem:[(\mathcal{R}, +)] je komutativní grupa a stem:[(\mathcal{R}, \cdot)] je pologrupa.
+NOTE: Okruh (ring) je algebraická struktura, trojice stem:[(\mathcal{R}, +, \cdot)], kde stem:[(\mathcal{R}, +)] je komutativní grupa a stem:[(\mathcal{R}, \cdot)] je pologrupa a násobení je distributivní vzhledem ke sčítání.
 
 NOTE: Komutativní grupa (Abelova grupa) je algebraická struktura stem:[(\mathcal{G}, *)], která je grupa a navíc je operace stem:[*] komutativní.
 
-NOTE: Grupa (group) je algebraická struktura stem:[(\mathcal{G}, *)], která je...
+NOTE: Grupa (group) je algebraická struktura stem:[(\mathcal{G}, *)], kde je operace stem:[*] asociativní, existuje neutrální prvek a ke každému prvku existuje prvek inverzní.
 
 Lineární kombinace::
 Lineární kombinace vektorů je výraz tvaru stem:[a_1 \cdot v_1 + a_2 \cdot v_2 + ... + a_n \cdot v_n], kde stem:[v_i] jsou vektory a stem:[a_i] jsou skaláry.

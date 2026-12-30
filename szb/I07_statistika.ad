@@ -88,7 +88,7 @@ Střední hodnota kvadrátů odchylek od střední hodnoty.
 +
 [stem]
 ++++
-\text{var}(X) = E\left((x_i - E(X))^2\right)
+\text{var}(X) = E\left((X - E(X))^2\right)
 ++++
 +
 Nebo jinými slovy:
@@ -124,7 +124,7 @@ Ze vzorce výše plyne
 ++++
 
 Korelace::
-Míra podobnosti stem:[\rho_{X, Y}] náhodných veličin stem:[X] a stem:[Y]. Pokud stem:[X = X], pak stem:[\rho_{X, X} = 1]. Pokud jsou stem:[X] a stem:[Y] nezávislé, pak stem:[\rho_{X, Y} = 0].
+Míra podobnosti stem:[\rho_{X, Y}] náhodných veličin stem:[X] a stem:[Y]. Pokud stem:[X = Y], pak stem:[\rho_{X, Y} = 1]. Pokud jsou stem:[X] a stem:[Y] nezávislé, pak stem:[\rho_{X, Y} = 0].
 +
 [stem]
 ++++
@@ -266,11 +266,11 @@ stem:[\Large\displaystyle F_X(t) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{t} e^{-
 
 == Odhady
 
-Hodnota (bodový odhad) nebo interval hodnot (intervalový odhad), do kterého veličina s určitou pravděpodobností spadá.
+Hodnota (bodový odhad) nebo interval hodnot (intervalový odhad), kterými z naměřených dat odhadujeme neznámý parametr rozdělení (např. střední hodnotu).
 
 Interval spolehlivosti::
-Intervalový odhad pro veličinu stem:[X] se spolehlivostí stem:[1 - \alpha], kde stem:[\alpha \in [0, 1\]], je dvojice stem:[(T_D, T_H)]. Platí
+Intervalový odhad parametru stem:[\theta] se spolehlivostí stem:[1 - \alpha], kde stem:[\alpha \in [0, 1\]], je dvojice stem:[(T_D, T_H)]. Platí
 +
-stem:[P(T_D \le X \le T_H) = 1 - \alpha].
+stem:[P(T_D \le \theta \le T_H) = 1 - \alpha].
 +
-Hodnotě stem:[\alpha] se říká hladina významnosti. Střed intervalu stem:[(T_D, T_H)] nazveme bodovým odhadem.
+Hodnotě stem:[\alpha] se říká hladina významnosti. Pokud je interval symetrický (např. pro střední hodnotu normálního rozdělení), leží bodový odhad v jeho středu.
