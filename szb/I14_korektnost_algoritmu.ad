@@ -47,7 +47,7 @@ Algoritmus je _úplný_ (konvergentní), pokud pro každý vstup, jenž splňuje
 
 Algoritmus je _totálně korektní_, právě když je parciálně korektní a úplný.
 
-=== Dokazovaní korektnosti
+=== Dokazování korektnosti
 
 U iterativního algoritmu::
 Pro každý cyklus algoritmu stanovíme invariant. Začínáme od nejvíce zanořených cyklů. Pro každý invariant dokážeme konečnost cyklu a jeho efekt. Činíme tak ve třech fázích:
@@ -84,7 +84,7 @@ Je množina funkcí rostoucích stejně rychle jako stem:[g], nebo *pomaleji*.
 \O(g) = \{f : (\exists c, n_0 \in \mathbb{N}^+)(\forall n \geq n_0)(f(n) \le c \cdot g(n)) \}
 ++++
 +
-NOTE: Geometricky, jsou to všechny funkce stem:[f], kterou jsou od nějakého bodu *pod* stem:[c \cdot g].
+NOTE: Geometricky, jsou to všechny funkce stem:[f], které jsou od nějakého bodu *pod* stem:[c \cdot g].
 
 stem:[\Omega(g)] notace::
 Je množina funkcí rostoucích stejně rychle jako stem:[g], nebo *rychleji*.
@@ -94,7 +94,7 @@ Je množina funkcí rostoucích stejně rychle jako stem:[g], nebo *rychleji*.
 \Omega(g) = \{f : (\exists c, n_0 \in \mathbb{N}^+)(\forall n \geq n_0)(f(n) \ge c \cdot g(n)) \}
 ++++
 +
-NOTE: Geometricky, jsou to všechny funkce stem:[f], kterou jsou od nějakého bodu *nad* stem:[c \cdot g].
+NOTE: Geometricky, jsou to všechny funkce stem:[f], které jsou od nějakého bodu *nad* stem:[c \cdot g].
 
 stem:[\Theta(g)] notace::
 Je množina funkcí rostoucích stejně rychle jako stem:[g].
@@ -104,7 +104,7 @@ Je množina funkcí rostoucích stejně rychle jako stem:[g].
 \Theta(g) = \O(g) \cap \Omega(g)
 ++++
 
-NOTE: Existuje i stem:[\mathcal{o}] a stem:[\omega], kde je rozdíl v tom, že stem:[n_0 = 0].
+NOTE: Existuje i stem:[\mathcal{o}] a stem:[\omega], kde je rozdíl v tom, že nerovnost musí platit pro *všechna* stem:[c > 0] (stem:[n_0] pak závisí na stem:[c]).
 
 Vlastnosti::
 [%header%autowidth,cols=3*]
@@ -137,15 +137,14 @@ Vlastnosti::
 def binsearch(x: int, S: List[int]) -> int:
     f = 0
     l = len(S) - 1
-    i = (f + l) // 2
-    while f != l:
+    while f <= l:
+        i = (f + l) // 2
         if S[i] == x:
             return i
         if x < S[i]:
-            l = i
+            l = i - 1
         else:
-            f = i
-        i = (f + l) // 2
+            f = i + 1
     return -1
 ----
 
@@ -153,13 +152,13 @@ Invariant::
 Na začátku každé iterace platí, že jestli se stem:[x] nalézá v stem:[S], tak se nalézá mezi pozicemi stem:[f] (first) a stem:[l] (last).
 
 Inicializace::
-Na začátku je stem:[i = \lfloor \frac{f + l}{2} \rfloor], takže tvrzení platí.
+Na začátku je stem:[f = 0] a stem:[l = |S| - 1], takže tvrzení platí.
 
 Iterace::
-Pokud stem:[x \neq S[i\]] a stem:[x < S[i\]], nachází se stem:[x] mezi pozicemi stem:[f] a stem:[i]. Pokud stem:[x > S[i\]], pak mezi stem:[i] a stem:[l]. Pokud je vrácena hodnota stem:[i], invariant také platí.
+Pokud stem:[x \neq S[i\]] a stem:[x < S[i\]], nachází se stem:[x] mezi pozicemi stem:[f] a stem:[i - 1]. Pokud stem:[x > S[i\]], pak mezi stem:[i + 1] a stem:[l]. Pokud je vrácena hodnota stem:[i], invariant také platí.
 
 Ukončení::
-Cyklus končí buď protože stem:[S[i\] = x], nebo protože stem:[f = l \ne x].
+Cyklus končí buď protože stem:[S[i\] = x], nebo protože stem:[f > l], takže stem:[x] v stem:[S] není.
 
 Složitost::
 stem:[\O(log_2(n))]
@@ -196,9 +195,9 @@ stem:[\O(log_2(n))]
 
 | Radix sort
 | stem:[\Theta(d(n + k))]
-| čísla z d číslic, číslicové řazení stem:[\Theta(n)]
+| čísla z d číslic, číslicové řazení stem:[\Theta(n + k)]
 
 | Bucket sort
-| stem:[\Theta(n) + \sum_{n = 0}^{n-1} \O(n_i^2)]
+| stem:[\Theta(n) + \sum_{i = 0}^{n-1} \O(n_i^2)]
 |
 |===
