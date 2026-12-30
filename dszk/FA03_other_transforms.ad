@@ -47,7 +47,7 @@ image::./img/fa03_dct_example.png[]
 ====
 The addition of interleaved zeroes is the same as **stretching** the original signal.
 
-stem:[c] is even (ready for DFT without complex number), has length stem:[4N], and the following is true:
+stem:[c] is even (ready for DFT without complex numbers), has length stem:[4N], and the following is true:
 
 [stem]
 ++++
@@ -68,7 +68,7 @@ c(4N-n) &= c(n) ~\text{iff}~ 0 < n < 2N
 
 C(k) &= \sum_{j=0}^{4N-1} c(j) \cdot e^{-\frac{2\pi i j k}{4N}} = \text{/symmetry/} \\
 
-&= \sum_{j=0}^{2N-1} c(j) \cdot \left\lbrack e^{\frac{2\pi i j k}{4N}} + e^{-\frac{2\pi i (4N - j) k}{4N}}\right\rbrack = \\
+&= \sum_{j=0}^{2N-1} c(j) \cdot \left\lbrack e^{-\frac{2\pi i j k}{4N}} + e^{-\frac{2\pi i (4N - j) k}{4N}}\right\rbrack = \\
 
 &= \sum_{j=0}^{2N-1} c(j) \cdot \left\lbrack e^{-\frac{2\pi i j k}{4N}} + e^{\frac{2\pi i j k}{4N}} \right\rbrack = \text{/Euler-Moivre eq./} \\
 
@@ -123,21 +123,21 @@ image::./img/fa03_dct_2d_basis_functions.png[]
 == Z-transform
 
 Z-transform::
-It's a generalization of the (discrete time) Fourier transform. Wheras DTFT projects stem:[f] on the unit circle in the complex plane, Z-transform uses the whole complex plane. Whereas DTFT can only analyze frequencies that are stable, Z-transform can also handle unstable or exploding signals (e.g., screaching sounds or the whole image turns white or black).
+It's a generalization of the (discrete time) Fourier transform. Whereas DTFT projects stem:[f] on the unit circle in the complex plane, Z-transform uses the whole complex plane. Whereas DTFT can only analyze frequencies that are stable, Z-transform can also handle unstable or exploding signals (e.g., screaching sounds or the whole image turns white or black).
 +
 --
 * It's used to check that recursive linear filters don't blow up to "infinite white" or are unstable.
 * In optimizing DWT.
 * Understanding and frequency analysis of linear filters.
-* Forward Z-tranform converts discrete time series into a continuous signal (Z-plane).
-* Forward Z-transform applied to discrete signals or linear filters always creats a polynomial with one variable stem:[z].
+* Forward Z-transform converts discrete time series into a continuous signal (Z-plane).
+* Forward Z-transform applied to discrete signals or linear filters always creates a polynomial with one variable stem:[z].
 --
 +
 **_Bilateral forward Z-transform:_**
 +
 [stem]
 ++++
-F(z) = \sum_{-\infty}^{\infty} f(n) z^{-n} ~\text{where}~ z \in \Complex
+F(z) = \sum_{n=-\infty}^{\infty} f(n) z^{-n} ~\text{where}~ z \in \Complex
 ++++
 +
 **_Inverse Z-transform:_**
@@ -150,7 +150,7 @@ f(n) = \mathcal{Z}^{-1}(F(z)) = \sum_{k=-\infty}^{\infty} c_k \delta(n-k)
 ++++
 
 Linear recursive filters::
-The idea is that convolution is computationally expensive (stem:[\mathcal{O}(n^2)]) but if it could be recursive and use already-convolved neighbors as their input, the complexity would be lower (stem:[\mathcal{O}(n\log n)]).
+The idea is that convolution is computationally expensive (stem:[\mathcal{O}(n^2)]) but if it could be recursive and use already-convolved neighbors as their input, the complexity would be lower (stem:[\mathcal{O}(n)]).
 
 == Wavelet Transform
 
@@ -167,7 +167,7 @@ Wavelet transform (WT)::
 * We translate the mother wavelet stem:[\psi] (shift it in time) or scale it (change its frequency).
 ** Translating stem:[\psi_b(t) = \psi(t-b)]
 ** Scaling stem:[\psi_a(t) = \psi(t/a)]
-** Scaling and traslating stem:[\psi_{a,b} = \psi\left( \frac{t-b}{a} \right)]
+** Scaling and translating stem:[\psi_{a,b} = \psi\left( \frac{t-b}{a} \right)]
 * stem:[\psi_{a,b}] are the _daughter wavelets_.
 * The mother wavelet is complex.
 ** If it were just real, then when WT would output zero it wouldn't necessarily mean that there is no wave of the specified frequency because the waves can cancel each other out instead of resonating. We use complex wavelets so that we can take the absolute value of the complex result and avoid this problem.
@@ -185,12 +185,12 @@ T(a, b) = \frac{1}{\sqrt{|a|}} \int_{-\infty}^{\infty} f(t) \cdot \overline{\psi
 [NOTE]
 ====
 * We conjugate stem:[\psi_{a,b}] because it's complex and dot product works like that with complex numbers.
-* The stem:[\frac{1}{\sqrt{|a|}}] is a normalization factor it preserves the "energy" of each stretched daughter wavelet so we treat them equally.
+* The stem:[\frac{1}{\sqrt{|a|}}] is a normalization factor that preserves the "energy" of each stretched daughter wavelet so we treat them equally.
 ====
 
 Wavelet constraints::
 Function stem:[\psi(t)] is a wavelet if:
-1. Admissability condition: It has zero mean. There is no zero frequency component.
+1. Admissibility condition: It has zero mean. There is no zero frequency component.
 +
 [stem]
 ++++
@@ -222,7 +222,7 @@ Any WT where the wavelets are discretely sampled. In the following general defin
 +
 --
 * All computations are performed with floating point numbers. No complex numbers are used.
-* One forward step is between two consecutive decomposition levels is just **separation** of low and high frequencies.
+* One forward step between two consecutive decomposition levels is just **separation** of low and high frequencies.
 * One backward step between two consecutive decomposition levels is just **merging** of low and high frequencies.
 * The complete decomposition of a signal can be done step-by-step (i.e., recursively) or all at once (i.e., with a matrix).
 * The scaling function acts as a "bottom" to the recursion/sub-banding because we need to stop somewhere.
@@ -249,7 +249,7 @@ D_j(k) &= \frac{1}{\sqrt{M}} \sum_{m=0}^{M-1} f(m) \cdot \psi_{j,k}(m)
 ++++
 \begin{aligned}
 
-f(m) = \frac{1}{\sqrt{M}} \sum_{k=0}^{2^{j_0}-1} A_{j_0}(k) \cdot \varphi{j_0, k}(m) + \frac{1}{\sqrt{M}} \sum_{j=j_0}^{J-1} \sum_{k=0}^{2^j-1} D_j(k) \cdot \psi_{j,k}(m)
+f(m) = \frac{1}{\sqrt{M}} \sum_{k=0}^{2^{j_0}-1} A_{j_0}(k) \cdot \varphi_{j_0, k}(m) + \frac{1}{\sqrt{M}} \sum_{j=j_0}^{J-1} \sum_{k=0}^{2^j-1} D_j(k) \cdot \psi_{j,k}(m)
 
 \end{aligned}
 ++++
@@ -293,7 +293,7 @@ We shift and scale the _Haar wavelet_ in much the same way:
 +
 image::./img/fa03_dwt_haar_wavelet.png[]
 +
-NOTE: Notice that stem:[\varphi] is a box filter (a low-pass filter), whereas stem:[\psi] is a difference filter (a high-pass filter). Both functions are orthogonal to their integer shifts because their range is stem:[\langle 0, 1 \rangle].
+NOTE: Notice that stem:[\varphi] is a box filter (a low-pass filter), whereas stem:[\psi] is a difference filter (a high-pass filter). Both functions are orthogonal to their integer shifts because their support is stem:[\langle 0, 1 \rangle].
 
 Filterbank::
 An array of bandpass filters that separate the original signal into multiple components, each carrying information about a sub-band.
@@ -303,7 +303,7 @@ DWT with the Haar functions::
 * stem:[j] controls which sub-band is analyzed; it's the _decomposition level_.
 ** stem:[0 \leq j < \log_2(M)] covers all frequencies.
 ** stem:[0 \ll j_0 < \log_2(M)] focuses on high-frequencies (stem:[j_0] is the lowest decomposition level).
-* stem:[k \in \{0, 1, ..., 2^j-1\}] shifts the focus the k-th "fraction" of the signal being decomposed.
+* stem:[k \in \{0, 1, ..., 2^j-1\}] shifts the focus to the k-th "fraction" of the signal being decomposed.
 * Haar wavelets are given explicitly. The other families are _enumerated_ (given by a table of values).
 
 Fast discrete wavelet transform (FastDWT)::
@@ -316,7 +316,7 @@ Each step corresponds to convolution with a high-pass and low-pass decomposition
 --
 
 Fast lifting wavelet transform (LiftingWT)::
-An even faster DWT than FastDWT. The idea is the same as in FastDWT except the transition between decomposition levels is computed differently. It gets rid off the convolution and tries to "predict" the data instead. Has three broad phases:
+An even faster DWT than FastDWT. The idea is the same as in FastDWT except the transition between decomposition levels is computed differently. It gets rid of the convolution and tries to "predict" the data instead. Has three broad phases:
 +
 --
 1. **Split** into _odd_ and _even_ samples. (AKA _the lazy wavelet_)
@@ -355,7 +355,7 @@ Used for edge detection, removal of high frequencies, image compression (JPEG 20
 ====
 
 Explain the relationship between DFT and DCT.::
-DCT uses DFT under the hood. It uses some properties of DFT to remove the imaginary part of the result. As a result DCT uses some of the nice properties of DFT.
+DCT uses DFT under the hood. It uses some properties of DFT to remove the imaginary part of the result. As a result DCT loses some of the nice properties of DFT.
 
 Describe the F-DCT algorithm and compute stem:[\text{F-DCT}\lparen\lbrack 1, 6, 6, 1 \rbrack\rparen].::
 See F-DCT above.
