@@ -187,7 +187,7 @@ Pro (reziduálně-grafovou) hranu stem:[(v, w)] se pokusí přesunout excess flo
 +
 [source, subs=normal]
 ----
-// Assumptions: e_f[v] > 0, c_f( (v, w) > 0) > 0, h[v] > h[w]
+// Assumptions: e_f[v] > 0, c_f(v, w) > 0, h[v] > h[w]
 *Push*(f, h, v, w)
 {
     delta_f = min(e_f[v], c_f(v, w))
