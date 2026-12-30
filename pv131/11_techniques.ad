@@ -9,7 +9,7 @@ Předpokládejme BÚNO, že intenzita spadá do intervalu stem:[\[0, 1\]], pak p
 
 [stem]
 ++++
-R = \frac{\sum_i A[i] * B[i]}{\text{pixelCount}}
+R = 1 - \frac{\sum_i |A[i] - B[i]|}{\text{pixelCount}}
 ++++
 
 [.question]
