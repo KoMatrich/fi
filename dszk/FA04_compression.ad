@@ -381,7 +381,7 @@ How does HEVC decide how deep is the quadtree inside a CTU?::
 
 == References
 * https://benchpartner.com/q/explain-about-lossy-predictive-coding
-* https://www.cmlab.csie.ntu.edu.tw/cml/dsp/training/coding/jpeg/jpeg/encoder.htm
+* https://web.archive.org/web/20250108213528/https://www.cmlab.csie.ntu.edu.tw/cml/dsp/training/coding/jpeg/jpeg/encoder.htm
 * HandyAndy Tech Tips, link:https://www.youtube.com/watch?v=Fawcboio6g4[H.265 (HEVC) vs H.264 (AVC) Compression: Explained!], 2016
 * Christian Feldmann, link:https://www.youtube.com/watch?v=LDeL7-49qm4[Video Coding Basics - How is this so efficient?], 2022
 * https://www.retrosix.wiki/yuv-vs-ycbcr-vs-rgb-color-space
