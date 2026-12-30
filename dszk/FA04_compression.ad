@@ -56,15 +56,15 @@ Form of entropy coding. A prefix code assigning shorter codes to frequent values
 +
 --
 1. Order the source symbols based on their probability of appearance.
-2. Reduce/merge the two lowest probable symbols into a new single symbol.
-3. Repeat tyhe reductions until it is no longer possible.
+2. Reduce/merge the two least probable symbols into a new single symbol.
+3. Repeat the reductions until it is no longer possible.
 4. Get the coding tree.
 5. Mark the tree nodes with binary code (left -> 0, right -> 1).
 6. Use the path to each source symbol (leaves) to encode their new code.
 --
 
 Context-Adaptive Binary Arithmetic Coding (CABAC)::
-* Form of entopy coding used in AVC and HEVC.
+* Form of entropy coding used in AVC and HEVC.
 * Uses multiple probability models and switches between them based on context.
 
 Lossless predictive encoding::
@@ -112,19 +112,19 @@ Run length encoding (RLE)::
 * Lossless.
 * Stores repeated _runs_ of data as a single occurrence along with the number of occurrences.
 * `green green green green green` => (`green`, 5)
-* Most useful on data where these runs are common (e.g., palleted icons, pixel art, etc.)
+* Most useful on data where these runs are common (e.g., paletted icons, pixel art, etc.)
 
 
 == Image Compression
 
 CCITT Group 3::
 * _Consultative Committee for International Telephony and Telegraphy_
-* Used for **transmission** fax machines for black-and-white bitmaps.
+* Used for **transmission** by fax machines for black-and-white bitmaps.
 * A combination of Huffman and RLE.
 * Also called _Modified Huffman coding_.
-* Code words for lengths 1-2560 are stored in well-known table. One table for black pixels, another for white pixels.
+* Code words for lengths 1-2560 are stored in a well-known table. One table for black pixels, another for white pixels.
 * Run lengths represented by zero or more _make-up_ code words and one _terminating_ code word.
-** 0-63 pixels runs are encoding using just the one terminating code work.
+** 0-63 pixel runs are encoded using just the one terminating code word.
 ** Example: 2561 black pixels (= 2560 + 1) -> `0000_0001_1111|010`
 * Each line ends with EOL `0000_0000_0001`.
 
@@ -177,9 +177,9 @@ JPEG::
 ** One matrix for Y, different for Cb and Cr. Both empirically derived and emphasizing lower frequencies, resulting in many zeroes in lower right corner.
 ** The quantization matrix is multiplied by the stem:[Q]-scale (1-100 %) quality factor.
 7. Use lossless predictive coding on the quantized DC coefficient of each block.
-** Effectivelly store the average color of each block.
+** Effectively store the average color of each block.
 8. Store quantized AC coefficients in a zigzag pattern and use RLE.
-** Since most of the zeroes are in the lower right corner, the zigzag patterns creates long runs of zeroes.
+** Since most of the zeroes are in the lower right corner, the zigzag pattern creates long runs of zeroes.
 9. Use Huffman/arithmetic coding on zero run-lengths and magnitude of AC values.
 --
 
@@ -197,7 +197,7 @@ JPEG 2000 (J2K)::
 **_Algorithm:_**
 +
 --
-1. Cut into tiles of size greater than 128x128 to prevent blocking artifacts but enabling ROI selection.
+1. Cut into tiles of size greater than 128x128 to prevent blocking artifacts but enable ROI selection.
 2. DC level shift for channel of stem:[s] bit depth so that they are centered around 0.
 ** For example, shifts 8-bit images from range [0, 255] to [-128, 127].
 ** This makes some of the later calculations easier.
@@ -205,8 +205,8 @@ JPEG 2000 (J2K)::
 4. Apply DWT with lifting to each tile independently.
 ** Level of detail of DWT is a compression parameter.
 5. Quantize the DWT coefficients for each subband individually (or leave as is in lossless mode).
-6. Divide each DWRT subband intop rectangular blocks, _precincts_.
-7. Divide each precint into non-overlapping rectangles, _code-blocks_.
+6. Divide each DWT subband into rectangular blocks, _precincts_.
+7. Divide each precinct into non-overlapping rectangles, _code-blocks_.
 8. Encode each code-block using arithmetic encoding.
 ** Coefficients in a code-block are separated into bitplanes and read in order from most-significant bit to least-significant bit
 --
@@ -262,7 +262,7 @@ Inter prediction / motion compensation::
 * Typically associated with a _direction_ and an _offset_.
 
 Frame coding order::
-* The order in which frames are encoded is not the same as the order in which they are diplayed (chronological).
+* The order in which frames are encoded is not the same as the order in which they are displayed (chronological).
 * Allows for _bidirectional motion compensation_ -- predicting the frame based on the temporally past and temporally future frames.
 ** Weighted combination of motion vectors from the two frames.
 
@@ -270,7 +270,7 @@ Drift::
 Bad artifacts resulting from encoder and decoder not using the same prediction methods and other implementation details.
 
 Wavefront decoding::
-Decoding as many block as parallel, provided block to the top and left have been processed. The effect looks like a diagonal "wave".
+Decoding as many blocks in parallel as possible, provided the blocks to the top and left have been processed. The effect looks like a diagonal "wave".
 
 MPEG::
 * _Moving Picture Experts Group_
@@ -349,10 +349,10 @@ Why do we convert RGB into YCrCb in JPEG and JPEG2000 standard?::
 Because in YCrCb we can throw away some information about color. This works because human eyes are kinda crap and see color way worse than luminance.
 
 Explain the meaning of luminance/chrominance table.::
-An empiracally derived table used for the quantization of the luminance and chrominance channels, the throwing away of information.
+An empirically derived table used for the quantization of the luminance and chrominance channels, the throwing away of information.
 
 Explain the origin of the phenomenon called blocking artifact.::
-JPEG divides the original picture into blocks of 8x8 pixels which are then ran through DCT. The higher the compression, the more of an approximation we're looking at, the more pronounced are the edges of these blocks.
+JPEG divides the original picture into blocks of 8x8 pixels which are then run through DCT. The higher the compression, the more of an approximation we're looking at, the more pronounced are the edges of these blocks.
 
 How and why do we use predictive coding in JPEG standard?::
 Lossless predictive coding is in JPEG used on the DC value of each block.
@@ -361,14 +361,14 @@ Describe the frame ordering in MPEG scheme.::
 The encoded ordering is different from the chronological ordering, so that bidirectionally predicted frames (B-frames) are stored after the frames they are compared against.
 
 What is a difference between I, P, and B frames?::
-I(ndepent) frame have all of the information; P(redicted) frames contain only the difference compared to the previous frames; B(idirectional) frames contains the difference compared to the previous **and the chronologically next** frame.
+I(ndependent) frames have all of the information; P(redicted) frames contain only the difference compared to the previous frames; B(idirectional) frames contain the difference compared to the previous **and the chronologically next** frame.
 
-How do we loose the information when using JPEG/JPEG2000?::
+How do we lose the information when using JPEG/JPEG2000?::
 * By reducing the bandwidth of the Cb and Cr channels.
 * By using DCT/DWT and quantizing the coefficients.
 
 Why invent newer and newer image/video compression methods?::
-* Resolution and computation capabilities goe up, but network bandwidth is limiting.
+* Resolution and computation capabilities go up, but network bandwidth is limiting.
 * Storage is also costly.
 * Better quality for the same bandwidth.
 
