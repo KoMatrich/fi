@@ -31,7 +31,7 @@ Kromě pozic mohou surová data obsahovat také normály, barvy, apod.
 
 Ze získaných dat se snažíme vytvořit mesh. Ten lze vyrenderovat tradičním způsobem.
 
-Před samotnou rekonstrukcí je často potřeba provézt ještě předzpracování:
+Před samotnou rekonstrukcí je často potřeba provést ještě předzpracování:
 
 * Registration - spojení dat z více pohledů dohromady
 * Filtering - odstranění šumu a outlierů
@@ -73,7 +73,7 @@ image::./img/pgv06_alpha_shapes.png[width=600]
 Aproximace implicitní funkcí::
 Uvažujme implicitní funkci stem:[f(x, y, z)], která je signed-distance funkcí od našeho daného povrchu (na povrchu = 0, uvnitř < 0, venku > 0). Taková funkce popisuje povrch jako nulovou hladinu.
 +
-Pro definici takové funkce by nám teoreticky stačily body našeho pointcloudu, které všechny nadefinujeme na nulovou hodnotu. Tímto způsobem má však naše funkce trivalní řešení, protože bychom mohli zvolit funkci, která pro všechny body vrací 0. Abochom tomu zabránili, přidáme pro každý bod dva nové body (1 uvnitř a jeden venku) posunuté podél normály. Tímto způsobem získáme funkci, která je nulová na povrchu a má správné znaménko uvnitř a venku.
+Pro definici takové funkce by nám teoreticky stačily body našeho pointcloudu, které všechny nadefinujeme na nulovou hodnotu. Tímto způsobem má však naše funkce triviální řešení, protože bychom mohli zvolit funkci, která pro všechny body vrací 0. Abychom tomu zabránili, přidáme pro každý bod dva nové body (1 uvnitř a jeden venku) posunuté podél normály. Tímto způsobem získáme funkci, která je nulová na povrchu a má správné znaménko uvnitř a venku.
 +
 image::./img/pgv06_implicit.png[width=400]
 
@@ -118,12 +118,12 @@ Flying edges::
 Optimalizovaný algoritmus pro marching cubes, který prochází každou hranu pouze jednou.
 
 Surface nets::
-Narozdíl od MC vykresluje vrcholy uvnitř voxelů, čímž odstraňuje problém ostrých hran. Výsledný mesh je tedy mnohem hladší.
+Na rozdíl od MC vykresluje vrcholy uvnitř voxelů, čímž odstraňuje problém ostrých hran. Výsledný mesh je tedy mnohem hladší.
 +
 image::./img/pgv06_surface_nets.png[width=500]
 
 Dual contouring::
-Z voxelů se stanou vrcholy (tedy využíváme dualního grafu). Tyto vrcholy jsou ale posunuty tak, že povrch může obsahovat jak ostré hrany tak zaoblené plochy. <<dual-contouring>>
+Z voxelů se stanou vrcholy (tedy využíváme duálního grafu). Tyto vrcholy jsou ale posunuty tak, že povrch může obsahovat jak ostré hrany tak zaoblené plochy. <<dual-contouring>>
 +
 image::./img/pgv06_dual_contouring.png[width=500]
 
@@ -137,7 +137,7 @@ V realitě tohle chování paprsku popisujeme integrály. V počítačové grafi
 .The Process of Volume Rendering <<gpugems>>
 image::./img/vph01_direct_volume_rendering.jpg[width=500rem]
 
-Emmission-absorption model::
+Emission-absorption model::
 Paprsek vstupuje do objemu, kde je absorbován a emitován. Výsledná barva je pak výsledkem akumulace těchto vlastností. V notaci používáme: <<pa213>>
 +
 --
@@ -190,9 +190,9 @@ kde:
 image::./img/vph01_emission_absorption_model.png[width=500]
 
 Back-to-front::
-Přístup k počítání stem:[I], kdy paprsky vyhodnocujeme od hranice objemu *dále* od kamery směrem *ke kaměře*.
+Přístup k počítání stem:[I], kdy paprsky vyhodnocujeme od hranice objemu *dále* od kamery směrem *ke kameře*.
 +
-Výhoda je, že nemusíme udržovat proměnnou pro průhlednost. Nevyhoda je, že musíme vyhodnotit všechny voxely v cestě paprsku, protože "přepisují" výsledek.
+Výhoda je, že nemusíme udržovat proměnnou pro průhlednost. Nevýhoda je, že musíme vyhodnotit všechny voxely v cestě paprsku, protože "přepisují" výsledek.
 
 Front-to-back::
 Přístup k počítání stem:[I], kdy paprsky vyhodnocujeme od hranice objemu *blíže* ke kameře směrem *od kamery*.

@@ -46,7 +46,7 @@ Složitost vytvoření Octree/Quadtree je stem:[O(n \log n)]. Složitost vyhled�
 
 === k-D stromy
 
-(Převzato z PGV04 <<pgv04>>) k-D strom střídavě dělí prostor (2D nebo 3D) na dvě poloviny podle střídajících se os. Ve uzlech jsou uloženy (typicky) dělící čáry a v listech samotné body.
+(Převzato z PGV04 <<pgv04>>) k-D strom střídavě dělí prostor (2D nebo 3D) na dvě poloviny podle střídajících se os. V uzlech jsou uloženy (typicky) dělící čáry a v listech samotné body.
 
 image::./img/pgv04_kd_build.png[width=600]
 
@@ -70,7 +70,7 @@ Roviny jsou v BSP stromě vybírány tak, aby co nejvíce balancovaly počet obj
 
 image::./img/pgv05_bsp.png[width=600]
 
-Jedno z využití BSP stromů je pro vykreslování objektů ve scéně správném pořadí. Vždy zkontrolujeme úhel dělící roviny vůči kameře a pak s jistotou víme, který podstrom je celý před kterým.
+Jedno z využití BSP stromů je pro vykreslování objektů ve scéně ve správném pořadí. Vždy zkontrolujeme úhel dělící roviny vůči kameře a pak s jistotou víme, který podstrom je celý před kterým.
 
 Co se týče složitosti, v nejhorším případě může mít jejich konstrukce složitost až stem:[O(n^3)]. Při konstrukci je možné, že dojde k rozdělení jednoho objektu na mnoho menších, což může způsobit kubický nárůst počtu objektů (opět až stem:[O(n^3)]).
 
@@ -79,7 +79,7 @@ Co se týče složitosti, v nejhorším případě může mít jejich konstrukce
 _Object-centric:_ Každý objekt je aproximován jednodušším objektem (koulí, kvádrem, ...) s jednodušším výpočtem kolizí. Tyto aproximace jsou dále hierarchicky uspořádány. Tento přístup je vhodný pro dynamické scény, kde se objekty pohybují a mění svou pozici.
 
 * Koule, AABB: rychlý test + horší aproximace → ideální pro rapid prototyping
-* k-dop, OBB OBB, konvexní obal: pomalejší test + lepší aproximace → používané v praxi
+* k-dop, OBB, konvexní obal: pomalejší test + lepší aproximace → používané v praxi
 
 image::./img/pgv05_b_volumes.png[width=600]
 
@@ -106,7 +106,7 @@ image::./img/pgv05_sphere.png[width=400]
 
 - Konvexní mnohostěn, který je definován jako průnik pevně otočených poloprostorů.
 - k znamená maximální počet hran mnohoúhelníka / stěn mnohostěnu (= počet různě otočených poloprostorů / polorovin).
-- Ve 2D 8-dop znamená 8 hran oročených +/- {45, 90, 135, 180} stupňů.
+- Ve 2D 8-dop znamená 8 hran otočených +/- {45, 90, 135, 180} stupňů.
 
 image::./img/pgv05_kdop.png[width=600]
 
