@@ -28,7 +28,7 @@ Terminály značíme malými písmeny, neterminály velkými. Pravidla zapisujem
 Definovaná požadavky na tvar pravidel gramatik.
 
 Typ 0 (frázové jazyky)::
-Žádná omezení na pravidla. Pro každý jazyk typu 0 lze sestrojit Turingův stroj, který jej rozhoduje.
+Žádná omezení na pravidla. Pro každý jazyk typu 0 lze sestrojit Turingův stroj, který jej akceptuje.
 
 Typ 1 (kontextové jazyky)::
 Pravidla mohou levý i pravý kontext (stem:[\alpha] a stem:[\beta]): stem:[\alpha A \beta \to \alpha \gamma \beta], který zachovávají. stem:[|\gamma| \ge 1].
@@ -118,7 +118,7 @@ Převod na regulární výraz::
 2. Odstraň zbytečné (nedosažitelné) uzly.
 3. Uplať následující nahrazení:
 ** stem:[\color{green} p \xrightarrow{F} q \xrightarrow{G} r] za stem:[\color{red} p \xrightarrow{F . G} r].
-** stem:[\color{green} p \xrightarrow{F} \overset{\curvearrowright^E}{q} \xrightarrow{G} r] za stem:[\color{red} \xrightarrow{F} p \xrightarrow{F . E^* . G} r].
+** stem:[\color{green} p \xrightarrow{F} \overset{\curvearrowright^E}{q} \xrightarrow{G} r] za stem:[\color{red} p \xrightarrow{F . E^* . G} r].
 ** stem:[\color{green} p \xrightarrow{F} q] a stem:[\color{green} p \xrightarrow{G} q] za stem:[\color{red} p \xrightarrow{F + G} q].
 4. Opakuj 3, dokud nemáš jen počáteční a koncový stav.
 
@@ -146,7 +146,7 @@ Převod na deterministický automat::
 DFA může být ve výsledku až exponenciálně větší.
 
 Převod na gramatiku::
-* Pro každý přechod stem:[A \xrightarrow{a} B], kde stem:[B] *není* koncový stav, přidej pravidlo stem:[A \to aB].
+* Pro každý přechod stem:[A \xrightarrow{a} B] přidej pravidlo stem:[A \to aB].
 * Pro každý přechod stem:[A \xrightarrow{a} B], kde stem:[B] *je* koncový stav, přidej pravidlo stem:[A \to a].
 * Pokud počáteční stav stem:[S] je zároveň koncový, přidej stem:[S \to \varepsilon].
 
@@ -162,9 +162,9 @@ NOTE: To, co je symbol regexu, je podtržené.
 
 Každý regex stem:[E] nad abecedou stem:[\Sigma] popisuje jazyk stem:[L(E)] nad stejnou abecedou:
 
-* stem:[L(\underline\varepsilon) = {\varepsilon}]
+* stem:[L(\underline\varepsilon) = \{\varepsilon\}]
 * stem:[L(\underline\emptyset) = \emptyset]
-* stem:[L(\underline{a}) = {a}] pro každé stem:[a \in \Sigma]
+* stem:[L(\underline{a}) = \{a\}] pro každé stem:[a \in \Sigma]
 * stem:[L(E \underline{.} F) = L(E).L(F)], kde stem:[E] a stem:[F] jsou regexy
 * stem:[L(E \underline{+} F) = L(E) \cup L(F)], kde stem:[E] a stem:[F] jsou regexy
 * stem:[L(E \underline{^*}) = L(E)^*], kde stem:[E] je regex
