@@ -238,7 +238,7 @@ Shader, který není součástí vykreslovácí pipeline, neboť neslouží k vy
 
 == Shadow mapy
 
-IMPORTANT: Renderování stínů se věnuje také otázka link:../pokrocila-pocitacova-grafika/[Pokročilá počítačová grafika].
+IMPORTANT: Renderování stínů se věnuje také otázka link:../real_time_rendering/[Vykreslování v reálném čase].
 
 --
 1. Vytvoř shadow mapu -- vyrenderuj scénu z pohledu světla a ulož hloubku do Z-bufferu.
@@ -334,7 +334,7 @@ Nevýhody:
 
 Ambient occlusion approximuje, jak moc je objekt vystaven ambientním světlu. Jinými slovy jak moc by měl být objekt v daném místě tmavý kvůli okolním objektům. Pokud používáme ray-tracing máme ambient occlusion "zadarmo", jelikož paprsky narazí na okolní objekty. Pokud nemáme ray tracing, můžeme použít nějakou fintu.
 
-.link:https://www.nvidia.com/en-gb/geforce/technologies/hbao-plus/technology/[NVidia HBAO+]
+.link:https://web.archive.org/web/20211116202320/https://www.nvidia.com/en-gb/geforce/technologies/hbao-plus/technology/[NVidia HBAO+]
 image::./img/vph07_ambient_occlusion.jpg[width=500rem]
 
 Screen-Space Ambient Occlusion (SSAO)::

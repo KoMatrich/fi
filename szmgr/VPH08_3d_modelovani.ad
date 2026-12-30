@@ -112,7 +112,7 @@ Postup, kdy se mnohoúhelníková síť opakovaně zjemňuje a vyhlazuje podle d
 U quad topologie je typický Catmull-Clark subdivision, který po dělení zachovává pravidelnou čtyřúhelníkovou strukturu lépe než trojúhelníkové sítě. Dělení povrchu se hodí pro organické tvary, ale může ztrácet ostré hrany; ty se kontrolují podpůrnými edge loopy, crease vahami nebo bevely.
 
 Box modeling::
-Proces, kdy začneme od link:https://www.youtube.com/watch?v=SDeVyxtdSUk[default cube], subdividneme ji a pokračujeme odtamtaď. <<vv036-2023>>
+Proces, kdy začneme od default cube, subdividneme ji a pokračujeme odtamtaď. <<vv036-2023>>
 
 Point to point modeling::
 Začneme od jediného bodu / polygonu. Tahle metoda je užitečná, když očekáváme, že retopologie modelu bude náročná, jelikož nám dává větší kontrolu nad meshflow. <<vv036-2023>>
@@ -122,7 +122,7 @@ Začneme od jediného bodu / polygonu. Tahle metoda je užitečná, když oček�
 
 Typický 3D model se skládá nejen z meshe, ale i z materiálů, které jsou v herních enginech typicky reprezentovány texturami (mapami).
 
-NOTE: Typy map souvisí s _physically based rendering_ (PBR), kterému se částečně věnuje otázka link:../pokrocila-pocitacova-grafika/[Pokročilá počítačová grafika].
+NOTE: Typy map souvisí s _physically based rendering_ (PBR), kterému se částečně věnuje otázka link:../graficke-principy-ve-vyvoji-her/[Grafické principy ve vývoji her].
 
 Grafický materiál::
 Popisuje, jak povrch interaguje se světlem. V real-time grafice materiál obvykle není jeden obrázek, ale sada parametrů a textur, které shader používá při výpočtu osvětlení.
