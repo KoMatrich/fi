@@ -13,7 +13,7 @@ _PA166_
 include::./PGV_zpracovani_obrazu_intro.ad[]
 
 == Variační filtrování
-Variační filtrování neřeší lokálně jednotlivé pixely, ale snaží se minimalizovat enetgii celého obrázku.
+Variační filtrování neřeší lokálně jednotlivé pixely, ale snaží se minimalizovat energii celého obrázku.
 
 Typickým předpisem takovéhle funkce je
 
@@ -108,14 +108,14 @@ E(p) = \int_0^1 E_{int}(p(s)) + E_{ext}(p(s)) ds
 ++++
 
 Kde stem:[E_{int}] je *vnitřní energie*, kde stem:[\alpha] a stem:[\beta] jsou váhy pro délku (stem:[\alpha]) a křivost (stem:[\beta]) křivky:
-+
+
 [stem]
 ++++
 E_{int}(p(s)) = \alpha(s) \lvert p'(s) \rvert^2 + \beta(s) \lvert p''(s) \rvert^2
 ++++
 
 A stem:[E_{ext}] je *vnější energie*, kde stem:[P] je potenciální funkce:
-+
+
 [stem]
 ++++
 E_{ext}(p(s)) = P(p(s))
@@ -131,14 +131,14 @@ Potenciál určuje vztah křivky k obrázku. Může být definován různými zp
 - *Linie po rozmazání* - stem:[P(x, y) = -G_{\sigma}(x, y) * f(x, y)]
 --
 
-Minimalizaci funkcionálu chceme opět udělat Euler-Lagraneovou rovnicí, tedy:
+Minimalizaci funkcionálu chceme opět udělat Euler-Lagrangeovou rovnicí, tedy:
 
 [stem]
 ++++
-\alpha p''(s) + \beta p'''(s) - \nabla P = 0 \text{, kde } p(0), p'(0), p(1), p'(1) \text{ jsou zadané}.
+2 \alpha p''(s) - 2 \beta p''''(s) - \nabla P = 0 \text{, kde } p(0), p'(0), p(1), p'(1) \text{ jsou zadané}.
 ++++
 
-Na derivace můžeme použít finite differences a přepíšeme výsledek do matice stem:[AX = F_{ext}]. Blbý ale je, že F_{ext} závisí na p a p závisí na F_{ext}. Proto se to řeší iterativně stem:[\frac{\partial p}{\partial t} = F_{int}(p) + F_{ext}(p)\\p(s, 0) = p_0(s)]
+Na derivace můžeme použít finite differences a přepíšeme výsledek do matice stem:[AX = F_{ext}]. Blbý ale je, že stem:[F_{ext}] závisí na stem:[p] a stem:[p] závisí na stem:[F_{ext}]. Proto se to řeší iterativně stem:[\frac{\partial p}{\partial t} = F_{int}(p) + F_{ext}(p)\\p(s, 0) = p_0(s)]
 
 Problémy::
 - Reparametrizace
@@ -162,13 +162,13 @@ image::./img/pgv09_fixing_active.png[width=400]
     * K externím silám přidáme tzv. balonovou sílu ve směru normály křivky
 +
 stem:[$F_{ext} = k_1 n(s) - k \frac{\nabla P}{|\nabla P|}$]
-    * Parametr $k_1$ ovlivňuje, jestli se křivka “nafukuje”, nebo “vyfukuje”, můžeme měnit během iterování
+    * Parametr stem:[k_1] ovlivňuje, jestli se křivka “nafukuje”, nebo “vyfukuje”, můžeme měnit během iterování
 - GVF Snakes
-    - Kontury mají problém opsat “tvar rohlíku” a nic je nenutí dostávat se do úzkých prostor
+    * Kontury mají problém opsat “tvar rohlíku” a nic je nenutí dostávat se do úzkých prostor
 +
 image::./img/pgv09_gvf.png[width=600]
-    - Převedeme externí síly na nové pole sil, kterému říkáme Gradient Vector Flow
-    - Chceme v podstatě přidat síly tam, kde nejsou hrany, aby celý prostor k hranám směřoval
+    * Převedeme externí síly na nové pole sil, kterému říkáme Gradient Vector Flow
+    * Chceme v podstatě přidat síly tam, kde nejsou hrany, aby celý prostor k hranám směřoval
 +
 image::./img/pgv09_gvf2.png[width=600]
 
@@ -176,7 +176,7 @@ image::./img/pgv09_gvf2.png[width=600]
 
 Hloupé na hadech (to, co jsem popisoval doteď) je, že závisí na parametrizaci (rozložení bodů na křivce). GAC naopak na parametrizaci nezávisí.
 
-Pro křivku minimalizujeme funkcionál (_Chceme co nejmenší délku křivky && co nejnižší celkový gradient_): +
+Pro křivku minimalizujeme funkcionál (_Chceme co nejmenší délku křivky && co nejvyšší gradient pod křivkou_): +
 [stem]
 ++++
 E_{GAC}(C) = \int_0^1 g(\underbrace{\lvert \nabla G_{\sigma} * I(C(q)) \rvert}_{\text{Vyhlazený obrázek}})   \underbrace{\lvert C'(q) \rvert}_{\text{Délka křivky}}   dq
@@ -199,10 +199,10 @@ E_{CV}(\underbrace{C}_{\text{Křivka}}, \underbrace{c_1}_{\substack{\text{Odhad}
 
 - **Regularity term** - délka dělící křivky
 - **Data term (2x)** - rozdíl částí (fg,bg; stem:[\Omega_1, \Omega_2]) od konstantního odhadu stem:[c_1, c_2]
-- Parametry stem:[\mu, \lambda_1, \lambda_2] určují vyhlazení, variabilitu pozadí a popředí respectively
+- Parametry stem:[\mu, \lambda_1, \lambda_2] určují vyhlazení, variabilitu popředí a pozadí respectively
 - Pro danou křivku C jsou optimální stem:[c_1, c_2] s průměrnou hodnotou
 
-Abychom se zbavili integrálů přes část oblasti, můžeme použít Harveside funkci, která vrací 0 pro nulu a 1 jinak. Tím dostaneme:
+Abychom se zbavili integrálů přes část oblasti, můžeme použít Heavisideovu funkci, která vrací 0 pro záporné hodnoty a 1 jinak. Tím dostaneme:
 
 [stem]
 ++++
@@ -230,7 +230,7 @@ Normálně, když počítáme délku mezi dvěma body, počítáme ji, jako stem
 - *Anizotropní vzdálenost* - stem:[M = g(\lvert \nabla I(\cdot) \rvert) \cdot E + (1 - g(\lvert \nabla I(\cdot) \rvert)) \cdot u \cdot u^T] (kde stem:[u = \frac{\nabla I}{\lvert \nabla I \rvert}] jednotkový vektor ve směru gradientu a stem:[E] je identita)
 --
 
-Pro aproximaxi vah hran v našem grafu můžeme použít Riemannovu metriku:
+Pro aproximaci vah hran v našem grafu můžeme použít Riemannovu metriku:
 
 [stem]
 ++++
@@ -238,13 +238,13 @@ w_k^R = w_k^{\epsilon} \cdot \frac{\text{det} M}{(u_k^T \cdot M \cdot u_k)^{p}}
 ++++
 
 === Geodetická segmentace
-Můžeme rozdělit obrázek na dvě části pomocí minimálního řezu na dvě části podle geodetické vzdálenosti.
+Můžeme rozdělit obrázek na dvě části pomocí minimálního řezu podle geodetické vzdálenosti.
 
-- *t-linky (hrany do _s_ nebo do _t_)* - nastavíme váhy na 0 vyjma pixelů s omezením (víme, že jsou popředí, nebo pozadí), které nastavíme na nekonečno (nebo velkou konstantu), čímž zabráníme výběr do minimálního řezu
+- *t-linky (hrany do _s_ nebo do _t_)* - nastavíme váhy na 0 vyjma pixelů s omezením (víme, že jsou popředí, nebo pozadí), které nastavíme na nekonečno (nebo velkou konstantu), čímž zabráníme výběru do minimálního řezu
 - *n-linky (mezi sousedními pixely)* - podle Riemannovy metriky
 
 === Chan-Vese pomocí minimálního řezu
-Můžeme rozdělit obrázek na dvě části, přičemž o některých pixelech víme, jestli patří do popředí, nebo do pozadí. Podobně, jako u Chan-Vese křivkami máme odhad stem:[c_1, c_2] pro popředí a pozadí. Nastavme tedy váhy:
+Můžeme rozdělit obrázek na dvě části, přičemž o některých pixelech víme, jestli patří do popředí, nebo do pozadí. Podobně, jako u Chan-Vese křivek máme odhad stem:[c_1, c_2] pro popředí a pozadí. Nastavme tedy váhy:
 
 - *t-linky* - stem:[w_{si} = \lambda_2(f(i) - c_2)^2 \text{, } w_{it} = \lambda_1(f(i) - c_1)^2]
 - *n-linky* - podle Riemannovy metriky
@@ -256,6 +256,7 @@ Bohužel stem:[w_{si}, w_{it}] jsou závislé na stem:[c_1, c_2]. Typicky řeš�
 Pro sekvenci obrázků stem:[f(x,y,t)] chceme získat vektor posunutí stem:[(u(x,y,t),v(x,y,t))^T] každého místa obrázku.
 
 Máme **2 předpoklady**, které platí pro všechny metody:
+
 - Zachování jasu (mezi snímky se nám nemění jas obrázku) = **BCA** - stem:[f(x+u, y+v, t+1)=f(x,y,t)] (posunutý pixel se rovná neposunutému)
 - Malé změny (objekty se posouvají jen o několik málo (třeba 5) pixelů) - Abychom mohli provést linearizaci Taylorovým rozvojem
 
@@ -277,7 +278,7 @@ image:./img/pgv09_nonuniqueness.svg[width=500]
 Taky protože stem:[f_x u+f_y v + f_t = 0  \sim  \nabla f \cdot (u,v) + f_t = 0] , tedy máme projekci reálného směru na gradient +
 -> Nonuniqueness = Můžeme libovolně přidat část toku kolmou na gradient, aniž bychom změnili výsledek
 
-=== Lukas a Kanade (Lokální metoda)
+=== Lucas a Kanade (Lokální metoda)
 Přidává 3. předpoklad:
 
 - Zachování jasu
@@ -348,7 +349,7 @@ Nevýhody
 
 === Horn-Schunck (Globální metoda)
 
-Pouze dva přepoklady:
+Pouze dva předpoklady:
 
 - Zachování jasu - stem:[f_x u+f_y v + f_t = 0]
 - Malé změny (Gradient vektorového pole je malý) - stem:[\int_{\Omega} ( \lvert \nabla u \rvert^2 + \lvert \nabla v \rvert^2) dx dy] je malé
