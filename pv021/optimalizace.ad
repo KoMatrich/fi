@@ -24,7 +24,7 @@ Při SGD vyvstává řada praktických otázek:
 == Problémy s trénováním
 
 * Mnoho lokálních maxim a minim u malých sítí.
-* Weight space symmetry -- prohození dvou vah nezmění síť, takže se blbě identifikuje, která váha, co dělá.
+* Weight space symmetry -- prohození dvou hidden neuronů ve vrstvě (i s jejich vahami) nezmění funkci sítě, takže se blbě identifikuje, která váha, co dělá.
 ** _(Pozn.: Vůbec nevím.)_
 * Ploché regiony (malý gradient, pomalé učení).
 * Sedlové body (kterým směrem mám jít?).
@@ -75,7 +75,7 @@ Hlavní parametr ovlivnující trénování NN. Pokud nevíš, jakou hodnotou za
 
 --
 * podívej se, co funguje jinde, nebo
-* začni něčím blízko 0, třeba 0.001, a postupně mocni dvěma, nebo
+* začni něčím blízko 0, třeba 0.001, a postupně násob dvěma, nebo
 * můžeš navíc sledovat křivky učení pomocí cross-validation, nebo
 * použít některou z metod _adaptive learning rate_.
 --
@@ -212,7 +212,7 @@ ELU -- "Smoothed" ReLU::
 \end{cases}
 ++++
 +
-Pro negativní vnitřní potenciál konverguje k parametru stem:[\alpha]
+Pro negativní vnitřní potenciál konverguje k stem:[-\alpha]
 
 Scaled ELU (SELU)::
 +
@@ -233,7 +233,7 @@ Používá se v output vrstvě při multi-class klasifikaci společně s cross-e
 ++++
 \begin{aligned}
 
-y_j &= \sigma_j(\xi_j) = \frac{e^{\xi_j}}{\sum_{i \in Y}{e^\xi_i}} \\
+y_j &= \sigma_j(\xi_j) = \frac{e^{\xi_j}}{\sum_{i \in Y}{e^{\xi_i}}} \\
 E(\vec{w}) &= - \frac{1}{p} \sum_{k=1}^p \sum_{j \in Y} d_{kj} \ln(y_j)
 
 \end{aligned}
@@ -278,7 +278,7 @@ y_j &= \sigma(\xi) \approx \xi \\
 \end{aligned}
 ++++
 
-kde stem:[n] je počet neuronů o vrstvu níže. Jelikož váhy taháme z normálního rozdělení z intervalu stem:[\lbrack -w, w \rbrack], kde odchylka je stem:[\frac{w^2}{3}] platí:
+kde stem:[n] je počet neuronů o vrstvu níže. Jelikož váhy taháme z rovnoměrného rozdělení na intervalu stem:[\lbrack -w, w \rbrack], kde rozptyl je stem:[\frac{w^2}{3}] platí:
 
 [stem]
 ++++
@@ -291,16 +291,16 @@ w &= \sqrt{\frac{3}{n}} \\
 ++++
 
 Glorot & Bengio pro tanh::
-Za stem:[w] zvol stem:[-\sqrt{\frac{6}{m + n}}], kde stem:[n] je počet neuronů o vrstvů níže a stem:[m] je počet neuronů v aktuální vrstvě.
+Za stem:[w] zvol stem:[\sqrt{\frac{6}{m + n}}], kde stem:[n] je počet neuronů o vrstvů níže a stem:[m] je počet neuronů v aktuální vrstvě.
 
 Glorot & Bengio s normálním rozdělením (2010)::
-Váhu zvol náhodně podle normálního rozdělení, kde stem:[\mu = 0] a stem:[\sigma = \frac{2}{n + m}]. Vhodné pro pro neurony s pass-through, tanh, logistic, nebo softmax aktivační funkcí.
+Váhu zvol náhodně podle normálního rozdělení, kde stem:[\mu = 0] a stem:[\sigma^2 = \frac{2}{n + m}]. Vhodné pro neurony s pass-through, tanh, logistic, nebo softmax aktivační funkcí.
 
 He (2015)::
-stem:[\mu = 0] a stem:[\sigma = \frac{2}{n}]. Vhodné pro ReLu a leaky ReLU.
+stem:[\mu = 0] a stem:[\sigma^2 = \frac{2}{n}]. Vhodné pro ReLu a leaky ReLU.
 
 LeCun (1990)::
-stem:[\mu = 0] a stem:[\sigma = \frac{1}{n}]. Vhodné pro SELU.
+stem:[\mu = 0] a stem:[\sigma^2 = \frac{1}{n}]. Vhodné pro SELU.
 
 [#generalization]
 == Generalizace a regularizace
@@ -317,7 +317,7 @@ kde stem:[g_j] je funkce, která generuje "opravdová" data a stem:[\Theta_{kj}]
 Regularizační metody zlepšují schopnost neuronky generalizovat.
 
 Early stopping::
-Naschvál zastavíme učení dřív, než najde minimum gradientu. Můžeme místo toho rozdělit dataset na
+Naschvál zastavíme učení dřív, než najde minimum error function. Můžeme místo toho rozdělit dataset na
 * training set (třeba 60 %) -- na tom se neuronka učí
 * validation set (třeba 20 %) -- použijeme na zastavení trénování
 * možná i test set (třeba 20 %) -- na porovnání natrénovaných modelů
@@ -343,7 +343,7 @@ Což je ekvivalentní L2 regularizaci -- gradient descentu s konstantním stem:[
 +
 [stem]
 ++++
-\hat{E}(\vec{w}) = E(\vec{w}) + \textcolor{red}{\frac{2 \zeta}{\varepsilon}{\vec{w} \cdot \vec{w}}}
+\hat{E}(\vec{w}) = E(\vec{w}) + \textcolor{red}{\frac{\zeta}{2 \varepsilon}{\vec{w} \cdot \vec{w}}}
 ++++
 +
 NOTE: L2 = squared magnitude stem:[\vec{w}]
