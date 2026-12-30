@@ -64,9 +64,9 @@ Smoothed Particle Hydrodynamic::
 - vector field
 - each fixed point on a grid stores fluid velocity
 - for each point in grid we store:
--- stem:[u_{i,j}] -- fluid velocity
--- stem:[p_{i,j}] -- pressure
--- ...
+* stem:[u_{i,j}] -- fluid velocity
+* stem:[p_{i,j}] -- pressure
+* ...
 --
 
 Incompressible constraint::
@@ -107,10 +107,10 @@ Rendering::
 --
 - fluid is a set of particles
 - each particle stem:[P_i] stores:
--- stem:[m_i] -- mass
--- stem:[p_i] -- position vector
--- stem:[u_i] -- velocity vector
--- stem:[f_i] -- total external force
+* stem:[m_i] -- mass
+* stem:[p_i] -- position vector
+* stem:[u_i] -- velocity vector
+* stem:[f_i] -- total external force
 --
 
 Newton's equations of motion::
@@ -218,15 +218,15 @@ Space filling curves (SFC)::
 - fills a unit square / cube / hypercube / ...
 - iterative construction allows arbitrary resolution
 - Z-order curve / _Morton space filling curve_ / Morton code
--- **maps multidimensional data do one dimension while preserving locality of data points**
+* **maps multidimensional data to one dimension while preserving locality of data points**
 - _Hilbert curve_
--- hranatá
--- sometimes more effective than Morton CFC
+* hranatá
+* sometimes more effective than Morton SFC
 - useful in CG data structures (e.g. quadtrees, octrees, BVHs, texture mapping in GPU memory)
 - _Moore curve_
--- like Hilbert, but loopier
+* like Hilbert, but loopier
 - _Peano curve_
--- probably the oldest one
+* probably the oldest one
 - _Dragon curve_
 - _Gosper curve / island_
 
@@ -441,7 +441,7 @@ Global volume illumination::
 
 == From 2D Sketch to 3D Animated Character via Quadratic Programming
 
-link:monstermash.zone[MonsterMash]
+link:https://monstermash.zone[MonsterMash]
 
 Non-linear programming::
 solving an optimization problem where some of the constraints or the objective function are not linear
