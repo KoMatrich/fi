@@ -80,7 +80,7 @@ Náhodný jev (event) stem:[A]::
 Podmnožina stem:[A \sube \Omega], která nás zajímá. Např. ,,Na šestistěnce padne sudé číslo.''.
 
 Opačný jev stem:[\overline{A}] (nebo stem:[A^C])::
-Jev, který nastane vždy, když stem:[A] nenestane. stem:[\Omega \setminus A]. Např. opačný jev k tomu, že na šestistěnce padne sudé číslo, je ,,Na šestistěnce padne liché číslo.''.
+Jev, který nastane vždy, když stem:[A] nenastane. stem:[\Omega \setminus A]. Např. opačný jev k tomu, že na šestistěnce padne sudé číslo, je ,,Na šestistěnce padne liché číslo.''.
 
 Pravděpodobnost náhodného jevu stem:[A]::
 stem:[P(A) = \frac{|A|}{|\Omega|}].
@@ -100,7 +100,7 @@ Podmínky pravděpodobnosti::
 * Pokud stem:[n \ne m], pak stem:[\omega_n] a stem:[\omega_m] nemohou nastat najednou.
 * Všechny možné výsledky jsou stejně možné.
 
-Pravděpodobností prostor::
+Pravděpodobnostní prostor::
 stem:[(\Omega, A, P)], kde
 +
 * stem:[P] je nezáporná,

@@ -10,7 +10,7 @@ Popisná statistika, střední hodnota, medián, rozptyl, korelace. Odhady stati
 _MB103/MB203_
 ====
 
-== Popisná statika
+== Popisná statistika
 
 Popisuje charakteristiky dané množiny dat.
 
@@ -34,11 +34,11 @@ Porovnává hodnoty.
 * nominální -- mezi hodnotami není žádný vztah (např. politické strany).
 * ordinální měřítko -- mezi hodnotami není žádný vztah, ale lze je uspořádat (např. A, B, C, D).
 * intervalové měřítko -- porovnání velikostí, ale ne absolutní hodnota (např. teplota, kde poloha nuly není relevantní).
-* poměrové měřítko -- pevně stanované měřítko i nula (např. délka v cm).
+* poměrové měřítko -- pevně stanovené měřítko i nula (např. délka v cm).
 
 === Míry polohy
 
-Hodnoty kolem, kterých se výsledky měření zhromažďují. Mají smysl u znaků s poměrovým nebo intervalovým měřítkem.
+Hodnoty, kolem kterých se výsledky měření shromažďují. Mají smysl u znaků s poměrovým nebo intervalovým měřítkem.
 
 Střední hodnota (mean / expected value) E(X)::
 Aritmetický průměr souboru hodnot stem:[x_i \in X] vážený jejich pravděpodobností stem:[P(x_i)] (resp. stem:[f(x_i)]) je
@@ -149,7 +149,7 @@ Dejme tomu, že u šestistěnky jsou jednotlivé stěny kostky prvky stem:[\Omeg
 === Distribuční funkce
 
 [quote]
-Jaké je pravděpodobnost, že to bude nejvýše tahle hodnota?
+Jaká je pravděpodobnost, že to bude nejvýše tahle hodnota?
 
 U diskrétní veličiny stem:[X] je to funkce
 

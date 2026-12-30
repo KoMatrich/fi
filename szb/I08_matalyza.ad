@@ -12,7 +12,7 @@ _MB102/MB202, MB103/MB203_
 
 == Reálné funkce
 
-Funkce stem:[f : \mathbb{R} \to \mathbb{R}] je reálná. Každému stem:[x \in D_f] z definičního oboru přidelí nanejvýš jedno stem:[y \in H_f] z oboru hodnot.
+Funkce stem:[f : \mathbb{R} \to \mathbb{R}] je reálná. Každému stem:[x \in D_f] z definičního oboru přidělí nanejvýš jedno stem:[y \in H_f] z oboru hodnot.
 
 Prostá (injektivní) funkce::
 Pro každý prvek oboru hodnot existuje nejvýše jeden prvek definičního oboru, který se na něj zobrazí.
@@ -40,7 +40,7 @@ stem:[x < y \implies f(x) > f(y)]
 Neklesající funkce::
 stem:[x < y \implies f(x) \le f(y)]
 
-Neroustoucí funkce::
+Nerostoucí funkce::
 stem:[x < y \implies f(x) \ge f(y)]
 
 Konstantní funkce::
@@ -196,7 +196,7 @@ Příklady:
 Rovnice kontinuity::
 Vyjadřuje zákon zachování nějaké veličiny.
 
-Rovnice difůze::
+Rovnice difúze::
 Popisuje pohyb částic rozpouštějících se např. ve vodě.
 
 Telegrafní rovnice::
