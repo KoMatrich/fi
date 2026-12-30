@@ -65,7 +65,7 @@ Pokud je něco na hraně (v portálu), musíme řešit specificky. Je možné ro
 
 === Occlusion Culling
 
-Chceme ořezat objekty, které jsou z pohledu kamery určitě celé zakryté ostatními objekty (dohromady = _cumulative oclusion_). Potřebujeme nějakou strukturu, která si bude ukládat kumulativní okluzi: _CumulativeOclusionRep_ -> Typicky Z-buffer.
+Chceme ořezat objekty, které jsou z pohledu kamery určitě celé zakryté ostatními objekty (dohromady = _cumulative occlusion_). Potřebujeme nějakou strukturu, která si bude ukládat kumulativní okluzi: _CumulativeOcclusionRep_ -> Typicky Z-buffer.
 
 Můžeme využívat tzv. Hardware Occlusion Query - tedy toho, že nám GPU řekne, kolik pixelů z daného objektu vyrenderovalo. Pokud je toto číslo pod hranicí viditelnosti víme, že daný objekt nemusíme renderovat. V takovém případě můžeme místo tohoto objektu renderovat pouze jeho bbox (lacinější) a u toho detekovat, když je zase vidět.
 
@@ -99,7 +99,7 @@ Podle vzdálenosti::
 Čím dále, tím nižší LOD. Můžeme přidat dead-zones, kde se LOD nemůže měnit -- zabráníme tak častým změnám na určitém místě.
 
 Podle projekční plochy::
-Promítneme objekt, nebo (častěji) nějaký obalující objem (AABB, kouli, ...) na obravovku a zjistíme plochu (nebo třeba průměr koule).
+Promítneme objekt, nebo (častěji) nějaký obalující objem (AABB, kouli, ...) na obrazovku a zjistíme plochu (nebo třeba průměr koule).
 
 Další metody výběru::
 Podle důležitosti, pohyb, focus, ...
@@ -129,7 +129,7 @@ image::./img/pgv08_geomorph.png[width=600]
 Terén může být reprezentován
 
 - *dlaždicemi (2D, 3D)* -- pro pravidelnou mřížku určují co se nachází na jednotlivých polích
-- *síťí (mesh)* -- 3D model složený typicky z trojúhelníků
+- *sítí (mesh)* -- 3D model složený typicky z trojúhelníků
 - *výškovou mapou (heightmap)* -- 2D obraz, kde barva určuje výšku terénu; nepodporuje převisy, jeskyně, ...
 - *digitálními vrstevnicemi (digital contours)* -- kontrolní body splajn, za runtime snadno vytvoříme triangle strips
 - *voxely* -- 3D krychle (typicky), které určují, co se nachází na daném místě
@@ -144,7 +144,7 @@ Pro každou dlaždici máme několik textur, které se na ní mohou vyskytovat. 
 Pro čtvercové dlaždice existuje jen 32 možných kombinací, takže můžeme tyto textury předpřipravit.
 
 3D::
-I ve 3D hrách se často používají dlaždice, kde často bývají vlastně 2D, jen je vykreslujeme ve 3 dimenzích. Tam typicky bereme připravené modely a umístíme je na dané místo.
+I ve 3D hrách se často používají dlaždice, které často bývají vlastně 2D, jen je vykreslujeme ve 3 dimenzích. Tam typicky bereme připravené modely a umístíme je na dané místo.
 
 === Mesh
 Mesh už je množina trojúhelníků, které prostě vykreslíme na GPU.
@@ -244,7 +244,7 @@ Počítá stíny ve 3D. Shadow volume explicitně popisuje objem prostoru ve st�
 +
 image::./img/vph01_shadow_volumes.png[width=500rem]
 +
-Prakticky se používá Stencil Buffer Algorithm, kdy renderujeme pro každý objekt nejprve front faces a pak back faces. Tenhle přístup je problematický, pokud je kamera ve stínu, ale řešitelný pokud obrátíme pořádí objektů -- jdeme od nekonečna ke kameře (Z-fail, Carmack's reverse).
+Prakticky se používá Stencil Buffer Algorithm, kdy renderujeme pro každý objekt nejprve front faces a pak back faces. Tenhle přístup je problematický, pokud je kamera ve stínu, ale řešitelný pokud obrátíme pořadí objektů -- jdeme od nekonečna ke kameře (Z-fail, Carmack's reverse).
 
 Soft shadows::
 Existuje množství algoritmů. Například shadow mapy s Percentage Closer Filtering (PCF). Jsou ale výpočetně náročnější než hard shadows. 
