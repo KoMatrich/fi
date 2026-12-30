@@ -3,7 +3,7 @@
 [.question]
 Vysvětlete, co je to konvoluční jádro.
 
-Matice, která se postupně posouvá přes obraz a jejíž hodnoty jsou použity jako váhy přiv váženém součtu příslušných hodnot.
+Matice, která se postupně posouvá přes obraz a jejíž hodnoty jsou použity jako váhy při váženém součtu příslušných hodnot.
 
 [.question]
 Odvoďte, jakou časovou složitost má konvoluce obrazu I o velikosti K x L s obecným konvolučním jádrem velikosti M x N.
@@ -20,7 +20,7 @@ Co to znamená, že filtr je LSI? Nepřekládejte, ale vysvětlete význam.
 
 LSI := Linear shift invariant
 
-stem:[O(T_(a,b) (f(x, y)))) = T_(a, b) (O(f(x, y)))]
+stem:[O(T_{a,b} (f(x, y))) = T_{a,b} (O(f(x, y)))]
 
 [.question]
 Formálně zapište vlastnost distributivity diskrétní konvoluce vzhledem ke sčítání. Tuto vlastnost dokažte.
