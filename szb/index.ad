@@ -16,10 +16,10 @@ IB000 Matematické základy informatiky::
 link:https://is.muni.cz/auth/el/fi/podzim2019/IB000/um/UInf-text19.pdf[skripta z podzimu 2019]
 
 MB*0* Matematika::
-link:http://www.math.muni.cz/~naca/ucebnice/e-ucebnice[Matematika drsně a svižně]
+link:https://munispace.muni.cz/library/catalog/book/814[Matematika drsně a svižně]
 
 IB101 Úvod do logiky::
-link:https://www.fi.muni.cz/~popel/lectures/bak_logika/[stránka předmětu]
+link:https://web.archive.org/web/20210414152557/https://www.fi.muni.cz/~popel/lectures/bak_logika/[stránka předmětu]
 
 MA007 Matematická logika::
 link:https://www.fi.muni.cz/usr/kucera/teaching/logic/logika.pdf[slidy],
@@ -39,12 +39,12 @@ link:https://is.muni.cz/auth/el/fi/podzim2019/IB107/um/vycislitelnost-pouze_pro_
 link:https://is.muni.cz/auth/el/fi/podzim2019/IB107/um/slozitost-pouze_pro_studenty_IB107-nezverejnovat_mimo_muni_cz.pdf[skripta na složitost]
 
 IB111 Základy programování::
-link:https://www.fi.muni.cz/IB111/[stránka předmětu],
-link:https://www.fi.muni.cz/IB111/sbirka/[sbírka]
+link:https://web.archive.org/web/20210124094343/https://www.fi.muni.cz/ib111/[stránka předmětu],
+link:https://web.archive.org/web/20210918044621/https://www.fi.muni.cz/IB111/sbirka/[sbírka]
 
 IB015 Neimperativní programování::
 link:https://is.muni.cz/auth/el/fi/podzim2019/IB015/um/seminars/exercises/student.pdf[sbírka],
-link:http://learnyouahaskell.com/chapters[Learn You a Haskell for Great Good!],
+link:https://learnyouahaskell.github.io/chapters.html[Learn You a Haskell for Great Good!],
 link:https://is.muni.cz/auth/el/fi/podzim2019/IB015/um/extra/cheatsheet.pdf[cheatsheet]
 
 PB071 Principy nízkoúrovňového programování::
@@ -60,7 +60,7 @@ link:https://is.muni.cz/auth/edutools/brandejs/compsyslab[laboratoř]
 
 PV004 UNIX::
 link:https://www.fi.muni.cz/usr/brandejs/PV004/brandejs_unix_beamer.pdf[slidy],
-link:https://www.fi.muni.cz/usr/brandejs/PV004/brandejs_unix_print.pdf[slidy pro tisk],
+link:https://web.archive.org/web/20220309025854/http://www.fi.muni.cz/usr/brandejs/PV004/brandejs_unix_print.pdf[slidy pro tisk],
 link:https://is.muni.cz/auth/edutools/brandejs/pv004lab[laboratoř]
 
 PB152 Operační systémy::
