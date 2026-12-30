@@ -71,6 +71,8 @@ Inorder průchod::
 [source,python]
 ----
 def inorder(node):
+    if node is None:
+        return
     inorder(node.left)
     print(node.key)
     inorder(node.right)
@@ -81,6 +83,8 @@ Preorder průchod::
 [source,python]
 ----
 def preorder(node):
+    if node is None:
+        return
     print(node.key)
     preorder(node.left)
     preorder(node.right)
@@ -91,6 +95,8 @@ Postorder průchod::
 [source,python]
 ----
 def postorder(node):
+    if node is None:
+        return
     postorder(node.left)
     postorder(node.right)
     print(node.key)
