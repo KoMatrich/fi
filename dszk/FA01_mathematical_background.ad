@@ -16,7 +16,7 @@ A vector space stem:[V] over a field stem:[\mathbb{K}] is a set with operations 
 | -- | --
 | Distributivity of multiplying a vector by a scalar wrt. to **vector** addition | stem:[x \cdot (a + b) = x \cdot a + x \cdot b]
 | Distributivity of multiplying a vector by a scalar wrt. to **scalar** addition | stem:[(x + y) \cdot a = x \cdot a + y \cdot a]
-| Associativity of multiplication | stem:[(a \cdot b) \cdot c = a \cdot (b \cdot c)]
+| Associativity of multiplication | stem:[(x \cdot y) \cdot a = x \cdot (y \cdot a)]
 | Neutral element wrt. multiplication | stem:[(\exists 1 \in \mathbb{K})(1 \cdot a = a)]
 |===
 
@@ -34,7 +34,7 @@ Geometrically, it's a projection of stem:[u] into stem:[v]. A number that descri
 --
 * Two vectors are _orthogonal_ iff stem:[\langle u, v \rangle = 0].
 * With complex numbers, we have to conjugate stem:[v] (hence the overline).
-* stem:[\langle v, v \rangle = |v|] (length of vector stem:[v]).
+* stem:[\sqrt{\langle v, v \rangle} = |v|] (length of vector stem:[v]).
 * A vector stem:[v] is normalized (or unit) if stem:[|v| = 1].
 --
 
@@ -160,7 +160,7 @@ Kronecker delta::
 ++++
 
 Dirac delta::
-Contiguous equivalent to the Kronecker delta. Also known as the _unit impulse_:
+Continuous equivalent of the Kronecker delta. Also known as the _unit impulse_:
 +
 [stem]
 ++++
@@ -178,7 +178,7 @@ Contiguous equivalent to the Kronecker delta. Also known as the _unit impulse_:
 
 \;\\
 
-\int_{\infty}^{\infty} \delta(x) dx = 1
+\int_{-\infty}^{\infty} \delta(x) dx = 1
 
 \end{aligned}
 ++++
