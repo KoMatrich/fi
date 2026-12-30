@@ -38,7 +38,7 @@ digraph {
 }
 ....
 
-Simple Message Transfer Protocol (SMTP)::
+Simple Mail Transfer Protocol (SMTP)::
 Protokol pro *posílání* pošty. (Nikoliv její přijímání.) Poštu posílá klient na server a servery mezi sebou. Používá port 25. SMTP zpráva má:
 * obálku -- adresu odesílatele, adresu příjemce, ...
 * vlastní zprávu s 
@@ -68,7 +68,7 @@ World Wide Web (WWW) je systém prohlížení propojených dokumentů uloženýc
 
 NOTE: Takže zejména stem:[\text{Web} \ne \text{Internet}].
 
-Hypertext Transport Protocol (HTTP)::
+Hypertext Transfer Protocol (HTTP)::
 Umožňuje přístup k datům na Webu. Klient pošle požadavek na dokument a WWW server vrátí odpověď. Komunikují spolu pomocí TCP na portu 80 (443 v případě HTTPS). Dnes se používá HTTP/2 (a stále HTTP/1.1) a vyvíjí se HTTP/3.
 
 Uniform Resource Locator::
@@ -94,7 +94,7 @@ Sekvence jmenovek popisující cestu ke kořeni oddělených tečkou.
 NOTE: Doménové jméno je třeba `fi.muni.cz.` -- *včetně tečky na konci*.
 
 DNS zóny::
-Domain Name Space je rozdělen do zón. Každou zónu spravuje jeden nebo více serverů. Tyto servery udržují jak záznamy o jménech tak odkazy na DNS servery spravující zóny o úroveň níže.
+Domain Name Space je rozdělen do zón. Každou zónu spravuje jeden nebo více serverů. Tyto servery udržují jak záznamy o jménech, tak odkazy na DNS servery spravující zóny o úroveň níže.
 
 DNS záznamy::
 * _A_ -- adresa
@@ -128,7 +128,7 @@ Rozptyl zpoždění (jitter)::
 Je to zpoždění konstantní nebo ,,skáče''?
 
 Přenosová rychlost (bitrate)::
-Počet úspěšně přenesených bitů za jednoku času (bps).
+Počet úspěšně přenesených bitů za jednotku času (bps).
 
 === Plánování (Scheduling)
 
@@ -154,7 +154,7 @@ Peak rate::
 Maximální počet paketů, které chceme poslat za jednotku času, když jich dočasně posíláme hodně.
 
 Burst size::
-Maximalní počet paketů, které lze poslat najednou.
+Maximální počet paketů, které lze poslat najednou.
 
 Leaky bucket::
 Způsob zajištění požadovaného average rate. Pouští jen daný počet paketů, zbytek si drží ve frontě. Pokud je fronta plná, nové pakety zahazuje.
@@ -167,7 +167,7 @@ Má kyblíček tokenů. Každý odeslaný paket je třeba zaplatit tokenem. Toke
 Snaha předejít naplnění front a zahazování paketů.
 
 Random Early Detection (RED)::
-Pokud je fronta alespoň *takhle* plná, začni zahazovat náhodné pakety. Snad těm, co je posílají dojde, že jich mají posílat méně.
+Pokud je fronta alespoň *takhle* plná, začni zahazovat náhodné pakety. Snad těm, co je posílají, dojde, že jich mají posílat méně.
 
 Weighted Random Early Detection (WRED)::
 Stejně jako RED, ale oblíbených paketů (těch, co mají vysokou prioritu) zahazuje méně.
@@ -187,4 +187,4 @@ Aplikace zapíše paketům prioritu do Type of Service (IPv4) nebo TrafficClass 
 Služby jako Voice over IP, videokonference, obsluhování jaderných reaktorů a útoky s drony jsou *neelastické* -- vyžadují určitou kvalitu sítě, aby mohly fungovat spolehlivě.
 
 Komprese::
-Videa jsou velká, proto je žádoucí je před přenosem zmenšit. Snižuje latenci za cenu zvýšených nároků na dékodování multimédia.
+Videa jsou velká, proto je žádoucí je před přenosem zmenšit. Snižuje latenci za cenu zvýšených nároků na dekódování multimédia.
