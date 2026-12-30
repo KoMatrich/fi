@@ -73,7 +73,7 @@ Absorption and scattering / absorpce a rozptyl::
 Materiály mohou světlo buď absorbovat (v takovém případě jsou alespoň částěčně průhledné) nebo odrážet a rozptylovat (objekty jsou matné). Většina materiálů kombinuje oba efekty. Světlo se může rozpylovat i pod povrchem (subsurface scattering).
 
 Reflection / odraz světla::
-V nejjednodušším případě se úhel odrazu rovná úhlu dopadu. V realitě úhel odrazu však záleží na mnoha faktorech jako je i vlnová délka světla. Toto chování popisují Fresnelovy rovnice. Znamená to, že odraz má barvu. V praxi používáme Schlickovu aproximaci:
+V nejjednodušším případě se úhel odrazu rovná úhlu dopadu. V realitě však množství odraženého světla záleží na mnoha faktorech, jako je úhel dopadu nebo vlnová délka světla. Toto chování popisují Fresnelovy rovnice. Znamená to, že odraz má barvu. V praxi používáme Schlickovu aproximaci:
 +
 [stem]
 ++++
@@ -192,7 +192,7 @@ Udává pravděpodobnost, že světlo dopadající na povrch ze směru stem:[\ve
 Z pohledu teorie pravděpodobnosti / statistiky to ale není distribuční funkce ale spíš hustota pravděpodobnosti.
 --
 
-BRDF je řešena pomocí ray tracingu, radiosity, nebo nějakým hybridním řešením.
+Zobrazovací rovnice, ve které BRDF vystupuje, je řešena pomocí ray tracingu, radiosity, nebo nějakým hybridním řešením.
 
 == Optimizalizace výkonu vykreslování
 
