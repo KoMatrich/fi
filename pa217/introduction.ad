@@ -24,7 +24,7 @@ What ideas are behind AI in the Pac-Man game?::
 * State machine.
 * Různí duchové, různý cíl pronásledování.
 * Náhoda na křižovatkách.
-* Víc důchů dává iluzi složitosti.
+* Víc duchů dává iluzi složitosti.
 
 What kind of AI features were explored in particular games over the years?::
 * 1980: _Pac-Man_ <- `state machine`

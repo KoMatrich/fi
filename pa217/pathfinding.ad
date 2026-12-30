@@ -18,7 +18,7 @@ Obvykle hledání v nějakém grafu.
 
 Define the base terminology related to pathfinding graphs.::
 * _State space_ -- množina stavů.
-* _Initial spate_ -- startovní stav.
+* _Initial state_ -- startovní stav.
 * _Goal state_ -- cílový stav.
 * _Set of actions / successor function_ -- možnosti přechodu mezi stavy.
 * _Action cost_ -- cena přechodu / váha hrany.
@@ -63,7 +63,7 @@ Describe the implementation of the A* algorithm.::
 [source, c]
 ----
 astar(source, goal, V, Adj, h)
-    // f is the heuristic-enhanced distance to from source to every node
+    // f is the heuristic-enhanced distance from source to every node
     for (u in V)
         f[u] = Infinity
         g[u] = Infinity
@@ -116,12 +116,12 @@ Compare underestimating and overestimating heuristics for A*.::
 * _Nadceňující_ -- bude rychlejší, ale nemusí najít nejkratší cestu.
 
 What are the characteristics of the Euclidian distance heuristics?::
-* Cesta vdušnou čarou.
+* Cesta vzdušnou čarou.
 * Je vždy přesná nebo podceňující.
 * Dobrá v exteriérech, špatná v interiérech.
 
 Describe and discuss cluster heuristic.::
-Seskupovaní uzlů v clusterech (manuálně, algoritmicky, jako vedlejší produkt level designu). Pro cestu v rámci jednoho clusteru se používá Euklidovská heuristika. Inter-clusterové cestování používá look-up table cest mezi clustery.
+Seskupování uzlů v clusterech (manuálně, algoritmicky, jako vedlejší produkt level designu). Pro cestu v rámci jednoho clusteru se používá Euklidovská heuristika. Inter-clusterové cestování používá look-up table cest mezi clustery.
 
 == World representations
 
@@ -136,7 +136,7 @@ Describe and discuss tile-based graphs.::
 2D pole čtvercových regionů (hexagonů, kostek, ...). Je jich hrozně moc a neporadí si s částečnou zabraností.
 
 Describe and discuss world representation using Dirichlet domains.::
-Taky se jim říká Voronoiovy diagramy. Rozmístíš po mape body a necháš je růst. Kvůli pofidérním tvarům se může stát, že cesta mezi dvěma regiony povede přes třetí region, který není průchozí, takže tento přístup není vždy validní. Nicméně, v praxi se ty charakteristické body rozmisťují podle překážek, takže nevalidnost je vzácná.
+Taky se jim říká Voronoiovy diagramy. Rozmístíš po mapě body a necháš je růst. Kvůli pofidérním tvarům se může stát, že cesta mezi dvěma regiony povede přes třetí region, který není průchozí, takže tento přístup není vždy validní. Nicméně, v praxi se ty charakteristické body rozmisťují podle překážek, takže nevalidnost je vzácná.
 
 Describe and discuss points of visibility graph.::
 Protože optimální cesty skrz prostředí mají body ohybu u konvexních vertexů prostředí (sevřený úhel je menší než 180 stupňů), je výhodné právě tam umístit charakteristické body. Mezi nimi bude hrana, pokud ray cast netrefí překážku. Bodů však může vzniknout příliš mnoho.
@@ -144,17 +144,17 @@ Protože optimální cesty skrz prostředí mají body ohybu u konvexních verte
 Describe and discuss navigation meshes.::
 Využívá polygony v podlaze jako regiony.
 
-How can we use as cost functions for world representations?::
+What can we use as cost functions for world representations?::
 * Vzdálenost.
 * Čas nutný k přechodu.
 * Viditelnost (reconnaissance).
 * Obtížnost terénu (tanky).
 
 What is path smoothing? Discuss the algorithm for simple path smoothing.::
-Pokud se dvě hrany cesty dají sloučit, aniž by postava do nečeho vrazila, tak je sluč. Opakuj, dokud se něco děje.
+Pokud se dvě hrany cesty dají sloučit, aniž by postava do něčeho vrazila, tak je sluč. Opakuj, dokud se něco děje.
 
 What is hierarchical pathfinding? How does it work?::
-Např. nejdřív naji cestu mezi domy, pak teprve od vchodových dveří k ledničce.
+Např. nejdřív najdi cestu mezi domy, pak teprve od vchodových dveří k ledničce.
 +
 Nejdřív clusteruje uzly, pak clusteruje clustery, atd.
 
@@ -164,11 +164,11 @@ Optimistický odhad. Minimální vzdálenost mezi dvěma uzly v různých cluste
 How do you compute the distance between clusters using maximin distance? Discuss it for the example.::
 Pesimistický odhad. Očekává, že přinejhorším musí postava projít celým regionem.
 +
-1. Najdi tu nejdelší z nezkratších cest mezi libovolným vstupním a libovolným výstupním uzlem z clusteru.
+1. Najdi tu nejdelší z nejkratších cest mezi libovolným vstupním a libovolným výstupním uzlem z clusteru.
 2. Přičti tuhle cenu k ceně nejkratší cesty mezi dvěma clustery.
 
 How do you compute the distance between clusters using average minimum distance? Discuss it for the example.::
-Pragmatický odhad. Podobná jeko maximin, ale nebereš maximum, nýbrž aritmetický průměr.
+Pragmatický odhad. Podobná jako maximin, ale nebereš maximum, nýbrž aritmetický průměr.
 
 What is the instance graph?::
 Když máš nějakou budovu milionkrát, tak nemáš pro každou zvlášť pathfinding graf, ale máš jeden graf pro budovu jako takovou a dekorátor, který změní idčka uzlů, aby se tvářily unikátně. Obvykle se předpokládá, že exit node budovy má cenu rovnu 0.
@@ -179,7 +179,7 @@ What does it mean open goal pathfinding? Discuss approaches to solve it.::
 Rozhodovací logika v pathfindingu. Když chceš náboje, tak tě nemusí nutně zajímat ty nejbližší. Obvykle se někdo jiný rozhodne a pathfindingu předá jen cíl.
 
 What is the interest in dynamic pathfinding? Discuss its solution approaches.::
-Prostředí se mění, nemusí bý statitické.
+Prostředí se mění, nemusí být statické.
 +
 * _D*_ -- přepočítává jen tu část levelu, která se změnila. Vyžaduje však velké množství paměti.
 * _Iterative deepening A* (IDA*)_
@@ -206,4 +206,4 @@ What is movement planning and why it is used? Explain graph representation behin
 Není tak úplně pathfinding. Spíš je to podobné příkladu s policajty výše. Cílem je naplánovat takovou posloupnost animací, aby se postava dostala, kam má, a zároveň byla posloupnost validní (a vypadala přirozeně).
 
 Describe an example with the walking bipedal character.::
-Má animace typu: chůze, vstaň, sedni, ukroč, otoč se na místě. Každá animace začne a skončí buď uprostřed chůze nebo v klidovém stání. Naším cílem je najít takovou posloupnost anmimací, abychom se dostali z bodu A do bodu B.
+Má animace typu: chůze, vstaň, sedni, ukroč, otoč se na místě. Každá animace začne a skončí buď uprostřed chůze nebo v klidovém stání. Naším cílem je najít takovou posloupnost animací, abychom se dostali z bodu A do bodu B.

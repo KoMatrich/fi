@@ -182,7 +182,7 @@ Randomizovat orientaci místo úhlové rychlosti a započítat orientaci z minul
 
 How is the base path following processed? How can you improve it? Are there any issues?::
 1. Najdi bod na křivce, který je postavě nejblíže.
-2. Najdi bod na křivce, který je od toho nejblížšího trochu dál.
+2. Najdi bod na křivce, který je od toho nejbližšího trochu dál.
 3. Seek.
 +
 Predicted path following je plynulejší a řeže zatáčky.
@@ -197,14 +197,14 @@ target.position = path.get_position(current_par + offset)
 seek(target.position)
 ----
 +
-V predictive path following se míto character.position použije `future_pos = character.position + character.velocit * predict_time`.
+V predictive path following se místo character.position použije `future_pos = character.position + character.velocity * predict_time`.
 
 Describe separation and cohesion.::
-* _Separation_ -- snaha udržovat si daných entit odstup.
+* _Separation_ -- snaha udržovat si od daných entit odstup.
 * _Cohesion_ -- snaha shlukovat se s danými entitami.
 
 How could the separation behavior be implemented?::
-Pokud detekuješ, že entita je moc blíko, pak evade! Evade může mít různou sílu:
+Pokud detekuješ, že entita je moc blízko, pak evade! Evade může mít různou sílu:
 * lineární: stem:[\text{max\_acceleration} \cdot \frac{\text{threshold} - \text{distance}}{\text{threshold}}]
 * inverse square: stem:[\min \left(
     \frac{\text{decay}}{\text{distance}^2}, \text{max\_acceleration}
@@ -228,7 +228,7 @@ Can you describe examples of blending problems?::
 * _Constrained environments_ -- nemůže se vyhnout překážkám zatímco někoho pronásleduje, nemůže trefit dveře, nevidí slepé uličky na dlouhé vzdálenosti.
 
 How does the blending with priorities work?::
-Jednotlivá steering behaviours jsou sdružena do skupin podle priorit. Třeba collision avoidace, seperation a arrive budou ve skupině s nejvyšší prioritou. Pokud vyprodukují jen malý steering, pak se teprve bere v úvahu skupina se seek and evade.
+Jednotlivá steering behaviours jsou sdružena do skupin podle priorit. Třeba collision avoidance, separation a arrive budou ve skupině s nejvyšší prioritou. Pokud vyprodukují jen malý steering, pak se teprve bere v úvahu skupina se seek and evade.
 
 What is formation? And formation motion?::
 * _Formation_ -- množina pozic, které mohou postavy ve skupině zaujmout, přičemž jedna z postav jim obvykle velí.
