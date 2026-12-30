@@ -24,7 +24,7 @@ Define the base terminology related to pathfinding graphs.::
 * _Action cost_ -- cena přechodu / váha hrany.
 
 Describe graph representation using adjacency lists.::
-stem:[Adj \lbrack x \rbrack = {y \;|\; (x, y) \in E}]
+stem:[Adj \lbrack x \rbrack = \{y \;|\; (x, y) \in E\}]
 
 Describe graph representation using the adjacency matrix.::
 stem:[E_{ij} = \begin{cases}
@@ -54,7 +54,7 @@ BFS s prioritní frontou, takže zohledňuje váhy na hranách. Prochází postu
 
 Compare the differences between BFS, Dijkstra, greedy, and A* algorithms.::
 * BFS -- neumí váhy.
-* Dijkstra -- najde nejkratší cestu, ale neumí cykly a trvá mu to dlouho.
+* Dijkstra -- najde nejkratší cestu, ale neumí záporné hrany a trvá mu to dlouho.
 * Greedy "Best-first" -- rychlý, ale nenajde nejkratší cestu.
 * A* -- jako Dijkstra ale pomáhá si k efektivitě heuristikou.
 
@@ -66,6 +66,7 @@ astar(source, goal, V, Adj, h)
     // f is the heuristic-enhanced distance to from source to every node
     for (u in V)
         f[u] = Infinity
+        g[u] = Infinity
     v = source
     f[v] = 0
     // g is the true non-heuristic distance from source to every node
@@ -138,7 +139,7 @@ Describe and discuss world representation using Dirichlet domains.::
 Taky se jim říká Voronoiovy diagramy. Rozmístíš po mape body a necháš je růst. Kvůli pofidérním tvarům se může stát, že cesta mezi dvěma regiony povede přes třetí region, který není průchozí, takže tento přístup není vždy validní. Nicméně, v praxi se ty charakteristické body rozmisťují podle překážek, takže nevalidnost je vzácná.
 
 Describe and discuss points of visibility graph.::
-Protože optimální cesty skrz prostředí mají body ohybu u konvexních vertexů prostředí (sevřený úhel je menší než 90 stupňů), je výhodné právě tam umístit charakteristické body. Mezi nimi bude hrana, pokud ray cast netrefí překážku. Bodů však může vzniknout příliš mnoho.
+Protože optimální cesty skrz prostředí mají body ohybu u konvexních vertexů prostředí (sevřený úhel je menší než 180 stupňů), je výhodné právě tam umístit charakteristické body. Mezi nimi bude hrana, pokud ray cast netrefí překážku. Bodů však může vzniknout příliš mnoho.
 
 Describe and discuss navigation meshes.::
 Využívá polygony v podlaze jako regiony.

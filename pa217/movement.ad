@@ -151,7 +151,7 @@ if (speed <= |dir| / max_prediction)
     prediction = max_prediction
 else
     prediction = |dir| / speed
-seek(target.velocity * prediction)
+seek(target.position + target.velocity * prediction)
 ----
 
 Describe the face behavior and its implementation.::
@@ -245,4 +245,4 @@ How do you combine fixed and emergent formation?::
 2. Bez velitele ale s anchor pointem, kterým taky můžeme šibovat.
 
 How can we work with slot roles and their assignment?::
-Ne každý slot je vhodný pro každou postavu. Sloty mohou mít různou cenu pro každou postavu -> optimalizační NP-úplný problém.
+Ne každý slot je vhodný pro každou postavu. Sloty mohou mít různou cenu pro každou postavu -> optimalizační (přiřazovací) problém, řešitelný v polynomiálním čase (např. maďarským algoritmem).

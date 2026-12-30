@@ -27,7 +27,7 @@ What ideas are behind AI in the Pac-Man game?::
 * Víc důchů dává iluzi složitosti.
 
 What kind of AI features were explored in particular games over the years?::
-* 1979: _Pac-Man_ <- `state machine`
+* 1980: _Pac-Man_ <- `state machine`
 * 1994: _Warcraft_ <- `pathfinding`
 * 1997: _Goldeneye 007_ <- `sense simulation system`
 * 1998: _Warhammer: Dark Omen_ <- `emotional models of soldiers`, `robust formation motion`
