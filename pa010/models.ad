@@ -5,7 +5,7 @@
 Manifolds::
 stem:[n]-manifold je prostor, kde okolí každého bodu je homeomorfní s stem:[n]-dimenzionálním Euklidovským prostorem.
 +
-Kružnice je 1-manifold. Koule je 2-manifold.
+Kružnice je 1-manifold. Povrch koule je 2-manifold.
 
 Interior tělesa::
 Body uvnitř tělesa.
@@ -15,7 +15,7 @@ Takové body, pro které platí, že otevřená koule (bez "obalu") s dostatečn
 Boundary tělesa::
 Body na hranici tělesa.
 +
-Takové body stem:[q], pro které platí, že existuje takový bod stem:[r], že všechny body mezi stem:[q] a stem:[r] (kromě 
+Takové body stem:[q] mimo interior, pro které platí, že existuje takový bod stem:[r], že všechny body mezi stem:[q] a stem:[r] (kromě 
 stem:[q], včetně stem:[r]) jsou uvnitř tělesa.
 
 Closure tělesa::
@@ -68,7 +68,7 @@ Popisuje topologii nějakého prostoru nezávisle na tom, jak je zohybáný.
 +
 [stem]
 ++++
-\chi = V - E + F = 2(c - g) + b
+\chi = V - E + F = 2(c - g) - b
 ++++
 +
 kde
@@ -85,9 +85,9 @@ video::-9OUyo8NFZg[youtube]
 [stem]
 ++++
 \begin{gathered}
-E + 1 = V \\
-E' + 1 = F \\
-E = E' \\
+E_T + 1 = V \\
+E_{T'} + 1 = F \\
+E = E_T + E_{T'} \\
 E + 2 = V + F \\
 V - E + F = 2
 \end{gathered}
@@ -252,10 +252,10 @@ Barr's global deformations::
 * Scaling: stem:[(X, Y, Z) = (s_x \cdot x, s_y \cdot y, s_z \cdot z)]
 * Tapering (zúžení): stem:[(X, Y, Z) = (r_x \cdot x, r_y \cdot y, z)]
 * Twisting (podél z)
-** stem:[X = x \cdot \cos(f(z)) - x \cdot \sin(f(z))]
+** stem:[X = x \cdot \cos(f(z)) - y \cdot \sin(f(z))]
 ** stem:[Y = x \cdot \sin(f(z)) + y \cdot \cos(f(z))]
 ** stem:[Z = z]
-* Bending (podél y) pro _bending range_ stem:[(y_\text{min}, y_\text{max})], _bending rate_ stem:[\frac{1}{k}], _center of the bend_ stem:[y = y_0].
+* Bending (podél y) pro _bending range_ stem:[(y_\text{min}, y_\text{max})], _bending rate_ stem:[k], _center of the bend_ stem:[y = y_0].
 +
 [stem]
 ++++
@@ -274,8 +274,8 @@ Barr's global deformations::
     \end{cases} \\
     Z = \begin{cases}
         \cos \theta (z - 1/k) + 1/k & y_\text{min} \le y \le y_\text{max} \\
-        \cos \theta (z - 1/k) + 1/k & \sin \theta (y - y_\text{min}) & y < y_\text{min} \\
-        \cos \theta (z - 1/k) + 1/k & \sin \theta (y - y_\text{max}) & y > y_\text{max}
+        \cos \theta (z - 1/k) + 1/k + \sin \theta (y - y_\text{min}) & y < y_\text{min} \\
+        \cos \theta (z - 1/k) + 1/k + \sin \theta (y - y_\text{max}) & y > y_\text{max}
     \end{cases}
 \end{gathered}
 ++++

@@ -27,7 +27,7 @@ Prakticky, ale aproximujeme integrál samply:
 +
 [stem]
 ++++
-I(i, j) = \frac{\sum_k \text{image}(x_k, y_k) f(x_k, y_k)}{\sum_k f(x_k, y_k)}
+I(i, j) = \frac{\sum_k \text{image}(x_k, y_k) f(x_k - i, y_k - j)}{\sum_k f(x_k - i, y_k - j)}
 ++++
 
 Aliasing::
@@ -80,7 +80,7 @@ Věta o symmetrii:
 +
 [stem]
 ++++
-f \cdot g = \mathcal{F}^{-1}(\mathcal{F}(f) \otimes \mathcal{F}(g))
+f \cdot g = \frac{1}{2\pi} \mathcal{F}^{-1}(\mathcal{F}(f) \otimes \mathcal{F}(g))
 ++++
 
 == Textures
