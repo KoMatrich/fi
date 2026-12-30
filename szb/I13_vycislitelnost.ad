@@ -30,7 +30,7 @@ Turingův stroj \(TM) je 9-ice stem:[\tmM = (Q, \Sigma, \Gamma, \rhd, \sqcup, \d
 * stem:[\Gamma] je konečná množina _páskových symbolů_ taková, že stem:[\Sigma \sube \Gamma],
 * stem:[\rhd \in \Gamma \setminus \Sigma] je levá konzová značka,
 * stem:[\sqcup \in \Gamma \setminus \Sigma] je symbol označující prázdné políčko,
-* stem:[\delta : (Q \setminus \{q_{\text{accept}, q_{\text{reject}}}\}) \times \Gamma \to Q \times \Gamma \times \{L, R\}] je totální přechodová funkce,
+* stem:[\delta : (Q \setminus \{q_{\text{accept}}, q_{\text{reject}}\}) \times \Gamma \to Q \times \Gamma \times \{L, R\}] je totální přechodová funkce,
 * stem:[q_0] je počáteční stav,
 * stem:[q_{\text{accept}}] je akceptující stav,
 * stem:[q_{\text{reject}}] je zamítající stav.
@@ -78,10 +78,10 @@ Jazyk akceptovaný stem:[\tmM] je stem:[L(\tmM) = \{w \in \Sigma^* \mid \tmM \te
 Jazyk stem:[L \sube \Sigma^*] je:
 
 rekurzivně spočetný::
-právě když stem:[L \in L(\tmM)] pro nějaký stem:[\tmM]. Tedy pokud stem:[w \in L], pak ho stem:[\tmM] akceptuje, jinak zastaví nebo cyklí.
+právě když stem:[L = L(\tmM)] pro nějaký stem:[\tmM]. Tedy pokud stem:[w \in L], pak ho stem:[\tmM] akceptuje, jinak zastaví nebo cyklí.
 
 rekurzivní::
-právě když stem:[L \in L(\tmM)] pro nějaký *úplný* stem:[\tmM]. Tedy pokud stem:[w \in L], pak ho stem:[\tmM], jinak zamítá. Nikdy necyklí.
+právě když stem:[L = L(\tmM)] pro nějaký *úplný* stem:[\tmM]. Tedy pokud stem:[w \in L], pak ho stem:[\tmM] akceptuje, jinak zamítá. Nikdy necyklí.
 
 Problém určit, zda řetěz stem:[w] má vlastnost stem:[P], je
 
@@ -121,7 +121,7 @@ Když stem:[\tmM] předhodíme vstup stem:[\langle \tmT, \langle \tmT \rangle \r
 
 Nechť stem:[A \sube \Sigma^*] a stem:[B \sube \Phi^*] jsou jazyky. Redukce jazyka stem:[A] na jazyk stem:[B] je rekurzivní (totálně vyčíslitelná) funkce stem:[f : \Sigma^* \to \Phi^*] taková, že stem:[w \in A \iff f(w) \in B].
 
-Pokud existuje redukce z stem:[A] do stem:[B], jazyk stem:[A] se redukuje na jazyk stem:[b]. Píšeme stem:[A \le_\tmM B].
+Pokud existuje redukce z stem:[A] do stem:[B], jazyk stem:[A] se redukuje na jazyk stem:[B]. Píšeme stem:[A \le_\tmM B].
 
 Pokud je stem:[B] rekurzivní (resp. rekurzivně spočetný), pak i stem:[A] je rekurzivní (resp. rekurzivně spočetný).
 
