@@ -14,7 +14,7 @@ Cílem plánování úloh je využít co možná nejlépe HW počítače a umož
 
 == Plánování vláken (thread scheduling)
 
-Sheduler (plánovač) je program, který plánuje, kdy které vlákno poběží, a přepíná mezi vlákny a procesy. Je součástí kernelu.
+Scheduler (plánovač) je program, který plánuje, kdy které vlákno poběží, a přepíná mezi vlákny a procesy. Je součástí kernelu.
 
 Přepínání vláken::
 Pokud jsou v rámci jednoho procesu, jen registry musí být uloženy a obnoveny.
@@ -84,7 +84,7 @@ Avoidance je nepraktická a nebere v potaz deadlocky nesouvisející se zdroji.
 Útok na některou z podmínek uváznutí.
 
 Spooling::
-Útočí na podmínku _mutual exclusion_. Více vláken může zapisovat, spooler se postará, aby pomalé zařízení (i.e tiskárna) dostala data ve správném pořadí.
+Útočí na podmínku _mutual exclusion_. Více vláken může zapisovat, spooler se postará, aby pomalé zařízení (i.e tiskárna) dostalo data ve správném pořadí.
 
 Rezervace::
 Útočí na podmínku _hold and wait_. Vlákna musí rezervovat všechny zdroje dopředu.
