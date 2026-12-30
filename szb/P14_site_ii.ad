@@ -12,13 +12,13 @@ _PB156_
 
 == Propojování počítačových sítí
 
-Malé, lokální (L2) sítě sítě lze propojit pomocí různých typů zařízení.
+Malé, lokální (L2) sítě lze propojit pomocí různých typů zařízení.
 
 Topologie::
 Tvar, uspořádání stanic připojených k médiu. Topologii sítě řešíme ve L2/vrstvě přístupu k síti.
 
 Kolizní doména::
-Skupina stanic, kde by v případě součásného vysílání více stanic došlo ke kolizi.
+Skupina stanic, kde by v případě současného vysílání více stanic došlo ke kolizi.
 
 Bridge (můstek)::
 Spojuje dvě části sítě a odděluje provoz dvou podsítí.
@@ -113,10 +113,10 @@ Síťový protokol definuje syntax, sémantiku a časování přenášených zpr
 | Mapování mezi IP a MAC adresami | ARP, RARP, DHCP
 | Transport datagramů | IPv4, IPv6
 | Podpůrné protokoly pro IP | ICMP (zprávy), ARP, RARP (address resolution), IGMP (multicast)
-| Směrovací protokoly | RIP, EIGRP, EGP, BGP, IStS, OSPF
+| Směrovací protokoly | RIP, EIGRP, EGP, BGP, IS-IS, OSPF
 | Transportní | UDP, TCP
 | Rezervační | RSVP, YESSIR
-| Aplikační | HTTP, FTP, IMAP4, POP3, SMTP, FTP
+| Aplikační | HTTP, FTP, IMAP4, POP3, SMTP
 |===
 
 == Přepínání a směrování
@@ -132,11 +132,11 @@ Neudržují žádná spojení. Posílají pakety předem neznámými cestami, je
 Multicast je vysílání jedné zprávy více příjemcům. Používá se třeba při streamu videa a videokonferencích.
 
 IP multicast::
-Implementován pomocí speciálních multicastových IP adres. Omezuje kopírovaní dat, ale je nespolehlivý, těžko se účtuje a omezený TTL.
+Implementován pomocí speciálních multicastových IP adres. Omezuje kopírování dat, ale je nespolehlivý, těžko se účtuje a má omezený TTL.
 
 Multicastové protokoly::
 * _Internet Group Management Protocol_ (IGMP)
-* _Distance Vector Multicast Routing Protocol_ (DVMRD)
+* _Distance Vector Multicast Routing Protocol_ (DVMRP)
 * _Multicast Open Shortest Path First_ (MOSPF)
 * _Protocol-Independent Multicast -- Dense Mode_ (PIM-DM)
 * _Protocol-Independent Multicast -- Sparse Mode_ (PIM-SM)
@@ -160,7 +160,7 @@ digraph {
 
 === Core-based Tree
 
-Nejprve je ustanoveno jádro (core) a body setkání (meeting point). Tyto body mohou zájemci o broadcast kontaktovat. Snižuje režii, ale je nutná iniciativa ze strany účastníků a jádro musí být dostupné. Týká se protokolů: CBT, PIM-SM.
+Nejprve je ustanoveno jádro (core) a body setkání (meeting point). Tyto body mohou zájemci o multicast kontaktovat. Snižuje režii, ale je nutná iniciativa ze strany účastníků a jádro musí být dostupné. Týká se protokolů: CBT, PIM-SM.
 
 [graphviz]
 ....
@@ -225,7 +225,7 @@ Obecný způsob transportu dat od aplikace k aplikaci. Nemá tušení, co za dat
 |===
 | Vlastnost | UDP | TCP
 
-| Základní popis | Jednoduchý, nespojovaný a nespolehlivný | Složitý, spojovaný a spolehlivý
+| Základní popis | Jednoduchý, nespojovaný a nespolehlivý | Složitý, spojovaný a spolehlivý
 
 | Jednotka přenosu | Datagram | Segment
 
@@ -233,7 +233,7 @@ Obecný způsob transportu dat od aplikace k aplikaci. Nemá tušení, co za dat
 
 | Hlavička
 | zdrojový a cílový port, délka dat, checksum
-| zdrojová a cílový port, délka dat, checksum, sekvenční číslo segmentu, naposledy potvrzené číslo segmentu, délka okna, ...
+| zdrojový a cílový port, délka hlavičky, checksum, sekvenční číslo segmentu, naposledy potvrzené číslo segmentu, délka okna, ...
 
 | Použití
 | DNS, TFTP, real-time a multicastové přenosy

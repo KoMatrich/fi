@@ -24,7 +24,7 @@ L3 -- Síťová vrstva::
 Tvoří a fragmentuje pakety. Směruje pomocí IP adres. Mapuje IP adresy na MAC adresy a obráceně. Monitoruje a propojuje fyzické sítě.
 
 L4 -- Transportní::
-Adresace pomocí portů. Zajišťuje spolehlivost přenosu dat. Poskytuje logický kanál pro přenost dat. Převádí surová data na pakety a obráceně. Quality of Service.
+Adresace pomocí portů. Zajišťuje spolehlivost přenosu dat. Poskytuje logický kanál pro přenos dat. Převádí surová data na pakety a obráceně. Quality of Service.
 
 L5 -- Relační vrstva::
 Spravuje relace -- spojení mezi dvěma koncovými účastníky. Řeší synchronizaci.
@@ -54,31 +54,31 @@ Vlastní komunikace mezi procesy. Patří sem protokoly jako HTTP, SSH a FTP.
 == Adresace
 
 Media Access Control (MAC) adresa::
-Jednoznačný identifikátor síťového zařízení v lokální síti (LAN). Náleží L2/vstvě datového spoje.
+Jednoznačný identifikátor síťového zařízení v lokální síti (LAN). Náleží L2/vrstvě datového spoje.
 
-Internet Protokol (IP) adresa::
+Internet Protocol (IP) adresa::
 Jednoznačná identifikace síťového rozhraní ve WAN. Náleží L3/síťové vrstvě.
 
 Dynamic Host Configuration Protocol (DHCP)::
 Dynamicky přiděluje zařízením (MAC adresám) IP adresy.
 
 Address Resolution Protocol (ARP)::
-Překládá MAC adresy na IP adresy.
+Překládá IP adresy na MAC adresy.
 
 IPv4::
 * 32 bitů
 * typy adres: unicast, broadcast, multicast
-* classfull adresování: A-E třídy
-** nedosatečná granularita -> subnetting a supernetting
+* classful adresování: A-E třídy
+** nedostatečná granularita -> subnetting a supernetting
 * classless adresování: adresa a maska sítě
 * příklad: 255.255.255.255
 
 IPv6::
 * 128 bitů
 * typy adres: unicast, multicast, anycast
-* zkracování zápicu: vynechání levých nul, vynechání bloku obsahujícího jen nuly
+* zkracování zápisu: vynechání levých nul, vynechání bloku obsahujícího jen nuly
 * podpora zabezpečení - IPSec (AH + ESP) autentizace i šifrování, správa šifrovacích klíčů
-* nepodporuje fragmentaci, nastane chyba a data se musí rozdělit do více paketů
+* směrovače nefragmentují, nastane chyba a odesílatel musí data rozdělit do více paketů
 * podpora mobility a real-time přenosů
 * příklad: 2001:0db8:85a3:08d3:1319:8a2e:0370:7344
 
@@ -87,10 +87,10 @@ Adresa služby (16bitové číslo, 0-65535). Náleží do L4/transportní vrstvy
 
 == Signály
 
-Binární data jsou na L1/vrstvě datového spoje zakódována jako signály.
+Binární data jsou na L1/fyzické vrstvě zakódována jako signály.
 
 Signál::
-Časová funkce reprezentující změny fyzikálních vlastnosti přenosového média
+Časová funkce reprezentující změny fyzikálních vlastností přenosového média
 
 Analogový signál::
 Spojitý v čase, šíří se po vodiči i bezdrátově.
@@ -111,7 +111,7 @@ Přímé kódování::
 * 0 je 0 a 1 je 1
 * bez možnosti synchronizace
 
-NRZ kódování (Not return to zero)::
+NRZ kódování (Non-return to zero)::
 Pokud je následující bit 1, změní amplitudu.
 
 Manchester kódování::
@@ -129,14 +129,14 @@ Více vysílačů obvykle nemůže vysílat najednou, takže je potřeba je něj
 
 Aloha::
 * vysílá, kdy chce
-* při kolizi náhodou dobu počká a zkusí to znova
+* při kolizi náhodnou dobu počká a zkusí to znova
 
-CMSA/CD (carrier sense multiple access with collision detection)::
+CSMA/CD (carrier sense multiple access with collision detection)::
 * před vysíláním zjistí, jestli je médium volné
 * při kolizi náhodnou dobu počká a zkusí to znova
 * pouze u voděných médií
 
-CMSA/CA (carrier sense multiple access with collision avoidance)::
+CSMA/CA (carrier sense multiple access with collision avoidance)::
 * v nevoděných médiích
 * doba čekání se při neúspěšných pokusech exponenciálně zvětšuje
 
@@ -151,7 +151,7 @@ Stanice smí vysílat, pouze když získá svolení.
 
 V médiu se přenáší více signálů naráz.
 
-FDMA (frequency division multiple accross)::
+FDMA (frequency division multiple access)::
 - různá frekvenční pásma
 
 TDMA (time division multiple access)::
