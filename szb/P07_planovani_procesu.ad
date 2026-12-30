@@ -37,17 +37,17 @@ Vlákno se musí explicitně vzdát kontroly. Vlákna by tak měla činit, když
 
 Neběžící vlákna jsou umístěna do front. Existuje více strategií, které určují, v jakém pořadí jsou vlákna obsloužena. Snaží se minimalizovat latenci (na interaktivních systémech) nebo maximalizovat propustnost (výpočetní systémy jako render farmy).
 
-First in, first served::
+First come, first served::
 Standardní FIFO fronta. Vlákno přijde, je spuštěno, doběhne, je spuštěno další.
 
-Earliest deadline first::
+Shortest job first::
 Odhaduje, jak dlouho vlákno poběží a dává přednost těm, co poběží nejkratší dobu.
 
 Prioritní::
 Procesy mají prioritní číslo. Procesy s vyšší prioritou jsou obsluhovány první. Procesy mohou zrát -- jejich priorita se zvyšuje s jejich věkem.
 
 Round robin::
-Přidělí každému vláknu dobu, po kterou poběží a střídá je v kruhu. Řeší problém stárnutí (nepřijití na řadu) v prioritním přístupu.
+Přidělí každému vláknu dobu, po kterou poběží a střídá je v kruhu. Řeší problém hladovění (nepřijití na řadu) v prioritním přístupu.
 
 == Uváznutí (Deadlock)
 

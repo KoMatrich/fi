@@ -127,7 +127,7 @@ Mutex, co umožňuje přístup omezenému počtu vláken.
 Spinlock::
 Typ mutexu implementující ,,Už tam budem?'' ad infinitum.
 +
-`while(!unlock(mutex)) {}`
+`while(!try_lock(mutex)) {}`
 
 Suspending mutex::
 Mutex, co, pokud je zdroj obsazen, požádá scheduler, aby vlákno uspal. Procesor může mezitím vykonávat jiná vlákna.
