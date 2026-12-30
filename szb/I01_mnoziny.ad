@@ -36,7 +36,7 @@ Zermelova-Fraenkelova (ZF) teorie množin řeší Russelův paradox svou specifi
 
 | Axiom extenzionality
 | Množiny, které mají stejné prvky, se rovnají.
-| stem:[(\forall a \forall b)(a = b \iff (\forall x)(x \in a \iff x \in b)))]
+| stem:[(\forall a \forall b)(a = b \iff (\forall x)(x \in a \iff x \in b))]
 
 | Schéma axiomů (omezeného) vyčlenění/vydělení
 | Lze tvořit podmnožiny takových stem:[x], které splňují predikát stem:[P(x)].
@@ -48,7 +48,7 @@ Zermelova-Fraenkelova (ZF) teorie množin řeší Russelův paradox svou specifi
 
 | Axiom dvojice
 | Když dáš dohromady stem:[\text{rybu}] a stem:[\text{hranolky}], máš množinu stem:[\{\text{ryba}, \text{hranolky}\}].
-| stem:[(\forall x \forall y \exists a \forall z)(z \in c \iff (z = x \lor z = y))]
+| stem:[(\forall x \forall y \exists a \forall z)(z \in a \iff (z = x \lor z = y))]
 
 | Axiom sjednocení (sumy)
 | Množiny se dají "slít do jednoho hrníčku".
@@ -61,7 +61,7 @@ Zermelova-Fraenkelova (ZF) teorie množin řeší Russelův paradox svou specifi
 
 | Schéma axiomu nahrazení
 | Pokud stem:[F(x, y)] je na dané množině zobrazením, tak můžu danou množinu zobrazit.
-| stem:[(\forall a)((\forall x \exists !y)(x \in a \implies F(x, y)) \implies (\exists b \forall z)(z \in b \iff (\exists v)(v \in a \land F(v, z))))]
+| stem:[(\forall a)((\forall x)(x \in a \implies (\exists !y) F(x, y)) \implies (\exists b \forall z)(z \in b \iff (\exists v)(v \in a \land F(v, z))))]
 
 | Axiom nekonečna
 | Existuje stem:[\mathbb{N}] resp. nekonečná množina obsahující stem:[\emptyset, \{\emptyset\}, \{\emptyset, \{\emptyset\}\}], atd.
@@ -168,7 +168,7 @@ Reflexivní, symetrická a tranzitivní binární relace.
 Rozklad (quotient set)::
 Každá ekvivalence stem:[\sim] "rozkládá" množinu stem:[A], na které je definována, na vzájemně disjunktní podmnožiny -- třídy rozkladu. Píšeme stem:[A / \sim]. Rozklad stem:[R] je pak množina tříd rozkladu. Ke třídě rozkladu se dostaneme skrze _reprezentanta stem:[a]_: stem:[[a\]_R = \{x \mid x \sim a\}]. Pár faktů:
 * stem:[\emptyset \notin R]
-* stem:[\bigcup_{C \in R} = A]
+* stem:[\bigcup_{C \in R} C = A]
 * Každá ekvivalence jednoznačně určuje rozklad. A obráceně.
 
 Skládání relací::
@@ -202,8 +202,8 @@ Mějme uspořádanou množinu stem:[A] a její podmnožinu stem:[B \sube A].
 * Dolní závora (_lower bound_) je prvek stem:[l \in A] takový, že stem:[(\forall x \in B)(l \le x)].
 
 Infimum a supremum::
-* Infimum je nejmenší horní závora.
-* Supremum je největší dolní závora.
+* Infimum je největší dolní závora.
+* Supremum je nejmenší horní závora.
 +
 Představ si množinu stem:[A] jako dálnici. Dálnice (přinejmenším D1) je vlastně taková množina volně spojených, diskrétních panelů. Panely blíže tvému auto u a za tvým autem jsou "menší" než panely, co tě teprve čekají. Množina stem:[B] je pak jako placený úsek dálnice. Infimum by byla doslova závora na začátku tohohle úseku a supremum by pak byla závora na jeho konci.
 
@@ -211,8 +211,8 @@ Představ si množinu stem:[A] jako dálnici. Dálnice (přinejmenším D1) je v
 stem:[B \sube A] je řetězec v uspořádání stem:[\le], právě když stem:[(B, \le)] je lineárně uspořádaná množina.
 
 Pokrývá::
-stem:[x \in A] pokrývá stem:[y \in A], právě když stem:[x \ne y], stem:[x \le y] a neexistuje stem:[z \in A] takové, že
-stem:[z \ne x], stem:[z \ne y] a stem:[x \le z \le y].
+stem:[x \in A] pokrývá stem:[y \in A], právě když stem:[x \ne y], stem:[y \le x] a neexistuje stem:[z \in A] takové, že
+stem:[z \ne x], stem:[z \ne y] a stem:[y \le z \le x].
 
 === Pojmy zobrazení
 
