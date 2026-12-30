@@ -27,9 +27,9 @@ Bezkontextové jazyky jsou generovány bezkontextovými gramatikami.
 Gramatika s pravidly tvaru stem:[A \to \alpha], kde stem:[A] je neterminál a stem:[\alpha] je řetězec terminálů a neterminálů nenulové délky. Výjimkou je stem:[S \to \varepsilon], pokud se počáteční neterminál stem:[S] nevyskytuje na pravé straně žádného pravidla.
 
 Nenormovaný neterminál stem:[X]::
-Nelze se z nich dostat na řetěz terminálů. Neexistuje derivace stem:[X \Rightarrow^* w], pro nějaké stem:[w \in \Sigma^*].
+Nelze se z něj dostat na řetěz terminálů. Neexistuje derivace stem:[X \Rightarrow^* w], pro nějaké stem:[w \in \Sigma^*].
 
-Nedosažitelné symbol stem:[X]::
+Nedosažitelný symbol stem:[X]::
 Nelze se do něj dostat z stem:[S]. Neexistuje derivace stem:[S \Rightarrow^* \alpha X \beta] pro nějaká stem:[\alpha, \beta \in (N \cup \Sigma)^*].
 
 Nepoužitelný symbol stem:[X]::
@@ -38,7 +38,7 @@ Neexistuje derivace stem:[S \Rightarrow^* w X y \Rightarrow^* wxy] pro nějaká 
 Redukovaná CFG::
 Neobsahuje nenormované neterminály ani nedosažitelné symboly.
 
-CFG stem:[\eps]-pravidel::
+CFG bez stem:[\eps]-pravidel::
 Neobsahuje žádné stem:[\eps]-pravidlo, nebo obsahuje právě pravidlo stem:[S \to \eps] a stem:[S] se nevyskytuje na pravé straně žádného pravidla.
 
 Jednoduché pravidlo::
@@ -74,7 +74,7 @@ Sedmice stem:[M = (Q, \Sigma, \Gamma, \delta, q_0, Z_0, F)], kde
 * stem:[\Gamma] je konečná zásobníková abeceda,
 * stem:[\delta : Q \times (\Sigma \cup \{\varepsilon\}) \times \Gamma \to \mathcal{P}_\text{Fin}(Q \times \Gamma^*)] je parciální přechodová funkce,
 * stem:[q_0 \in Q] je počáteční stav,
-* stem:[Z_0 \in \Gamma]je počáteční symbol na zásobníku,
+* stem:[Z_0 \in \Gamma] je počáteční symbol na zásobníku,
 * stem:[F \sube Q] je množina akceptujících stavů.
 
 NOTE: stem:[\mathcal{P}_{Fin}(Q \times \Gamma^*)] značí množinu všech konečných podmnožin stem:[Q \times \Gamma^*].
@@ -87,7 +87,7 @@ stem:[(p, a \omega, Z \alpha) \ustep{M} (q, \omega, \gamma \alpha) \iff \exists 
 +
 stem:[\oustep{M}{*}] je reflexivní a tranzitivní uzávěr nad stem:[\ustep{M}].
 
-Jazyk akceptovaný konvovým stavem::
+Jazyk akceptovaný koncovým stavem::
 stem:[L(M) = \{w \in \Sigma^* : (q_0, w, Z_0) \oustep{M}{*} (q_f, \eps, \alpha), q_f \in F, \alpha \in \Gamma^*\}]
 
 Jazyk akceptovaný prázdným zásobníkem::
@@ -95,7 +95,7 @@ stem:[L_e(M) = \{w \in \Sigma^* : (q_0, w, Z_0) \oustep{M}{*} (q, \eps, \eps), q
 
 === Deterministický zásobníkový automat (DPDA)
 
-Zásobnikový automat stem:[M = (Q, \Sigma, \Gamma, \delta, q_0, Z_0, F)] je deterministický, pokud platí:
+Zásobníkový automat stem:[M = (Q, \Sigma, \Gamma, \delta, q_0, Z_0, F)] je deterministický, pokud platí:
 
 * Pro všechna stem:[q \in Q] a stem:[Z \in \Gamma] platí, že kdykoliv stem:[\delta(q, \eps, Z) \neq \emptyset], pak stem:[\delta(q, a, Z) = \emptyset] pro všechna stem:[a \in \Sigma].
 ** _(Když má stav přechod pod stem:[\eps], pak tam není žádný jiný.)_
@@ -154,7 +154,7 @@ stem:[(p, aw, \gamma_1\alpha) \ustep{R} (q, w, \gamma_2\alpha) \iff \exists (q, 
 |===
 | Operace | Formulka | Uzavřenost
 
-| Doplňek
+| Doplněk
 | stem:[\overline{L}]
 | ✓
 
