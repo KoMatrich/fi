@@ -52,11 +52,11 @@ Smoothed Particle Hydrodynamic::
 * compute forces using Euler
 * smooth properties of particles into continuous fields
 * on the fields we use momentum and incompressibility
-** stem:[\frac{\partial u}{\partial t} = - (u \cdot \nabla) u - \frac{1}{p} \nabla p + v \nabla^2 u + g]
+** stem:[\frac{\partial u}{\partial t} = - (u \cdot \nabla) u - \frac{1}{\rho} \nabla p + v \nabla^2 u + g]
 ** stem:[\nabla \cdot u = 0] (isn't needed because we simulate particles)
 ** particles move with the fluid -> stem:[-(u \cdot \nabla) u] is not needed
-** we only need to solve stem:[\frac{\partial u}{\partial t} = - \frac{1}{p} \nabla p + v \nabla^2 u + g]
-** we recall Newton's 2nd law of motion -> stem:[\frac{f_i}{m_i} = - \frac{1}{p(x_i)} \nabla p(x_i) + v \nabla^2 u(x_i) + g]
+** we only need to solve stem:[\frac{\partial u}{\partial t} = - \frac{1}{\rho} \nabla p + v \nabla^2 u + g]
+** we recall Newton's 2nd law of motion -> stem:[\frac{f_i}{m_i} = - \frac{1}{\rho(x_i)} \nabla p(x_i) + v \nabla^2 u(x_i) + g]
 
 === Euler approach
 
@@ -87,9 +87,9 @@ Navier-Stokes equations::
 ** stem:[v] -- viscosity -- resistance to deformation
 ** stem:[g(x, t)] -- acceleration vector field, e.g. gravity
 ** stem:[\nabla p = \left( \frac{\partial p}{\partial x}, \frac{\partial p}{\partial y}, \frac{\partial p}{\partial z} \right)^ T] -- gradient operator
-** stem:[\nabla \cdot u = ... = \frac{\partial u}{\partial x} + \frac{\partial u}{\partial y} + \frac{\partial u}{\partial z}] -- divergence operator
+** stem:[\nabla \cdot u = ... = \frac{\partial u_x}{\partial x} + \frac{\partial u_y}{\partial y} + \frac{\partial u_z}{\partial z}] -- divergence operator
 ** stem:[u \cdot \nabla] -- directional derivative
-** stem:[\nabla^2 u = \frac{\partial^2 u}{\partial^2 x} + \frac{\partial^2 u}{\partial^2 y} + \frac{\partial^2 u}{\partial^2 z}] -- Laplacian
+** stem:[\nabla^2 u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2}] -- Laplacian
 ** custom equations (i.e. temperature, smoke density) can be added
 
 Rendering::
@@ -243,7 +243,7 @@ Fractal dimension::
 +
 - if we divide into N pieces, we need to scale by N to see one piece -> top scale: stem:[s = \frac{1}{N}], t.j. stem:[Ns^1 = 1]
 - in case of squares: stem:[s = \frac{1}{\sqrt{N}}], t.j. stem:[Ns^2 = 1]
-- fractal dimension stem:[D] is stem:[Ns^D = 1] -> stem:[D = \frac{\log N}{\log \frac{1}{S}}]
+- fractal dimension stem:[D] is stem:[Ns^D = 1] -> stem:[D = \frac{\log N}{\log \frac{1}{s}}]
 - measurement -> box counting method -> how many boxes cover the object?
 
 Lindenmayer system (L-systems)::
@@ -387,7 +387,7 @@ Fractional Brownian Motion::
 + 
 * position of a given object changes in random increments
 * integral of white noise
-* fractional -> memory -> increments are not dependent
+* fractional -> memory -> increments are not independent
 ** Hurst exponent, Gain factor
 
 Normals::
@@ -444,10 +444,10 @@ Global volume illumination::
 link:monstermash.zone[MonsterMash]
 
 Non-linear programming::
-solving an optimization problem where some of the constraints are not linear
+solving an optimization problem where some of the constraints or the objective function are not linear
 
 Quadratic programming::
-non-linear programming with quadratic functions
+non-linear programming with a quadratic objective function and linear constraints
 
 Sketch-based modeling::
 +
