@@ -139,7 +139,7 @@ Tečný vektor stem:[\vec{q'}] je pak:
 +
 [stem]
 ++++
-\vec{q'}(t) = \frac{\partial}{\partial t} \cdot C = \lbrack 3t^2, 2t, 1, 0 \rbrack \cdot C
+\vec{q'}(t) = \frac{\partial T}{\partial t} \cdot C = \lbrack 3t^2, 2t, 1, 0 \rbrack \cdot C
 ++++
 +
 U kubik platí, že stem:[C = M \cdot G], kde stem:[M] je bázová matice a stem:[G] je vektor geometrických podmínek.
@@ -209,7 +209,7 @@ V případě kubiky výše to znamená, že stem:[G] obsahuje body, kterými kř
 ====
 +
 ====
-Mějmě funkci stem:[f(x)], jejíž hodnotu známe v bodech stem:[f(x_0), f(x_1), \ldots, f(x_n)]. Interpolace znamená nalezení hodnot stem:[f(x)] pro všechna stem:[x_0 < x < x_n].
+Mějme funkci stem:[f(x)], jejíž hodnotu známe v bodech stem:[f(x_0), f(x_1), \ldots, f(x_n)]. Interpolace znamená nalezení hodnot stem:[f(x)] pro všechna stem:[x_0 < x < x_n].
 ====
 
 Aproximace::
@@ -246,13 +246,13 @@ Je podobná parametrické spojitosti, ale vyžaduje jen "geometrickou" spojitost
 
 --
 * stem:[G^0] -- koncový bod prvního segmentu je totožný s počátečním bodem druhého segmentu (stem:[C^0 = G^0]).
-* stem:[G^1] -- platí stem:[G^0] a navíc je *směr* tečny na konci prvního segmentu shodný s *směrem* tečny na začátku druhého segmentu. *Velikost tečného vektoru (rychlost) se však může prudce změnit.*
+* stem:[G^1] -- platí stem:[G^0] a navíc je *směr* tečny na konci prvního segmentu shodný se *směrem* tečny na začátku druhého segmentu. *Velikost tečného vektoru (rychlost) se však může prudce změnit.*
 * stem:[G^2] -- platí stem:[G^1] a navíc mají stejný *střed křivosti* (center of curvature). <<smoothness>>
 --
 
 Platí, že stem:[C^n \Rightarrow G^n], ale obráceně stem:[G^n \not\Rightarrow C^n].
 
-NOTE: Podle slidů z PB009 musí faktor úměrnosti být různý od 0. <<pb009-2019>> Podle Barskyho a DeRoseho musí v první derivaci být stem:[> 0] a v dalších už je to šumák. <<geometric-continuity>> Co je správně? Kdo ví. Nemám dost častu to zjistit, takže to ponechávám jako cvičení čtenáři.
+NOTE: Podle slidů z PB009 musí faktor úměrnosti být různý od 0. <<pb009-2019>> Podle Barskyho a DeRoseho musí v první derivaci být stem:[> 0] a v dalších už je to šumák. <<geometric-continuity>> Co je správně? Kdo ví. Nemám dost času to zjistit, takže to ponechávám jako cvičení čtenáři.
 
 == Křivky
 
@@ -293,7 +293,7 @@ Metoda evaluace polynomů. Vychází z myšlenky, že násobení se dá nestovat
 ++++
 \begin{aligned}
 
-& a_0 + a_1 \cdot x + a_2 \cdot x^2 + ... + a_n \cdot x_n \\
+& a_0 + a_1 \cdot x + a_2 \cdot x^2 + ... + a_n \cdot x^n \\
 
 &   = a_0 + x(a_1 + x(a_2 + ... + x(a_{n-1} + x \cdot a_n)...))
 \end{aligned}
@@ -303,7 +303,7 @@ Vyžaduje jen stem:[n] násobení a stem:[n] sčítání, což je optimální.
 
 === Hermitovské křivky
 
-Asi nejznámnější interpolační křivky v počítačové grafice. Jsou určeny dvěma řídícími body -- stem:[P_0] a stem:[P_1] -- a dvěma dotykovými vektory -- stem:[\vec{p_0'}] a stem:[\vec{p_1'}]. Řídící body určují začátek a konec křivky, dotykové vektory její směr a vyklenutí. Pokud jsou oba vektory nulové, je to úsečka.
+Asi nejznámější interpolační křivky v počítačové grafice. Jsou určeny dvěma řídícími body -- stem:[P_0] a stem:[P_1] -- a dvěma dotykovými vektory -- stem:[\vec{p_0'}] a stem:[\vec{p_1'}]. Řídící body určují začátek a konec křivky, dotykové vektory její směr a vyklenutí. Pokud jsou oba vektory nulové, je to úsečka.
 
 Je jednoduché je na sebe navázat v stem:[C^1], neboť tečné vektory jsou přímo součástí definice.
 
@@ -402,7 +402,7 @@ P(t) = (1 - t)^3 \cdot P_0 + 3 \cdot (1 - t)^2 \cdot t \cdot P_1 + 3 \cdot (1 - 
 === B-spline
 
 Splajn / spline::
-Splajn stupně stem:[n] po částech definovaná polynomiální funkce stupně stem:[n-1] proměnné stem:[x]. <<bspline>>
+Splajn řádu stem:[n] je po částech definovaná polynomiální funkce stupně stem:[n-1] proměnné stem:[x]. <<bspline>>
 +
 [TIP]
 --
@@ -417,7 +417,7 @@ _Po částech definovaná / piecewise_ znamená, že má několik intervalů a p
 
 ---
 
-*Basis spline / B-spline* stupně stem:[n] je aproximační křivka / splajn daná sekvencí stem:[n] uzlů. Jako funkce vrací užitečné hodnoty jen mezi prvním a posledním uzlem, všude jinde je nulová. Svůj název dostala podle toho, že B-splajny slouží jako bázové funkce pro splajnové křivky.
+*Basis spline / B-spline* stupně stem:[n] je aproximační křivka / splajn daná sekvencí stem:[n+2] uzlů. Jako funkce vrací užitečné hodnoty jen mezi prvním a posledním uzlem, všude jinde je nulová. Svůj název dostala podle toho, že B-splajny slouží jako bázové funkce pro splajnové křivky.
 
 Lze ji definovat pomocí *Cox-de Boorovy* rekurzivní formule:
 
@@ -440,9 +440,9 @@ B_{i,n}(x) &= \textcolor{red}{\frac{x - t_i}{t_{i+n} - t_i}} B_{i,n-1}(x)
 \end{aligned}
 ++++
 
-Zatímco stem:[x] jde od stem:[t_i] k stem:[t_{i+n}], červený výraz začíná na 1 a klesá k 0.
+Zatímco stem:[x] jde od stem:[t_i] k stem:[t_{i+n}], červený výraz začíná na 0 a roste k 1.
 
-Podobně, zatímco stem:[x] jde od stem:[t_{i+1}] k stem:[t_{i+n+1}], modrý výraz začíná na 0 a roste k 1.
+Podobně, zatímco stem:[x] jde od stem:[t_{i+1}] k stem:[t_{i+n+1}], modrý výraz začíná na 1 a klesá k 0.
 
 Navíc platí stem:[\sum_{i=0}^{n} B_{i,n}(x) = 1].
 
@@ -453,7 +453,7 @@ Jejich užitečnost spočívá v tom, že libovolný splajn stupně stem:[n] dan
 S(x) = \sum_{i=0} c_i B_{i,n}(x)
 ++++
 
-NOTE: Uzlů je zpravidla víc než stem:[n+1], protože pak teprve máme víc než jeden B-spline, který kombinujeme.
+NOTE: Uzlů je zpravidla víc než stem:[n+2], protože pak teprve máme víc než jeden B-spline, který kombinujeme.
 
 Uniformní B-splajny::
 Uzly jsou rozloženy rovnoměrně. Tedy mezi každými dvěma uzly stem:[t_i] a stem:[t_{i+1}] je stejná vzdálenost stem:[h].
@@ -556,16 +556,16 @@ Dáno:
 * stem:[(m + 1) \times (n + 1)] řídících bodů stem:[\vec{P}_{i,j}].
 * stem:[m + 1] hodnot stem:[u_k] a stem:[n + 1] hodnot stem:[v_l].
 
-Platí, že stem:[\vec{P}(u_k, u_l) = \vec{P}_{k,l}] pro stem:[k = 0, 1, ..., m] a stem:[l = 0, 1, ..., n].
+Platí, že stem:[\vec{P}(u_k, v_l) = \vec{P}_{k,l}] pro stem:[k = 0, 1, ..., m] a stem:[l = 0, 1, ..., n].
 
 Interpolujeme vektorovým polynomem stem:[\vec{a}_{i,j}]:
 
 [stem]
 ++++
-\vec{P}(u, v) = \sum_{i = 0}^m \sum{j = 0}^n \vec{a}_{i,j} \cdot u^i \cdot v^j
+\vec{P}(u, v) = \sum_{i = 0}^m \sum_{j = 0}^n \vec{a}_{i,j} \cdot u^i \cdot v^j
 ++++
 
-V případě Lagrangeova polynomu je stem:[\vec{a}_{i,j} = \ell_i^m(u) \cdot \ell_j^n(v)].
+V případě Lagrangeova polynomu je stem:[\vec{P}(u, v) = \sum_{i = 0}^m \sum_{j = 0}^n \vec{P}_{i,j} \cdot \ell_i^m(u) \cdot \ell_j^n(v)].
 
 
 === Hermitovský plát
@@ -585,7 +585,7 @@ image::./img/szp05_hermite_plate_16.png[width=300]
 
 === Coonsovy pláty / Coonsovy plochy / Coons patch
 
-Plochy vzniknuvší interpolací mezi křivkami udávající jejich okraje. Dají se na sebe pěkně napojovat, právě protože jsou definovány svými okraji.
+Plochy vzniknuvší interpolací mezi křivkami udávajícími jejich okraje. Dají se na sebe pěkně napojovat, právě protože jsou definovány svými okraji.
 
 WARNING: Coonsovy pláty jsou *interpolační*, zatímco Coonsovy křivky jsou *aproximační*.
 
@@ -615,7 +615,7 @@ C
 = 0
 ++++
 
-Povrch je pak tvořen body stem:[C], které tuto rovnici splňují.
+Kde stem:[C = \begin{bmatrix} P(0, 0) & P(0, v) & P(0, 1) \\ P(u, 0) & P(u, v) & P(u, 1) \\ P(1, 0) & P(1, v) & P(1, 1) \end{bmatrix}]. Povrch je pak tvořen body stem:[P(u, v)], které tuto rovnici splňují.
 
 Explicitně se dá zapsat jako:
 
@@ -633,13 +633,13 @@ P(u, v) = \begin{bmatrix} 1 - u & u \end{bmatrix} \cdot \begin{bmatrix} P_{0, v}
 
 image::./img/szp05_bilinear.png[width=400]
 
-Zásadním nedostatek těchto ploch je, že není snadné vyjádřit tečné vektory na okrajích, a proto není snadné je napojovat na sebe.
+Zásadním nedostatkem těchto ploch je, že není snadné vyjádřit tečné vektory na okrajích, a proto není snadné je napojovat na sebe.
 --
 
 Bikubické Coonsovy pláty::
 +
 --
-Podobné bilineárním, ale používájí Hermitovské polynomy:
+Podobné bilineárním, ale používají Hermitovské polynomy:
 
 [stem]
 ++++
@@ -701,7 +701,7 @@ Kde stem:[B_i^m(u)] a stem:[B_j^n(v)] jsou Bernsteinovy polynomy.
 
 image::./img/szp05_bezier_plate.png[width=400]
 
-Při změně jendoho z bodů se změní celá plocha, proto se často více plátů spojuje dohromady. Pro spojitost stem:[G^0] se musí rovnat řídící body na okrajích. Pro stem:[G^0] musí tečné vektory na okrajích být lineárně závislé.
+Při změně jednoho z bodů se změní celá plocha, proto se často více plátů spojuje dohromady. Pro spojitost stem:[G^0] se musí rovnat řídící body na okrajích. Pro stem:[G^1] musí tečné vektory na okrajích být lineárně závislé.
 
 Zobrazují se rekurzivním dělením (patch splitting). Využívá se algoritmu de Casteljau.
 
@@ -720,7 +720,7 @@ Aproximační plochy analogické B-spline křivkám, ale se dvěma parametry.
 NURBS plochy::
 +
 --
-Standard v průmyslovém modelování. Umožňují definovat velké množstí ploch: free-form surfaces, plochy založené na přímkách a kuželosečkách, atd. <<nurbs>> Jsou invariantní k lineárním transformacím i k perspektivní projekci.
+Standard v průmyslovém modelování. Umožňují definovat velké množství ploch: free-form surfaces, plochy založené na přímkách a kuželosečkách, atd. <<nurbs>> Jsou invariantní k lineárním transformacím i k perspektivní projekci.
 
 [stem]
 ++++
@@ -737,7 +737,7 @@ R_{i,j}(u,v) = \frac {N_{i,n}(u) N_{j,m}(v) w_{i,j}} {\sum_{p=1}^k \sum_{q=1}^l 
 stem:[N_{i,n}(u)] a stem:[N_{j,m}(v)] jsou B-spline bázové funkce stupně stem:[n] a stem:[m]. stem:[w_{i,j}] jsou váhy.
 --
 
-TIP: NURBS plochy se využívají v modelovací technice _sweeping_ (šablonování), kdy se množina bodů pohybuje (posunuje, rotuje, ...) prostorem za vniku tělesa. <<sweeping>>
+TIP: NURBS plochy se využívají v modelovací technice _sweeping_ (šablonování), kdy se množina bodů pohybuje (posunuje, rotuje, ...) prostorem za vzniku tělesa. <<sweeping>>
 
 
 == Surface subdivision / rekurzivní dělení polygonů
@@ -749,7 +749,7 @@ Dělení dodržují nějaké pravidlo.
 +
 --
 * _Topologická pravidla_: udávají vztahy pro generování nových vrcholů, hran, atd. z topologie objektu.
-* _Geometrická pravidla_: generují nové vrcholy, hrany, atd. na základě intepolací sousedních vrcholů.
+* _Geometrická pravidla_: generují nové vrcholy, hrany, atd. na základě interpolací sousedních vrcholů.
 --
 
 Extraordinary vertices / mimořádné vrcholy::
@@ -773,7 +773,7 @@ Aproximuje původní mesh. Zachovává stem:[C^2], na mimořádných bodech ale 
 Doo-Sabin::
 +
 --
-Aproximuje původní mesh. Narozdíl od Catmull-Clark je založený na *bikvadratických* uniformních B-splinech.
+Aproximuje původní mesh. Na rozdíl od Catmull-Clark je založený na *bikvadratických* uniformních B-splinech.
 
 image::./img/szp05_doo_sabin.png[width=400]
 --
