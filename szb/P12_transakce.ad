@@ -64,7 +64,7 @@ Slouží k testování serializovatelnosti. Co vrchol, to transakce. Hrana z T1 
 Konfliktní serializovatelnost::
 Plán je serializovatelný podle konfliktu, pokud můžeme prohodit nekonfliktní instrukce tak, aby byly transakce provedeny po sobě (sériově).
 +
-Plán je konfliktně serializovatelný, pokud je precedenční graf acyklický (O(n^2)). Sériové pořadí získáme topologickým uspořádání.
+Plán je konfliktně serializovatelný, pokud je precedenční graf acyklický (stem:[O(n^2)]). Sériové pořadí získáme topologickým uspořádání.
 
 Pohledová serializovatelnost::
 Plán je pohledově serializovatelný pokud je pohledově ekvivalentní sériovému plánu. Tedy v obou těchto plánech nastává nebo nenastává čtení počáteční hodnoty, poslední zapsání stejné položky a čtení položky, které je výsledkem jiné transakce.
