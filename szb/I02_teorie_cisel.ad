@@ -82,8 +82,8 @@ Celé číslo stem:[a] dělí celé číslo stem:[b], právě když existuje cel
 
 === Dělitelnostní(TM) pojmy
 
-Největší společný delitěl::
-stem:[\text{GCD}(a, b)] je nejvetší stem:[c \in \mathbb{Z}] takové, že stem:[(c \mid a) \land (c \mid b)]. Zapisuje se taky jako stem:[(a, b)], což vůbec není matoucí.
+Největší společný dělitel::
+stem:[\text{GCD}(a, b)] je největší stem:[c \in \mathbb{Z}] takové, že stem:[(c \mid a) \land (c \mid b)]. Zapisuje se taky jako stem:[(a, b)], což vůbec není matoucí.
 
 Nejmenší společný násobek::
 stem:[\text{LCM}(a, b)] je nejmenší stem:[c \in \mathbb{Z}^+] takové, že stem:[(a \mid c) \land (b \mid c)].
@@ -94,7 +94,7 @@ Celá čísla stem:[a] a stem:[b] jsou _nesoudělná_, právě tehdy když 1 je 
 NOTE: 1 je nesoudělná se vším!
 
 Prvočíslo::
-Číslo stem:[p], které je dělitelé pouze číslem 1 a sebou samým. Nebo jinými slovy, stem:[p] není násobkem žádných dvou menších celých čísel různých od 1.
+Číslo stem:[p], které je dělitelné pouze číslem 1 a sebou samým. Nebo jinými slovy, stem:[p] není násobkem žádných dvou menších celých čísel různých od 1.
 
 Bezoutovy koeficienty::
 Čísla stem:[m, n] z věty výše. Počítají se jako vedlejší produkt Euklidova algoritmu.
@@ -220,7 +220,7 @@ Pro otestování zda stem:[n \in \mathbb{Z}] je prvočíslo existuje několik p�
 
 Teorie čísel má své využití zejména v oblasti šifrování a digitálních podpisů.
 
-=== Problém diskretního logaritmu
+=== Problém diskrétního logaritmu
 Kryptografie mnohdy spoléhá na výpočetní náročnost diskrétního logaritmu.
 
 Pro daný základ stem:[b \in \N] a číslo stem:[a \in \N] je diskrétní logaritmus číslo stem:[k \in \N] takové, že stem:[b^k = a], píšeme stem:[\log_b(a) = k].
@@ -229,10 +229,10 @@ Kryptografie nepoužívá všechna stem:[\N], ale jen nějakou cyklickou grupu o
 
 === Rivest-Shamir-Adleman (RSA)
 
-Asymetrická šifra používájící dva klíče: _veřejný_, který dáš všem, a _soukromý_, který si necháš pro sebe.
+Asymetrická šifra používající dva klíče: _veřejný_, který dáš všem, a _soukromý_, který si necháš pro sebe.
 
 Generování klíčů::
-1. Zvol dvě velká, ruzná prvočísla stem:[p] a stem:[q].
+1. Zvol dvě velká, různá prvočísla stem:[p] a stem:[q].
 2. stem:[n = p \cdot q].
 3. Spočítej stem:[\varphi(n) = (p-1)(q-1)].
 4. Zvol celé číslo stem:[e] menší než stem:[\varphi(n)] takové, že stem:[\text{GCD}(e, \varphi(n)) = 1].
@@ -291,7 +291,7 @@ Ověření::
 
 == Kódy
 
-Chyby při přenosu se dějí a úplně zabránit se jim nedá. Přenášená informace se ale dá transformovat _kódem_ tak, že poznáme, že k chybě došlo nebo ji dokonce můžeme opravit. Kódy využívají teorie čísel.
+Chyby při přenosu se dějí a úplně zabránit se jim nedá. Přenášená informace se ale dá transformovat _kódem_ tak, že poznáme, že k chybě došlo nebo ji dokonce můžeme opravit. Kódy využívají teorii čísel.
 
 Hammingova vzdálenost::
 Počet bitů, ve kterých se slova (posloupnosti bitů) liší.
@@ -304,7 +304,7 @@ Původní informace má délku stem:[k] bitů. Zakódovaná informace má délku
 Lineární kód je takový kód, kde lineární kombinace dvou kódových slov je opět kódové slovo.
 
 Generující matice::
-Linární kód lze reprezentovat generující maticí stem:[G] o stem:[n] řádcích a stem:[k] sloupcích, která funguje jako báze vektorového podprostoru kódových slov. Pro každé slovo stem:[u] je stem:[v = G \cdot u] kódové slovo.
+Lineární kód lze reprezentovat generující maticí stem:[G] o stem:[n] řádcích a stem:[k] sloupcích, která funguje jako báze vektorového podprostoru kódových slov. Pro každé slovo stem:[u] je stem:[v = G \cdot u] kódové slovo.
 
 Matice kontroly parity::
 Matice stem:[H] o stem:[n-k] řádcích a stem:[n] sloupcích, kde pro každé kódové slovo stem:[v] platí stem:[H \cdot v = \vec{0}]. Pokud stem:[G = \binom{P}{I_k}], pak stem:[H = (I_{n-k} \; P)] (stem:[I_x] je matice identity o velikosti stem:[x]).
