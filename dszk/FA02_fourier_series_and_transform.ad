@@ -5,27 +5,27 @@
 
 Fourier analysis::
 * Study of how general functions (e.g., on stem:[\Reals]) can be approximated by sums of simpler (e.g., trigonometric) functions.
-* Fourier's original motivation was to solve the _heat equation_, a partially differentiable equation.
-** A partially differentiable equation (PDE) involves multiple variables and one or more of their derivatives.
+* Fourier's original motivation was to solve the _heat equation_, a partial differential equation.
+** A partial differential equation (PDE) involves a function of multiple variables and one or more of its partial derivatives.
 ** _Example: I want to know what happens, when I put two rods of different temperatures into contact._
 
 == Fourier series
 
 Fourier series (FS)::
-Series expansion (CZ: rozvinutí nekonečné řady) of a periodic function into a sum of basis functions.
+Series expansion (CZ: rozvinutí v nekonečnou řadu) of a periodic function into a sum of basis functions.
 +
 --
 * For basis functions, it uses stem:[\sin] and stem:[\cos] functions with a whole number frequency.
 * Foundation for _Fourier analysis_ and expansion of periodic functions in general.
 * Simple mathematical tool for approximation of periodic functions.
 * The stem:[F(k)] coefficients are called _frequency spectrum_.
-* Each stem:[F(k)] coefficient is the projection of the stem:[k]-th basis function onto stem:[f].
+* Each stem:[F(k)] coefficient is the projection of stem:[f] onto the stem:[k]-th basis function.
 * It answers the question: _"How important is this basis function in the grand scheme of stem:[f]?"_
 * Typically, we use a stem:[\log] scale for visualization of the coefficients.
 --
 
-Fourier series on stem:[\pi]-periodic functions::
-Any stem:[\pi]-period function stem:[f] can be expanded in the following way:
+Fourier series on stem:[2\pi]-periodic functions::
+Any stem:[2\pi]-periodic function stem:[f] can be expanded in the following way:
 +
 [stem]
 ++++
@@ -49,7 +49,7 @@ f(x) &= \sum_{k=0}^\infty (\textcolor{blue}{a_k} \cos(kx) + \textcolor{red}{b_k}
 --
 
 Fourier series on L-periodic functions::
-Similar to stem:[\pi]-periodic functions, but we multiply stem:[k] by stem:[\frac{2\pi}{L}], where stem:[L \in \reals]:
+Similar to stem:[2\pi]-periodic functions, but we multiply stem:[k] by stem:[\frac{2\pi}{L}], where stem:[L \in \reals]:
 +
 [stem]
 ++++
@@ -81,7 +81,7 @@ f(x) &= \sum_{k=-\infty}^\infty F(k) \cdot e^{ikx} \\
 
 x &\in \langle -\pi, \pi \rangle \\
 
-F(x) &= \frac{\langle f(x), e^{ikx} \rangle}{\langle e^{ikx}, e^{ikx} \rangle}
+F(k) &= \frac{\langle f(x), e^{ikx} \rangle}{\langle e^{ikx}, e^{ikx} \rangle}
 
 \end{aligned}
 ++++
@@ -104,7 +104,7 @@ Expansion/Frequency -> Time:
 +
 [stem]
 ++++
-f(x) = \sum_{k=-\infty}^{\infty} F(k) \cdot e^{-\frac{2\pi}{L} ikx}
+f(x) = \sum_{k=-\infty}^{\infty} F(k) \cdot e^{\frac{2\pi}{L} ikx}
 
 ~~\text{where}~~
 
@@ -115,7 +115,7 @@ Time -> Frequency:
 +
 [stem]
 ++++
-F(x) = \frac{1}{L} \int_{-\frac{L}{2}}^{\frac{L}{2}} f(x) \cdot e^{-\frac{2\pi}{L} ikx} dx
+F(k) = \frac{1}{L} \int_{-\frac{L}{2}}^{\frac{L}{2}} f(x) \cdot e^{-\frac{2\pi}{L} ikx} dx
 
 ~~\text{where}~~
 
@@ -127,7 +127,7 @@ Why use complex numbers in the Fourier series and Fourier transform?::
 --
 1. They simplify the formula:
 ** stem:[\cos(kx) + i \cdot \sin(kx) = e^{ikx}] (Euler's formula)
-2. With them, FT is can be solved linearly and expressed using matrix multiplication. Without them, it's an optimization problem that must be solved numerically.
+2. With them, FT can be solved linearly and expressed using matrix multiplication. Without them, it's an optimization problem that must be solved numerically.
 ** If we used real numbers and, for example, stem:[\sin(km - \alpha)] as the basis function, we would not be able to use matrix multiplication and would have to find stem:[\alpha] numerically.
 3. Complex numbers also symbolize rotation, which makes for a nice intuitive explanation (see below).
 --
@@ -196,7 +196,7 @@ _Forward_ transform (time -> frequency):
 +
 [stem]
 ++++
-F(\omega) = \int_{-\infty}^{\infty} f(x) \cdot e^{-i\omega x}
+F(\omega) = \int_{-\infty}^{\infty} f(x) \cdot e^{-i\omega x} dx
 
 ~~\text{where}~~
 
@@ -222,7 +222,7 @@ Coefficients of the Fourier transform::
 ** phase stem:[\varphi_\omega] -- controls the phase shift of basis function stem:[e^{i\omega x}]
 
 Spectral density::
-Plot of stem:[F(\omega)] for stem:[\omega \in (-\infty, \infty)].
+Plot of stem:[|F(\omega)|] for stem:[\omega \in (-\infty, \infty)].
 +
 image::./img/fa02_spectral_density.png[]
 
@@ -249,7 +249,7 @@ Properties of the Fourier transform::
 +
 [stem]
 ++++
-\mathcal{F}\lbrack f(x-\textcolor{red}{a}) \rbrack (\omega) = \textcolor{red}{e^{-2 \pi \cdot i \cdot a \omega}} F(\omega)
+\mathcal{F}\lbrack f(x-\textcolor{red}{a}) \rbrack (\omega) = \textcolor{red}{e^{-i \cdot a \omega}} F(\omega)
 ++++
 +
 * **Scaling** -- Narrowing in the time domain causes widening in the frequency domain, and vice versa:
@@ -266,10 +266,10 @@ Properties of the Fourier transform::
 \begin{aligned}
 
 \mathcal{F}\left\lbrack \textcolor{red}{\frac{\partial}{\partial x}} f(x) \right\rbrack
-  &= \textcolor{red}{i \cdot \omega} \cdot F(\omega)
+  &= \textcolor{red}{i \cdot \omega} \cdot F(\omega) \\
   
-\mathcal{F}\left\lbrack \textcolor{red}{\frac{\partial}{\partial^2 x}} f(x) \right\rbrack
-  &= \textcolor{red}{i \cdot \omega^2} \cdot F(\omega)
+\mathcal{F}\left\lbrack \textcolor{red}{\frac{\partial^2}{\partial x^2}} f(x) \right\rbrack
+  &= \textcolor{red}{(i \cdot \omega)^2} \cdot F(\omega)
 
 \end{aligned}
 ++++
@@ -294,7 +294,7 @@ Given two signals stem:[f] and stem:[g] and their Fourier transforms stem:[F] an
 +
 --
 * stem:[\mathcal{F}(f * g) = F \cdot G]
-* stem:[\mathcal{F}(f \cdot g) = F * G]
+* stem:[\mathcal{F}(f \cdot g) = \frac{1}{2\pi} F * G]
 --
 +
 where 'stem:[*]' stands for a _convolution_ and 'stem:[\cdot]' for point-wise multiplication.
@@ -315,7 +315,7 @@ Discrete time Fourier Transform (DTFT)::
 +
 --
 * We sample the time domain.
-* In other words, we turn discrete samples that are evenly-spaced in time into a continous function.
+* In other words, we turn discrete samples that are evenly-spaced in time into a continuous function.
 * Under the _Nyquist-Shannon sampling theorem_ we can, under certain conditions, recover the original continuous signal from the samples.
 * Theoretical tool used in mathematics but not in signal processing.
 --
@@ -333,7 +333,7 @@ frequency -> time:
 +
 [stem]
 ++++
-f(k) = \frac{1}{2\pi} \int_{-\infty}^{\infty} F(\omega) \cdot e^{i \omega k} d\omega
+f(k) = \frac{1}{2\pi} \int_{-\pi}^{\pi} F(\omega) \cdot e^{i \omega k} d\omega
 ~~\text{where}~~
 k = -\infty, ..., \infty
 ++++
@@ -349,42 +349,42 @@ Given a discrete 1D signal stem:[f] of length stem:[N] (stem:[|f| = N]), let ste
 +
 [stem]
 ++++
-\varphi_k(n) = \frac{1}{\sqrt{N}} e^{\frac{2\pi n k}{N}} = \frac{1}{\sqrt{N}}\left( \cos\frac{2\pi n k}{N} + i \sin \frac{2\pi n k}{N} \right)
+\varphi_k(n) = \frac{1}{\sqrt{N}} e^{\frac{2\pi i n k}{N}} = \frac{1}{\sqrt{N}}\left( \cos\frac{2\pi n k}{N} + i \sin \frac{2\pi n k}{N} \right)
 ++++
 +
 where:
 +
 --
-* stem:[n \in {0, ..., N-1}] is the index (position)
-* stem:[k \in {0, ..., N-1}] is frequency (speed of oscillation)
+* stem:[n \in \{0, ..., N-1\}] is the index (position)
+* stem:[k \in \{0, ..., N-1\}] is frequency (speed of oscillation)
 --
 +
 Then a projection of stem:[f] into stem:[\varphi_k] basis would be:
 +
 [stem]
 ++++
-\langle f, \varphi_k \rangle = \sum_{n=0}^{N-1} f(n) \cdot \overline{\varphi_k(n)} = \sum_{n=0}^{N-1} f(n) \cdot \frac{1}{\sqrt{N}} \cdot e^{-\frac{2\pi}{N} k n}
+\langle f, \varphi_k \rangle = \sum_{n=0}^{N-1} f(n) \cdot \overline{\varphi_k(n)} = \sum_{n=0}^{N-1} f(n) \cdot \frac{1}{\sqrt{N}} \cdot e^{-\frac{2\pi}{N} i k n}
 ++++
 +
 When the constant is extracted, we obtain the _forward 1D DFT_:
 +
 [stem]
 ++++
-F(k) = \langle f, \varphi_k \rangle = \frac{1}{\sqrt{N}} \sum_{n=0}^{N-1} f(n) \cdot e^{-\frac{2\pi}{N} k n}
+F(k) = \langle f, \varphi_k \rangle = \frac{1}{\sqrt{N}} \sum_{n=0}^{N-1} f(n) \cdot e^{-\frac{2\pi}{N} i k n}
 ++++
 +
 _Inverse 1D DFT_ (expansion):
 +
 [stem]
 ++++
-f(n) = \frac{1}{\sqrt{N}} \sum_{k=0}^{N-1} F(k) \cdot e^{\frac{2\pi}{N} k n}
+f(n) = \frac{1}{\sqrt{N}} \sum_{k=0}^{N-1} F(k) \cdot e^{\frac{2\pi}{N} i k n}
 ++++
 +
 NOTE: If we define stem:[\varphi_k] without the stem:[\frac{1}{\sqrt{N}}], the forward transform would have no factor in the front, and the inverse would have stem:[\frac{1}{N}] similar to the L-periodic FS above.
 
 Root of unity::
 * A complex number that yields 1, when raised to some power stem:[n].
-* An n-th root of unit is stem:[z \in \Complex] where stem:[z^n = 1].
+* An n-th root of unity is stem:[z \in \Complex] where stem:[z^n = 1].
 * Any integer power of an n-th root of unity is also an n-th root of unity: stem:[(z^k)^n = z^{kn} = (z^n)^k = 1^k = 1].
 
 DFT in matrix notation::
@@ -406,7 +406,7 @@ A = \frac{1}{\sqrt{N}}
 1   & 1           & 1                 & \dots   & 1 \\
 1   & \psi^1      & \psi^2            & \dots   & \psi^{N-1} \\
 1   & \psi^2      & \psi^{2 \cdot 2}  & \dots   & \psi^{(N-1)2} \\
-1   & \vdots      & \vdots            & \ddots  & \vdots \\
+\vdots & \vdots   & \vdots            & \ddots  & \vdots \\
 1   & \psi^{N-1}  & \psi^{2(N-1)}     & \dots   & \psi^{(N-1)(N-1)} \\
 \end{bmatrix}
 ++++
@@ -422,7 +422,7 @@ F(0) \equiv \frac{1}{\sqrt{N}} \sum_{n=0}^{N-1} f(n) \cdot e^{-\frac{2\pi}{N} i 
   = \frac{1}{\sqrt{N}} \sum_{n=0}^{N-1} f(n)
 ++++
 * stem:[F(1) \dots F(N-1)] are the "alternating current (AC)" terms
-* stem:[F(\frac{N-1}{2})] corresponds to the highest frequency in stem:[f] (because of aliasing)
+* stem:[F(\lfloor\frac{N}{2}\rfloor)] corresponds to the highest frequency in stem:[f] (because of aliasing)
 
 Properties of DFT::
 * **_Periodicity_**
@@ -435,8 +435,8 @@ F(k \textcolor{red}{+ N}) = F(k)
 ++++
 +
 * **_Oddness and evenness_**
-** DFT of an even function missed the imaginary part (stem:[\sin] waves)
-** DFT of an odd function missed the real part (stem:[\cos] waves)
+** DFT of an even function misses the imaginary part (stem:[\sin] waves)
+** DFT of an odd function misses the real part (stem:[\cos] waves)
 * **_Shift_**
 +
 [stem]
@@ -456,11 +456,11 @@ F(-k) = \overline{F(k)}
 +
 [stem]
 ++++
-\mathcal{F}\lbrack \alpha f(n) + \beta g(n) \rbrack = \alpha \mathcal{F} \lbrack F(n) \rbrack + \beta \mathcal{F} \lbrack g(n) \rbrack
+\mathcal{F}\lbrack \alpha f(n) + \beta g(n) \rbrack = \alpha \mathcal{F} \lbrack f(n) \rbrack + \beta \mathcal{F} \lbrack g(n) \rbrack
 ++++
 +
 * **_Convolution theorem_**
-** It's more effective to to a DFT followed by an IDFT than to do a convolution, but we need a long enough signal!
+** It's more efficient to do a DFT followed by an IDFT than to do a convolution, but we need a long enough signal!
 +
 [stem]
 ++++
@@ -484,7 +484,7 @@ Proof of periodicity of DFT::
 +
 [stem]
 ++++
-F(k + N) = f(k)
+F(k + N) = F(k)
 ++++
 +
 **_Proof:_**
@@ -534,7 +534,7 @@ Proof of linearity of DFT::
 
 &= \frac{1}{\sqrt{N}} \sum_{m=0}^{N-1} \lbrack \alpha f(m) + \beta g(m) \rbrack e^{-\frac{2\pi i m k}{N}} \\
 
-&= \alpha \frac{1}{\sqrt{N}} \sum_{m=0}^{N-1} f(m) e^{\frac{2\pi i m k}{N}} + \beta \frac{1}{\sqrt{N}} \sum_{m=0}^{N-1} g(m) e^{\frac{2\pi i m k}{N}} \\
+&= \alpha \frac{1}{\sqrt{N}} \sum_{m=0}^{N-1} f(m) e^{-\frac{2\pi i m k}{N}} + \beta \frac{1}{\sqrt{N}} \sum_{m=0}^{N-1} g(m) e^{-\frac{2\pi i m k}{N}} \\
 
 &= \alpha \mathcal{F} \lbrack f(m) \rbrack (k) + \beta \mathcal{F}\lbrack g(m) \rbrack (k)
 
@@ -557,7 +557,7 @@ where stem:[\delta] is Kronecker delta (not Dirac delta).
 
 Hamming window::
 * A solution to the "false edge" problem of DFT periodicity.
-* We blur the edges of the frequency domain (using a convolution).
+* We suppress the edges of the signal in the time domain by multiplying it with the window (i.e., a convolution in the frequency domain).
 
 Mixing console::
 Allows to limit/enhance specific ranges of frequencies.
@@ -594,14 +594,14 @@ F(k) = \dots = F^e(k) + \psi^k F^o(k)
 \end{aligned}
 ++++
 +
-2. Stretch the even signal to the size of the original signal. There is now a zero at every odd index. The FFT of the streched signal is the same as before, but repeated twice.
+2. Stretch the even signal to the size of the original signal. There is now a zero at every odd index. The FFT of the stretched signal is the same as before, but repeated twice.
 +
 [stem]
 ++++
 \mathcal{F}\lbrack f_0~0~f_2~0~f_4~0~f_6~0 \rbrack = \frac{1}{\sqrt{2}} \lbrack A~B~C~D~A~B~C~D \rbrack
 ++++
 +
-3. Stretch the odd signal to the size of the original signal and shift it one to the left. The FFT of the stretched and shifted signal is the same as before, but repeated twice and phase-shifted.
+3. Stretch the odd signal to the size of the original signal and shift it one to the right. The FFT of the stretched and shifted signal is the same as before, but repeated twice and phase-shifted.
 +
 [stem]
 ++++
@@ -636,7 +636,7 @@ Low-pass filter::
 
 High-pass filter::
 * Linear filter
-* High frequences pass through. Low get suppressed.
+* High frequencies pass through. Low get suppressed.
 * Examples: 1st and 2nd derivatives
 
 Sampling::
@@ -645,7 +645,7 @@ Sampling::
 * In spatial/time domain, sampling of signal stem:[f] is multiplication by sampling (i.e., _comb_) function stem:[|||].
 * In Fourier domain, sampling is convolution of stem:[\mathcal{F}(f)] and stem:[\mathcal{F}(|||)].
 ** Convolution with Dirac impulses, replicates stem:[\mathcal{F}(f)] (much like in DTFT).
-* To properly sample a continuous function, it has to have an frequency upper bound, otherwise the frequency spectrum will be cut off.
+* To properly sample a continuous function, it has to have a frequency upper bound, otherwise the frequency spectrum will be cut off.
 * The sampling frequency is limited from the lower end by us not wanting to lose information, and from the upper end by reasonability.
 * The comb function density must be high enough to guarantee proper sampling.
 --
@@ -664,13 +664,13 @@ Phenomenon occurring when a continuous signal is sampled at a rate insufficient 
 --
 * It happens when the Nyquist-Shannon condition is broken.
 ** When the sampling frequency is not high enough (e.g., wagon wheel effect).
-** When the signal is not badlimited (e.g., far horizon).
+** When the signal is not bandlimited (e.g., far horizon).
 --
 +
 image::./img/fa02_aliasing.png[]
 
 Prefiltering::
-A solution to aliasing, where we apply a **harware-based** low-pass filter before sampling the continuous signal, effectivelly lowering the upper bound of its frequencies.
+A solution to aliasing, where we apply a **hardware-based** low-pass filter before sampling the continuous signal, effectively lowering the upper bound of its frequencies.
 
 Resampling::
 Changing the sampling frequency of an already sampled signal, preferably without introducing aliasing.
@@ -696,7 +696,7 @@ During implementation:
 
 g(n) &= \sum_k f(k) \rho(n, k) \\
 
-\rho(n, k) &= \int p(n-t)t(\gamma^{-1}(t)-k) dt
+\rho(n, k) &= \int p(n-t)r(\gamma^{-1}(t)-k) dt
 
 \end{aligned}
 ++++
@@ -709,11 +709,11 @@ where
 * stem:[p(x)] is a (lowpass) prefilter
 * stem:[\rho(n, k)] is called a _resampling filter_
 * stem:[\gamma(u)] is the warping function (i.e., mapping from one coordinate system to another)
-* If stem:[\gamma] is affine (linear + shift), then stem:[\rho(n, k) = p(\gamma^{-1}(n)-k)*(\gamma^{-1}(n)-k))]
+* If stem:[\gamma] is affine (linear + shift), then stem:[\rho(n, k) = p(\gamma^{-1}(n)-k)*r(\gamma^{-1}(n)-k)]
 --
 
 Postfiltering/supersampling::
-If stem:[\gamma] is not affine, the resampling filter stem:[\rho(n, k)] is space-variant. In that case, we do actually have to reconstruct the continous signal from the original discrete signal, warp it, sample it at _very high resolution_ to avoid aliasing, and the _postfilter_ it to produce a lower resolution output signal. The convolution happens at the very end.
+If stem:[\gamma] is not affine, the resampling filter stem:[\rho(n, k)] is space-variant. In that case, we do actually have to reconstruct the continuous signal from the original discrete signal, warp it, sample it at _very high resolution_ to avoid aliasing, and then _postfilter_ it to produce a lower resolution output signal. The convolution happens at the very end.
 
 
 == Fourier Transform in 2D
@@ -781,7 +781,7 @@ Prove that Fourier transform is a linear mapping.::
 See proof of linearity for DFT above. It's the same except there are integrals instead of sums.
 
 Describe the spectral density plot.::
-A chart with two axes: x = intensity, y = frequency. Similar to a histogram.
+A chart with two axes: x = frequency, y = intensity. Similar to a histogram.
 
 Which frequencies dominate in the Gaussian plot?::
 Low frequencies, around 0.
@@ -796,7 +796,7 @@ Which frequencies are enhanced if we apply a derivative to an input signal?::
 High frequencies. Higher with every derivation.
 
 Define a discrete Fourier basis function with frequency stem:[k] and overall length stem:[N].::
-In FT, it would be stem:[\varphi_k(t) = e^{ikt}] (where stem:[t \in \reals] replaces length stem:[N]), so in DFT it is stem:[\varphi_k\lbrack n \rbrack = \frac{1}{\sqrt{N}} \cdot e^{i\frac{2\pi}{N}kn}] where stem:[n \in 0, ..., N-1]. (stem:[\varphi_k] is a column vector.) stem:[\frac{1}{\sqrt{N}}] is added for normalization.
+In FT, it would be stem:[\varphi_k(t) = e^{ikt}] (where stem:[t \in \reals] replaces length stem:[N]), so in DFT it is stem:[\varphi_k\lbrack n \rbrack = \frac{1}{\sqrt{N}} \cdot e^{i\frac{2\pi}{N}kn}] where stem:[n \in \{0, ..., N-1\}]. (stem:[\varphi_k] is a column vector.) stem:[\frac{1}{\sqrt{N}}] is added for normalization.
 +
 NOTE: This is how the basis functions would appear in the _inverse_ DFT, since that's derived from FS. In _forward_ FT, a _complex conjugate_ is used because of how dot products work with complex numbers, therefore there is a **negative sign** in front of stem:[i].
 
@@ -814,6 +814,8 @@ There is no point in having basis functions with frequency greater than stem:[N]
 
 = 
 
+\frac{1}{\sqrt{2}}
+
 \begin{bmatrix}
 
 e^{-i\frac{2\pi}{2} \cdot 0 \cdot 0} & e^{-i\frac{2\pi}{2} \cdot 0 \cdot 1} \\
@@ -823,6 +825,8 @@ e^{-i\frac{2\pi}{2} \cdot 1 \cdot 0} & e^{-i\frac{2\pi}{2} \cdot 1 \cdot 1} \\
 \end{bmatrix}
 
 =
+
+\frac{1}{\sqrt{2}}
 
 \begin{bmatrix}
 
@@ -847,7 +851,7 @@ What happens in Fourier domain if the signal samples are interleaved with zeros?
 The values repeat because it's periodic.
 
 Prove that DFT is a linear mapping.::
-See _Proof of linarity of DFT_ above.
+See _Proof of linearity of DFT_ above.
 
 Why does scaling not work in the case of DFT?::
 Because the discrete world is not infinitely scalable like real numbers are.
