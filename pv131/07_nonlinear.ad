@@ -10,7 +10,7 @@ Ne. Představte si za I šachovnici, za A max filtr a za B min filtr. (Viz slide
 Mějme 2D diskrétní obrázek stem:[I], 2D nelineární filtr stem:[A] a 2D lineární filtr stem:[B]. Rozhodněte, zda
 platí stem:[A(B(I))=B(A(I))].
 
-Ne. Představte si zašumelý obrázek, za A median a za B gaussian. (Viz slide č. 47.)
+Ne. Představte si zašuměný obrázek, za A median a za B gaussian. (Viz slide č. 47.)
 
 [.question]
 Vysvětlete princip efektivní implementace 1D mediánového filtru pomocí klouzajícího okna.

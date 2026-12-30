@@ -58,4 +58,4 @@ Marker::
 Pixel nebo malá skupina pixelů, která spadá do oblasti, jejíž segment chceme. V případě watershedu jsou markery místa
 odkud voda stoupá.
 
-U kávových zrnek se markery nejspíš dají najít pomocí prahovaní a eroze.
+U kávových zrnek se markery nejspíš dají najít pomocí prahování a eroze.
