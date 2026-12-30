@@ -99,6 +99,7 @@ DTS s exponenciálním počtem kroků.
 stem:[\bigcup_{k \in \N} \TIME(2^{n^k})]
 +
 Příklady:
++
 * Problém zastavení v nejvýše stem:[k] krocích.
 
 NEXPTIME::
