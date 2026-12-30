@@ -14,9 +14,9 @@ A vector space stem:[V] over a field stem:[\mathbb{K}] is a set with operations 
 | Neutral element wrt. addition | stem:[(\exists 0 \in V)(a + 0 = a)]
 | Inverse element wrt. addition | stem:[(\exists d \in V)(a + d = 0)]
 | -- | --
-| Distributivity of multiplying a vector by a scalar wrt. to **vector** addition | stem:[x \cdot (a + b) = x \cdot a + x \cdot b]
-| Distributivity of multiplying a vector by a scalar wrt. to **scalar** addition | stem:[(x + y) \cdot a = x \cdot a + y \cdot a]
-| Associativity of multiplication | stem:[(a \cdot b) \cdot c = a \cdot (b \cdot c)]
+| Distributivity of multiplying a vector by a scalar wrt. **vector** addition | stem:[x \cdot (a + b) = x \cdot a + x \cdot b]
+| Distributivity of multiplying a vector by a scalar wrt. **scalar** addition | stem:[(x + y) \cdot a = x \cdot a + y \cdot a]
+| Associativity of multiplication | stem:[(x \cdot y) \cdot a = x \cdot (y \cdot a)]
 | Neutral element wrt. multiplication | stem:[(\exists 1 \in \mathbb{K})(1 \cdot a = a)]
 |===
 
@@ -34,12 +34,12 @@ Geometrically, it's a projection of stem:[u] into stem:[v]. A number that descri
 --
 * Two vectors are _orthogonal_ iff stem:[\langle u, v \rangle = 0].
 * With complex numbers, we have to conjugate stem:[v] (hence the overline).
-* stem:[\langle v, v \rangle = |v|] (length of vector stem:[v]).
+* stem:[\sqrt{\langle v, v \rangle} = |v|] (length of vector stem:[v]).
 * A vector stem:[v] is normalized (or unit) if stem:[|v| = 1].
 --
 
 Basis::
-A Euclidian vector space stem:[V] can be generated using a finite set of vectors that form the _basis_ stem:[\{u_1, u_2, ..., u_n\}]. For every stem:[v \in V], stem:[v = a_1 u_1 + a_2 u_2 + ... + a_n u_n], where stem:[a_i \in \mathbb{K}].
+A Euclidean vector space stem:[V] can be generated using a finite set of vectors that form the _basis_ stem:[\{u_1, u_2, ..., u_n\}]. For every stem:[v \in V], stem:[v = a_1 u_1 + a_2 u_2 + ... + a_n u_n], where stem:[a_i \in \mathbb{K}].
 +
 --
 * A basis is _orthonormal_ if all of its vectors are both normalized and orthogonal to each other.
@@ -77,7 +77,7 @@ Function space::
 A set of functions between two sets.
 
 Inner product (in function spaces)::
-* Discerete:
+* Discrete:
 +
 [stem]
 ++++
@@ -113,7 +113,7 @@ f(m) = \sum_{k=1}^{N} a_k \varphi_k(m)
 --
 
 Expansion of continuous functions::
-Any continous function stem:[f] can be uniquely expanded into mutually orthogonal functions stem:[\varphi_k, k \in \N]:
+Any continuous function stem:[f] can be uniquely expanded into mutually orthogonal functions stem:[\varphi_k, k \in \N]:
 +
 [stem]
 ++++
@@ -160,7 +160,7 @@ Kronecker delta::
 ++++
 
 Dirac delta::
-Contiguous equivalent to the Kronecker delta. Also known as the _unit impulse_:
+Continuous equivalent of the Kronecker delta. Also known as the _unit impulse_:
 +
 [stem]
 ++++
@@ -178,7 +178,7 @@ Contiguous equivalent to the Kronecker delta. Also known as the _unit impulse_:
 
 \;\\
 
-\int_{\infty}^{\infty} \delta(x) dx = 1
+\int_{-\infty}^{\infty} \delta(x) dx = 1
 
 \end{aligned}
 ++++
@@ -210,7 +210,7 @@ What is the unitary/orthogonal matrix?::
 A matrix whose inversion is the same as its conjugate transpose.
 
 What is the difference between basis vector and basis function?::
-A discrete function is a N-dimensional vector. A continous function is a (possibly) (uncountably) infinite vector.
+A discrete function is an N-dimensional vector. A continuous function is a (possibly) (uncountably) infinite vector.
 
 Explain the meaning of expansion coefficients.::
 They measure the "significance" of the respective basis function used in the expansion.
