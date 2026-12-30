@@ -13,7 +13,7 @@ _VV035, VV036_
 Model::
 Model je komplikované slovo s mnoha významy:
 +
-[quote, Mirriam-Webster]
+[quote, Merriam-Webster]
 ____
 *model*, noun
 
@@ -64,7 +64,7 @@ Mnohoúhelníková síť.
 High-poly mesh::
 Model s velkým množstvím polygonů. Typicky se jedná o model, který je určen např. pro pre-renderované cutscény a nikoliv pro hraní.
 +
-Bývájí výsledkem *sculptingu* v programech jako je ZBrush či Mudbox.
+Bývají výsledkem *sculptingu* v programech jako je ZBrush či Mudbox.
 +
 .Arachnid humanoid bust by link:https://yeaaa.artstation.com/projects/zRW1L[Alexander Tobler]
 image::./img/vph08_high_poly_mesh.jpg[width=500rem]
@@ -88,7 +88,7 @@ TIP: Pro základní topologické pojmy viz link:../3d-modelovani-a-datove-strukt
 Meshflow::
 Logické uspořádání hran a polygonů v mnohoúhelníkové síti.
 +
-NOTE: Nepovedlo se mi tenhle termín najít jinde než ve slidech pro VV035/VV036. Zdá se mi, že je to v zásadě synononymum pro _topologii_.
+NOTE: Nepovedlo se mi tenhle termín najít jinde než ve slidech pro VV035/VV036. Zdá se mi, že je to v zásadě synonymum pro _topologii_.
 
 Quad topologie::
 Při modelování (nejen postav) se snažíme, aby všechny polygony byly quady (čtyřúhelníky). Je to zejména proto, že subdivision na nich funguje lépe, a _3D artisti_ dokáží lépe odhadnout, co se s nimi při takových operacích stane.
@@ -171,7 +171,7 @@ Proces přenosu detailů z (typicky high-poly) modelu na jiný (typicky low-poly
 == Kostra modelu
 
 Kostra / skeleton / rig::
-Hierarchická struktura kostí (bones), jenž popisují, kde je možné model ohnout a animovat.
+Hierarchická struktura kostí (bones), jež popisují, kde je možné model ohnout a animovat.
 +
 .Rig of Atlas from Portal 2 by Oliver Simmonet
 image::./img/vph08_rigging.webp[width=500rem]

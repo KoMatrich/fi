@@ -98,7 +98,7 @@ Má velikost danou rozlišením okna a `glDepthRange`. Ve _výchozím nastavení
 +
 OpenGL převádí NDC do window space pomocí _viewport_ transformace.
 +
-WARNING: Počátek (origin) viewport space je *vlevo dole* a má ve výchozím nastavení má souřadnice stem:[(0, 0)]. <<viewport>>
+WARNING: Počátek (origin) viewport space je *vlevo dole* a má ve výchozím nastavení souřadnice stem:[(0, 0)]. <<viewport>>
 
 OpenGL handedness::
 NDC v OpenGL je *left-handed*. Nicméně v OpenGL panuje konvence, že world space a camera space jsou *right-handed* (např. s `glm`). K přechodu dochází překlopením směru osy stem:[Z] použitím projekční matice (stem:[P]). <<coordinate-systems>> V OpenGL tedy platí:
@@ -163,12 +163,12 @@ Fáze, kdy aplikace vytvoří popis vertexových dat, která posléze předá Op
 Vertex shader (VS)::
 Umožňuje programátorovi upravit data per vertex. Je spuštěn *jednou*, *paralelně* pro každý vertex.
 
-Tesselation::
+Tessellation::
 Volitelně umožňuje předaný patch rozdělit na více menších primitiv (subdivision). Skládá se z:
 +
 --
 * _Tessellation Control Shader_ (TCS): spuštěn jednou pro každý vertex výstupního patche a definuje míru, do jaké je patch rozdělen.
-* _Tesselation Evaluation Shader_ (TES): je pak zodpovědný za interpolaci dat pro každý nový vertex.
+* _Tessellation Evaluation Shader_ (TES): je pak zodpovědný za interpolaci dat pro každý nový vertex.
 --
 
 Geometry shader (GS)::
@@ -234,7 +234,7 @@ TIP: Tenhle test se nemusí nutně stát až po FS. OpenGL se dá nastavit tak, 
 ---
 
 Compute shader::
-Shader, který není součástí vykreslovácí pipeline, neboť neslouží k vykreslování ale obecným výpočtům na GPU.
+Shader, který není součástí vykreslovací pipeline, neboť neslouží k vykreslování ale obecným výpočtům na GPU.
 
 == Shadow mapy
 
@@ -284,12 +284,12 @@ Pokrývají blízké oblasti scény více texely pomocí textur s různými rozl
 image::./img/vph07_cascaded_shadow_maps.png[width=500rem]
 
 Soft shadow maps -- Percentage-Closer Filtering (PCF)::
-Rozmazává stíny uniformě fixním kernelem. <<pa010-2021>>
+Rozmazává stíny uniformně fixním kernelem. <<pa010-2021>>
 +
 image::./img/vph07_soft_shadows_pcf.png[width=500rem]
 
 Soft shadow maps -- Percentage-Closer Soft Shadows (PCSS)::
-Počítá šíři penumbry pomocí velikosti světla, odhadu vzdálenosti blockeru (světlo-blokujícího objektu) od světla, a vzdálenosti mezi recieverem (objektem na který světlo dopadá) a blockerem. <<pa010-2021>>
+Počítá šíři penumbry pomocí velikosti světla, odhadu vzdálenosti blockeru (světlo-blokujícího objektu) od světla, a vzdálenosti mezi receiverem (objektem na který světlo dopadá) a blockerem. <<pa010-2021>>
 +
 [stem]
 ++++
@@ -332,7 +332,7 @@ Nevýhody:
 
 === Ambient occlusion
 
-Ambient occlusion approximuje, jak moc je objekt vystaven ambientním světlu. Jinými slovy jak moc by měl být objekt v daném místě tmavý kvůli okolním objektům. Pokud používáme ray-tracing máme ambient occlusion "zadarmo", jelikož paprsky narazí na okolní objekty. Pokud nemáme ray tracing, můžeme použít nějakou fintu.
+Ambient occlusion aproximuje, jak moc je objekt vystaven ambientnímu světlu. Jinými slovy jak moc by měl být objekt v daném místě tmavý kvůli okolním objektům. Pokud používáme ray-tracing máme ambient occlusion "zadarmo", jelikož paprsky narazí na okolní objekty. Pokud nemáme ray tracing, můžeme použít nějakou fintu.
 
 .link:https://web.archive.org/web/20211116202320/https://www.nvidia.com/en-gb/geforce/technologies/hbao-plus/technology/[NVidia HBAO+]
 image::./img/vph07_ambient_occlusion.jpg[width=500rem]
