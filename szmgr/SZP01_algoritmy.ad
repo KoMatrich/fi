@@ -73,7 +73,7 @@ Zjednodušeně jde o to přetransformovat rekurzi na cykly. Pěkný vedlejším 
 ==== Problémy
 
 Weighted interval scheduling::
-Z množiny stem:[n] intervalů (událostí, úkolů, atd.), které se mohou překrývat v čase, a mají určitou váhu stem:[w_i], vyber takovou množinu intervalů stem:[S], pro kterou je stem:[\sum_{i \in S} w_s] maximální.
+Z množiny stem:[n] intervalů (událostí, úkolů, atd.), které se mohou překrývat v čase, a mají určitou váhu stem:[w_i], vyber takovou množinu intervalů stem:[S], pro kterou je stem:[\sum_{i \in S} w_i] maximální.
 +
 ====
 Řešení::
@@ -81,7 +81,7 @@ Z množiny stem:[n] intervalů (událostí, úkolů, atd.), které se mohou pře
 --
 Řešení využívá toho, že čas plyne výhradně dopředu, takže se můžeme na podproblémy dívat chronologicky a nebudou se překrývat.
 
-Nechť stem:[p(j)] je index takové události stem:[i < j], že stem:[i] a stem:[j] jsou kompatibilní.
+Nechť stem:[p(j)] je největší index stem:[i < j] takový, že události stem:[i] a stem:[j] jsou kompatibilní.
 
 [stem]
 ++++
@@ -160,7 +160,7 @@ ____
 Greedy algoritmy nachází řešení globálního problému tak, že volí lokálně optimální řešení. Tahle taktika nemusí vést ke globálně optimálnímu řešení, ale alespoň ho spočítá rychle.
 
 --
-* Ve výpočtu směřuje bottom-up.
+* Ve výpočtu směřuje top-down.
 * Ideálně funguje na problémy, kde optimální řešení podproblému je součástí optimálního řešení celého problému.
 * Dobře se navrhuje, špatně dokazuje.
 --
@@ -257,7 +257,7 @@ Asymptotická notace::
 Umožňuje zanedbat hardwarové rozdíly. Popisuje, že složitost roste _alespoň tak_, _nejvýš tak_ nebo _stejně_ jako jiná funkce.
 
 Big O::
-Horní mez, složitost v nejhorším případě. Množina funkcí rostoucích stejně rychle jako stem:[g], nebo *pomaleji*:
+Horní mez. Množina funkcí rostoucích stejně rychle jako stem:[g], nebo *pomaleji*:
 +
 [stem]
 ++++
@@ -265,11 +265,11 @@ Horní mez, složitost v nejhorším případě. Množina funkcí rostoucích st
 ++++
 
 Omega::
-Spodní mez, složitost v nejlepším případě. Množina funkcí rostoucích stejně rychle jako stem:[g], nebo *rychleji*.
+Spodní mez. Množina funkcí rostoucích stejně rychle jako stem:[g], nebo *rychleji*.
 +
 [stem]
 ++++
-\Omega(g) = \{f : (\exists c, n_0 \in \mathbb{N}^+)(\forall n \geq n_0)(f(n) \ge c \cdot g(n)) \}
+\Omega(g) = \{f : (\exists c \in \mathbb{R}^+, n_0 \in \mathbb{N}^+)(\forall n \geq n_0)(f(n) \ge c \cdot g(n)) \}
 ++++
 
 Theta::
@@ -343,7 +343,7 @@ Počet kreditů na účtu je rovný počtu prvků na zásobníku.
 Důkaz::
 * Invariant platí pro prádný zásobník.
 * S `Push` operací se na účet připíše právě 1 kredit. (Čímž se předplatí `Pop` nebo `Multi-Pop`.)
-* `Pop` a `Multi-Pop` operace spotřebují právě 1 kredit z účtu.
+* `Pop` a `Multi-Pop` operace spotřebují právě 1 kredit z účtu za každý odebraný prvek.
 * Tedy stav účtu nikdy neklesne pod 0.
 * Tedy složitost posloupnosti je nejvýše součet kreditových cen, tedy stem:[2n].
 ====
@@ -447,11 +447,11 @@ Fibonnacciho halda::
 +
 [stem]
 ++++
-\Phi(H) = 2 \cdot \text{trees}(H) - 2 \cdot \text{marks}(H)
+\Phi(H) = \text{trees}(H) + 2 \cdot \text{marks}(H)
 ++++
 
 Splay trees::
-Binární vyhledávací stromy, kde poslední přídané prvky jsou přístupné rychleji. link:https://en.wikipedia.org/wiki/Splay_tree[(zdroj)]
+Binární vyhledávací stromy, kde naposledy použité prvky jsou přístupné rychleji. link:https://en.wikipedia.org/wiki/Splay_tree[(zdroj)]
 +
 [stem]
 ++++
