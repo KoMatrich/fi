@@ -10,7 +10,7 @@ Strojové učení a rozpoznávání vzorů: problém klasifikace a regrese, shlu
 _PV021_
 ====
 
-TIP: Velkou část zpracování téhle otázky jsem ukradl link:/fi/pv021/[sám sobě].
+TIP: Velkou část zpracování téhle otázky jsem ukradl link:/pv021/[sám sobě].
 
 == Strojové učení a rozpoznávání vzorů
 
@@ -610,5 +610,5 @@ Po skončení learningu obsahují vahy Kohenenových neuronů informaci o shluc�
 * [[[cnn, 9]]] https://en.wikipedia.org/wiki/Convolutional_neural_network[Wikipedia: Convolutional neural network]
 * [[[rnn, 10]]] https://en.wikipedia.org/wiki/Recurrent_neural_network[Wikipedia: Recurrent neural network]
 * [[[som, 11]]] https://en.wikipedia.org/wiki/Self-organizing_map[Wikipedia: Self-organizing map]
-* [[[som-tutorial, 12]]] https://sites.pitt.edu/~is2470pb/Spring05/FinalProjects/Group1a/tutorial/som.html[Self-Organizing Maps: Tutorial]
+* [[[som-tutorial, 12]]] https://web.archive.org/web/20231205190527/https://sites.pitt.edu/~is2470pb/Spring05/FinalProjects/Group1a/tutorial/som.html[Self-Organizing Maps: Tutorial]
 * [[[som-sdl, 13]]] http://www.lohninger.com/helpcsuite/kohonen_network_-_background_information.htm[SDL Component Suite: Kohonen Network]
