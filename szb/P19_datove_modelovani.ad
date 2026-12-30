@@ -61,11 +61,11 @@ Tvorba ERD může pomoci při návrhu databází. Celý proces jde přibližně 
 1. Určení účelu databáze a vytvoření ERD
 2. Převod ERD na databázové schéma.
     * entitní typy -> tabulky
-    * atributy -> slupce
+    * atributy -> sloupce
     * entity -> řádky
     * asociační entity -> taky tabulky
     * určení primárních klíčů
-3. Převod schématu do normální normy (pokud vám to přijde nutné).
+3. Převod schématu do normální formy (pokud vám to přijde nutné).
 4. (Testování)
 
 == UML Class Diagram (CD)
@@ -77,7 +77,7 @@ Class diagram modeluje třídy -- jejich obsah a vztahy mezi nimi.
 image::./img/p19_class.png[width=500rem]
 
 Třída::
-Šablona pro množinu objektů sdílející atributy a chování.
+Šablona pro množinu objektů sdílejících atributy a chování.
 
 Instance::
 Objekt vytvořený na základě třídy.

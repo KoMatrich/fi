@@ -33,16 +33,16 @@ Benchmarky::
 Testy výkonu.
 
 Stress testy::
-Odpovídají na otázku ,,Jak vysokou zátež to asi snese?''
+Odpovídají na otázku ,,Jak vysokou zátěž to asi snese?''
 
 Testování bezpečnosti::
 Známé útoky, password checkery, formální verifikace.
 
-=== Test-driven development (TTD)
+=== Test-driven development (TDD)
 
-Metodika, jenž klade důraz na 100% pokrytí testy a psaní testů před psaním vlastního kódu.
+Metodika, jež klade důraz na 100% pokrytí testy a psaní testů před psaním vlastního kódu.
 
-NOTE: Test-driven development stejně jako každý seznam pouček v softwarovém inženýrství jsou spíše link:https://www.youtube.com/watch?v=jl0hMfqNQ-g[doporučení než-li opravdová pravidla].
+NOTE: Test-driven development stejně jako každý seznam pouček v softwarovém inženýrství jsou spíše link:https://www.youtube.com/watch?v=jl0hMfqNQ-g[doporučení nežli opravdová pravidla].
 
 Poučky::
 * Nejprve napíšeš testy, pak teprve implementaci.
@@ -92,7 +92,7 @@ Zlepšení struktury, časové/prostorové složitosti, čitelnosti kódu.
 
 == Unified Modeling Language (UML)
 
-Specifikace diagramů určených pro modelování systému. Využivá grafickou notaci pro vyjádření různých pohledů na systém a dá se zákazníkům ukázat spíš než kód.
+Specifikace diagramů určených pro modelování systému. Využívá grafickou notaci pro vyjádření různých pohledů na systém a dá se zákazníkům ukázat spíš než kód.
 
 Diagram případů užití (use case diagram)::
 Znázornění požadavků na systém a interakce s uživateli. Pohled na systém zvenku, bez implementačních detailů.
@@ -100,7 +100,7 @@ Znázornění požadavků na systém a interakce s uživateli. Pohled na systém
 image::./img/p18_use_case.png[width=500rem]
 
 Diagram tříd (class diagram)::
-Zobrazuje OOP třídy a vztahy mezi nimi (zejména dedičnost, kompozici a referenci). Pokud toho obsahuje málo, označuje se za _analytický_. Pokud reflektuje ty typy do detailu, je _návrhový_.
+Zobrazuje OOP třídy a vztahy mezi nimi (zejména dědičnost, kompozici a referenci). Pokud toho obsahuje málo, označuje se za _analytický_. Pokud reflektuje ty typy do detailu, je _návrhový_.
 +
 image::./img/p18_class.png[width=500rem]
 
@@ -114,7 +114,7 @@ Zachycuje procesy jako posloupnost událostí včetně možných rozvětvení.
 +
 image::./img/p18_activity.png[width=500rem]
 
-=== Perpektivy UML
+=== Perspektivy UML
 
 [options="header",cols="2*"]
 |===
