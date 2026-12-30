@@ -318,6 +318,7 @@ Preprocessing fáze:
 --
 +
 Deformační fáze:
++
 --
 1. Deformuj původní mřížku.
 2. Subdividuj mřížku pomocí Catmull-Clark na stem:[n] kroků.
