@@ -47,7 +47,7 @@ Algoritmus je _úplný_ (konvergentní), pokud pro každý vstup, jenž splňuje
 
 Algoritmus je _totálně korektní_, právě když je parciálně korektní a úplný.
 
-=== Dokazovaní korektnosti
+=== Dokazování korektnosti
 
 U iterativního algoritmu::
 Pro každý cyklus algoritmu stanovíme invariant. Začínáme od nejvíce zanořených cyklů. Pro každý invariant dokážeme konečnost cyklu a jeho efekt. Činíme tak ve třech fázích:
@@ -84,7 +84,7 @@ Je množina funkcí rostoucích stejně rychle jako stem:[g], nebo *pomaleji*.
 \O(g) = \{f : (\exists c, n_0 \in \mathbb{N}^+)(\forall n \geq n_0)(f(n) \le c \cdot g(n)) \}
 ++++
 +
-NOTE: Geometricky, jsou to všechny funkce stem:[f], kterou jsou od nějakého bodu *pod* stem:[c \cdot g].
+NOTE: Geometricky, jsou to všechny funkce stem:[f], které jsou od nějakého bodu *pod* stem:[c \cdot g].
 
 stem:[\Omega(g)] notace::
 Je množina funkcí rostoucích stejně rychle jako stem:[g], nebo *rychleji*.
@@ -94,7 +94,7 @@ Je množina funkcí rostoucích stejně rychle jako stem:[g], nebo *rychleji*.
 \Omega(g) = \{f : (\exists c, n_0 \in \mathbb{N}^+)(\forall n \geq n_0)(f(n) \ge c \cdot g(n)) \}
 ++++
 +
-NOTE: Geometricky, jsou to všechny funkce stem:[f], kterou jsou od nějakého bodu *nad* stem:[c \cdot g].
+NOTE: Geometricky, jsou to všechny funkce stem:[f], které jsou od nějakého bodu *nad* stem:[c \cdot g].
 
 stem:[\Theta(g)] notace::
 Je množina funkcí rostoucích stejně rychle jako stem:[g].

@@ -69,7 +69,7 @@ Stroj stem:[\tmM] *akceptuje* slovo stem:[w], právě když výpočet stem:[\tmM
 
 Stroj stem:[\tmM] *zamítá* slovo stem:[w], právě když výpočet stem:[\tmM] na stem:[w] je konečný a poslední konfigurace je zamítající.
 
-Stroj stem:[\tmM] *cyklí* slovo stem:[w], právě když výpočet stem:[\tmM] na stem:[w] je nekonečný.
+Stroj stem:[\tmM] *cyklí* na slově stem:[w], právě když výpočet stem:[\tmM] na stem:[w] je nekonečný.
 
 Jazyk akceptovaný stem:[\tmM] je stem:[L(\tmM) = \{w \in \Sigma^* \mid \tmM \text{ akceptuje } w\}].
 
@@ -103,7 +103,7 @@ Je výpočet stem:[\tmM] na stem:[w] konečný?
 \text{HALT} = \{\langle \tmM, w \rangle \mid \tmM \text{ je TM a výpočet na } w \text{ je konečný}\}
 ++++
 
-Je částečné rozhodnutelný, neboť, pokud stem:[\tmM] na stem:[w] zastaví, pak lze stem:[\langle \tmM, w \rangle] akceptovat.
+Je částečně rozhodnutelný, neboť, pokud stem:[\tmM] na stem:[w] zastaví, pak lze stem:[\langle \tmM, w \rangle] akceptovat.
 
 Je však nerozhodnutelný. Důkaz se vede sporem: Kdyby HALT rozhodnutelný byl, pak existuje TM stem:[\tmM], který jej rozhoduje. Ale! Představme si TM stem:[\tmT], který interně používá stem:[\tmM] a cyklí, právě když TM na vstupu zastaví, pokud dostane svůj vlastní kód jako vstup:
 
@@ -190,4 +190,4 @@ NOTE: Řádky jsou indexy reálných čísel. Sloupce jsou desetinná místa ve 
 
 Existuje však reálné číslo stem:[z = 0.10110...], které se liší od každého čísla v tabulce, jelikož je to invertovaná diagonála.
 
-V důkazu nerozhodnosti HALTu výše je taky diagonalizace. Jen tam sloupce jsou vstupy, řádky Turingovy stroje a buňky "zastaví/nezastaví".
+V důkazu nerozhodnutelnosti HALTu výše je taky diagonalizace. Jen tam sloupce jsou vstupy, řádky Turingovy stroje a buňky "zastaví/nezastaví".

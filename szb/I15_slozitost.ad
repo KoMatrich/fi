@@ -80,7 +80,7 @@ Příklady:
 * KNAPSACK -- Najdi kombinaci zboží s nejvyšší hodnotou, která se vleze do váhového limitu.
 
 PSPACE::
-DTS s polynomialním počtem políček na pásce.
+DTS s polynomiálním počtem políček na pásce.
 +
 stem:[\bigcup_{k \in \N} \SPACE(n^k)]
 +
@@ -108,10 +108,10 @@ NTS s exponenciálním počtem kroků.
 stem:[\bigcup_{k \in \N} \NTIME(2^{n^k})]
 
 L::
-DTS s *logaritmickým* (ne lineárním) *prostorovou složistostí* (ne časovou).
+DTS s *logaritmickou* (ne lineární) *prostorovou složitostí* (ne časovou).
 
 NL::
-NTS s *logaritmickým* (ne lineárním) *prostorovou složistostí* (ne časovou).
+NTS s *logaritmickou* (ne lineární) *prostorovou složitostí* (ne časovou).
 
 NOTE: Ano, je to nekonzistentní a ano, je to na hovno.
 
@@ -139,8 +139,8 @@ Platí stem:[\NSPACE(f) \sube \SPACE(f^2)], kde stem:[f \in \Omega(\log(n))]. Si
 +
 Plyne z toho stem:[\text{PSPACE} = \text{NPSPACE}], stem:[\text{NL} \sube {P}] a stem:[\text{NPSPACE} \sube \text{EXPTIME}].
 
-PLatí stem:[\text{NTIME}(f) \sube \text{SPACE}(f)]::
-Simuluj jednu větevv výpočtu NTS v paměti a backtrackuj. Musí však platit stem:[f \in \Omega(\log(n))].
+Platí stem:[\text{NTIME}(f) \sube \text{SPACE}(f)]::
+Simuluj jednu větev výpočtu NTS v paměti a backtrackuj. Musí však platit stem:[f \in \Omega(\log(n))].
 +
 Plyne z toho stem:[NP \sube \text{PSPACE}].
 
@@ -148,7 +148,7 @@ Plyne z toho stem:[NP \sube \text{PSPACE}].
 
 Převod mezi problémy je realizovatelný na DTS v polynomiálním čase.
 
-Nechť stem:[A \sube \Sigma^*] a stem:[B \sube \Phi^*] jsou jazyky. stem:[A] se polynomiálně redukuje na stem:[B], píšeme stem:[A \le_p B], právě když existuje funkce stem:[f : \Sigma^* \to \Phi^*], pro kterou platí stem:[(\forall a \in \Sigma^*)(a \in A \iff f(a) \in B)] a která je totálně vyčíslitelná DTS v polynomiáním čase.
+Nechť stem:[A \sube \Sigma^*] a stem:[B \sube \Phi^*] jsou jazyky. stem:[A] se polynomiálně redukuje na stem:[B], píšeme stem:[A \le_p B], právě když existuje funkce stem:[f : \Sigma^* \to \Phi^*], pro kterou platí stem:[(\forall a \in \Sigma^*)(a \in A \iff f(a) \in B)] a která je totálně vyčíslitelná DTS v polynomiálním čase.
 
 X-težký problém::
 Všechno ve složitostní třídě X se *na něj* redukuje.
