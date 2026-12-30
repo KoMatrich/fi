@@ -109,7 +109,7 @@ Separating chain vytvoříme následovně:
 
 1. Najdeme convex hull pro body z obou polovin.
 2. Najdeme horní a dolní tečny pro oba konvexní obaly.
-3. Začneme horní tečnou, vytvoříme kolmici jejím středem směrem dolů a postupujeme, dokud nenarazíme na hranu konvexního obalu.
+3. Začneme horní tečnou, vytvoříme kolmici jejím středem směrem dolů a postupujeme, dokud nenarazíme na hranu jednoho z Voroného diagramů.
 4. Na této hraně zjistíme dva body, v jejichž oblastech budeme pokračovat a vytvoříme další kolmici.
 5. Opakujeme, dokud se nedostaneme na konec.
 
@@ -142,7 +142,7 @@ image::./img/pgv04_voronoi_delaunay.png[width=300]
 
 == Delaunayova triangulace
 
-Delaunayova triangulace je taková triangulace, kde pro každý trojúhelník platí, že kružnice opsaná kolem něj neobsahuje žádný jiný bod, tedy trojúhelníky jsou co nejrovnostrannější. Existuje právě jedna Delaunayova triangulace pro každou množinu bodů.
+Delaunayova triangulace je taková triangulace, kde pro každý trojúhelník platí, že kružnice opsaná kolem něj neobsahuje žádný jiný bod, tedy trojúhelníky jsou co nejrovnostrannější. Pokud žádné čtyři body neleží na jedné kružnici, existuje pro danou množinu bodů právě jedna Delaunayova triangulace.
 
 Pro ukládání Delaunayovy triangulace se používá tzv. _Active Edge List (AEL)_, kde jsou uložené jednotlivé half edges, jejich následníci a předchůdci, sousedé a sousední rovina.
 
@@ -187,7 +187,7 @@ image::./img/pgv04_delaunay_insert.png[width=400]
 
 == Dualita
 
-Delaunayova triangulace a Voroného diagramy jsou (grafově) duální. Mnohoúhelník v jedné struktuře reprezentuje vrchol ve struktuře druhé a naopak. Hrany jsou na sebe tedy "kolmé" (v logickém slova smyslu, nikoli geometrickém).
+Delaunayova triangulace a Voroného diagramy jsou (grafově) duální. Mnohoúhelník v jedné struktuře reprezentuje vrchol ve struktuře druhé a naopak. Odpovídající si hrany jsou na sebe navíc geometricky kolmé (i když se nemusí protínat).
 
 image::./img/pgv04_duality.png[width=500]
 
@@ -203,7 +203,7 @@ image::./img/pgv04_triangulation_convex.png[width=200]
 
 === Triangulace monotónního mnohoúhelníka
 
-Monotónní mnohoúhelník je takový mnohoúhelník, který v dané ose (např. Y) má pouze jeden extrém (maximální nebo minimální hodnotu). Pro triangulaci takového mnohoúhelníka postupujeme následovně:
+Monotónní mnohoúhelník je takový mnohoúhelník, který v dané ose (např. Y) má pouze jedno lokální maximum a jedno lokální minimum. Pro triangulaci takového mnohoúhelníka postupujeme následovně:
 
 1. Rozdělíme hrany mnohoúhelníka na levou a pravou cestu.
 2. Seřadíme body podle osy Y.
@@ -225,7 +225,7 @@ image::./img/pgv04_triangulation_types.png[width=400]
 
 Abychom získali monotónní mnohoúhelník, potřebujeme se zbavit vrcholů typu Merge a Split. Pro to použijeme sweep line algoritmus (Po Y směrem dolů).
 
-Pro každou hranu, kterou právě protíná sweepline máme uložený tzv. helper vrchol. Jedná se o nejnižší merge vrchol vpravo od jeho hrany takový, že horizontální spojnice mezi hranou a tímto bodem leží celá uvnitř mnohoúhelníka. Tyto helpery spolu s hranami si držíme vy binárním vyhledávacím stromě.
+Pro každou hranu, kterou právě protíná sweepline máme uložený tzv. helper vrchol. Jedná se o nejnižší vrchol nad sweepline vpravo od této hrany takový, že horizontální spojnice mezi hranou a tímto bodem leží celá uvnitř mnohoúhelníka. Tyto helpery spolu s hranami si držíme vy binárním vyhledávacím stromě.
 
 image::./img/pgv04_triangulation_helper.png[width=300]
 
