@@ -399,4 +399,4 @@ Není na první pohled jasné, co je zamýšleno pod pojmem "syntéza textur". P
 * [[[pb009,2]]] Byška: PB009 Principles of Computer Graphics
 * [[[glsl_tutorial,3]]] https://cgvr.cs.uni-bremen.de/teaching/cg2_07/literatur/glsl_tutorial/index.html
 * [[[synthesis1,4]]] https://en.wikipedia.org/wiki/Texture_synthesis
-* [[[synthesis2,5]]] https://diglib.eg.org:8443/server/api/core/bitstreams/90ad4c13-45b1-4ec0-8ef2-76075b2c73ae/content
+* [[[synthesis2,5]]] link:https://www.microsoft.com/en-us/research/publication/state-of-the-art-in-example-based-texture-synthesis/[Wei et al.: State of the Art in Example-based Texture Synthesis]

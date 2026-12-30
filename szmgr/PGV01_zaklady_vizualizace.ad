@@ -153,7 +153,7 @@ Vytvoříme povrch, kde hodnota je konstantní. Na vytvoření isosurface může
 === Direct volume rendering
 
 Vykreslíme objemová data přímo. Můžeme použít různé techniky, jako např. ray casting, nebo splatting.
-Detailní fungování je popsané v otázce link:../PGV06_vykreslovani_objemovych_dat[PGV06].
+Detailní fungování je popsané v otázce link:../vykreslovani_objemovych_dat/[PGV06].
 
 == Geovizualizace
 
