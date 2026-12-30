@@ -512,7 +512,7 @@ Snaha o obnovu obrazu po jeho erozi. Je to eroze a pak dilatace s překlopeným 
 \begin{aligned}
 
 \gamma_B (X) &= \delta_{\breve{B}} (\varepsilon_B (X)) \\
-\gamma_B (X) &= \{ B_x | B_x \sube X, x \in X \} \\
+\gamma_B (X) &= \bigcup \{ B_x | B_x \sube X \} \\
 
 \end{aligned}
 ++++
@@ -541,7 +541,7 @@ Snaha o obnovu obrazu po jeho dilataci. Je to dilatace a pak eroze s překlopen�
 \begin{aligned}
 
 \theta_B (X) &= \varepsilon_{\breve{B}} (\delta_B (X)) \\
-\theta_B (X) &= \left\lbrack \bigcup_{x \in X} B_x \sube X^c \right\rbrack^c
+\theta_B (X) &= \left\lbrack \bigcup \{ B_x | B_x \sube X^c \} \right\rbrack^c
 
 \end{aligned}
 ++++
@@ -573,7 +573,7 @@ ____
 ++++
 \Large
 
-\text{HMT}_B(X) = \{ x | (B_\text{fg})_s \sube X, (B_\text{bg})_s \sube X^c \}
+\text{HMT}_B(X) = \{ x | (B_\text{fg})_x \sube X, (B_\text{bg})_x \sube X^c \}
 ++++
 +
 Používá se k:
