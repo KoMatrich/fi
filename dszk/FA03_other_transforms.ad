@@ -68,7 +68,7 @@ c(4N-n) &= c(n) ~\text{iff}~ 0 < n < 2N
 
 C(k) &= \sum_{j=0}^{4N-1} c(j) \cdot e^{-\frac{2\pi i j k}{4N}} = \text{/symmetry/} \\
 
-&= \sum_{j=0}^{2N-1} c(j) \cdot \left\lbrack e^{\frac{2\pi i j k}{4N}} + e^{-\frac{2\pi i (4N - j) k}{4N}}\right\rbrack = \\
+&= \sum_{j=0}^{2N-1} c(j) \cdot \left\lbrack e^{-\frac{2\pi i j k}{4N}} + e^{-\frac{2\pi i (4N - j) k}{4N}}\right\rbrack = \\
 
 &= \sum_{j=0}^{2N-1} c(j) \cdot \left\lbrack e^{-\frac{2\pi i j k}{4N}} + e^{\frac{2\pi i j k}{4N}} \right\rbrack = \text{/Euler-Moivre eq./} \\
 
@@ -137,7 +137,7 @@ It's a generalization of the (discrete time) Fourier transform. Wheras DTFT proj
 +
 [stem]
 ++++
-F(z) = \sum_{-\infty}^{\infty} f(n) z^{-n} ~\text{where}~ z \in \Complex
+F(z) = \sum_{n=-\infty}^{\infty} f(n) z^{-n} ~\text{where}~ z \in \Complex
 ++++
 +
 **_Inverse Z-transform:_**
@@ -150,7 +150,7 @@ f(n) = \mathcal{Z}^{-1}(F(z)) = \sum_{k=-\infty}^{\infty} c_k \delta(n-k)
 ++++
 
 Linear recursive filters::
-The idea is that convolution is computationally expensive (stem:[\mathcal{O}(n^2)]) but if it could be recursive and use already-convolved neighbors as their input, the complexity would be lower (stem:[\mathcal{O}(n\log n)]).
+The idea is that convolution is computationally expensive (stem:[\mathcal{O}(n^2)]) but if it could be recursive and use already-convolved neighbors as their input, the complexity would be lower (stem:[\mathcal{O}(n)]).
 
 == Wavelet Transform
 
@@ -249,7 +249,7 @@ D_j(k) &= \frac{1}{\sqrt{M}} \sum_{m=0}^{M-1} f(m) \cdot \psi_{j,k}(m)
 ++++
 \begin{aligned}
 
-f(m) = \frac{1}{\sqrt{M}} \sum_{k=0}^{2^{j_0}-1} A_{j_0}(k) \cdot \varphi{j_0, k}(m) + \frac{1}{\sqrt{M}} \sum_{j=j_0}^{J-1} \sum_{k=0}^{2^j-1} D_j(k) \cdot \psi_{j,k}(m)
+f(m) = \frac{1}{\sqrt{M}} \sum_{k=0}^{2^{j_0}-1} A_{j_0}(k) \cdot \varphi_{j_0, k}(m) + \frac{1}{\sqrt{M}} \sum_{j=j_0}^{J-1} \sum_{k=0}^{2^j-1} D_j(k) \cdot \psi_{j,k}(m)
 
 \end{aligned}
 ++++
@@ -293,7 +293,7 @@ We shift and scale the _Haar wavelet_ in much the same way:
 +
 image::./img/fa03_dwt_haar_wavelet.png[]
 +
-NOTE: Notice that stem:[\varphi] is a box filter (a low-pass filter), whereas stem:[\psi] is a difference filter (a high-pass filter). Both functions are orthogonal to their integer shifts because their range is stem:[\langle 0, 1 \rangle].
+NOTE: Notice that stem:[\varphi] is a box filter (a low-pass filter), whereas stem:[\psi] is a difference filter (a high-pass filter). Both functions are orthogonal to their integer shifts because their support is stem:[\langle 0, 1 \rangle].
 
 Filterbank::
 An array of bandpass filters that separate the original signal into multiple components, each carrying information about a sub-band.
