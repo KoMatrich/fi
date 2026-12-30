@@ -47,7 +47,7 @@ Binární strom, kde pro každý uzel stem:[n] platí
 * klíče uzlů v jeho *pravém* podstromě jsou *větší* než klíč uzlu stem:[n].
 --
 
-Je teoretickým základem pro složitejší stromové struktury.
+Je teoretickým základem pro složitější stromové struktury.
 
 Příklad::
 +
@@ -103,7 +103,7 @@ Předchůdce uzlu stem:[n]::
 Je uzel obsahující *největší klíč menší* než `n.key`.
 
 Úplný binární strom::
-Všechna jeho patra, kromě nejnižšího jsou zaplňena. V nejnižším patře jsou listy nasoukané vlevo.
+Všechna jeho patra, kromě nejnižšího jsou zaplněna. V nejnižším patře jsou listy nasoukané vlevo.
 
 AVL-strom::
 BVS, kde délka nejdelší větve levého a pravého podstromu každého uzlu se liší nejvýše o 1.
@@ -135,7 +135,7 @@ Binární vyhledávání, ale nalezený uzel smažeme. Pokud měl děti, najdeme
 
 == Halda (heap)
 
-Strom splňující vlastnost haldy, t.j. klíč každého uzllu je větší než klíče jeho dětí. Kořen má největší klíč.
+Strom splňující vlastnost haldy, t.j. klíč každého uzlu je větší než klíče jeho dětí. Kořen má největší klíč.
 
 Používá se např. k implementaci prioritní fronty a v heap sortu.
 
@@ -151,7 +151,7 @@ Minimová halda::
 Kořen má nejmenší klíč.
 
 Heap sort::
-Vybudujeme haldu (stem:[\O(n)]) a postupně z ní odstraňujeme kořen (stem:[\O(1)]), což vždy následuje oprava haldy (stem:[\O(\log(n))]). Celková složitost je stem:[\O(n \cdot \log(n))].
+Vybudujeme haldu (stem:[\O(n)]) a postupně z ní odstraňujeme kořen (stem:[\O(1)]), načež vždy následuje oprava haldy (stem:[\O(\log(n))]). Celková složitost je stem:[\O(n \cdot \log(n))].
 
 === Implementace
 
@@ -167,7 +167,7 @@ Rodič uzlu stem:[k] se nachází na stem:[\lfloor \frac{k}{2} \rfloor] (při in
 
 == Červeno-černý strom
 
-Binární vyhledávací strom, který ma uzly obarvené červenou nebo černou barvou a splňuje následující podmínky
+Binární vyhledávací strom, který má uzly obarvené červenou nebo černou barvou a splňuje následující podmínky
 
 --
 * kořen je černý,
@@ -190,7 +190,7 @@ Každý uzel výšky stem:[h] má černou výšku alespoň stem:[\frac{h}{2}].
 Jako BVS, ale každý uzel obsahuje kromě klíče a ukazatelů na potomky také barvu a ukazatel na rodiče.
 
 Rotace::
-Používájí se k opravě následků přidávání a odebírání uzlů.
+Používají se k opravě následků přidávání a odebírání uzlů.
 +
 image::./img/i17_rotace.png[width=500rem]
 
@@ -220,7 +220,7 @@ B-strom stupně stem:[m] je strom, kde platí
 * všechny listy mají stejnou hloubku a jejich klíče jsou `null`.
 --
 
-Klíče ve vnitřních uzlech vymezují intervaly, do kterých spadají jejich postromy.
+Klíče ve vnitřních uzlech vymezují intervaly, do kterých spadají jejich podstromy.
 
 NOTE: V IB002 má B-strom nejméně stem:[t] dětí a nejvýše stem:[2t] dětí. Hodnota stem:[t] je minimální stupeň stromu.
 
