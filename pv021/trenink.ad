@@ -25,7 +25,7 @@ NOTE: Likelihood nemusí nutně vracet čísla z intervalu stem:[\lbrack 0, 1 \r
 Jak to souvisí s trénováním neuronek? Neuronka je model, kde váhy neuronů jsou parametry. Při učení neuronek je naším cílem maximalizovat likelihood, jakožto míru toho, že naše síť sedí na "naměřená data", training set stem:[\cal T]. Tomuhle přístupu se říká _maximum likelihood principle_.
 
 Training set stem:[\cal T]::
-je množina stem:[p] samplů, kde stem:[\vec{x} \in \Reals^{|X|}] jsou vstupní vektory a stem:[\vec{d} \in \Reals^{|Y|}] jejich očekáváné výstupy.
+je množina stem:[p] samplů, kde stem:[\vec{x} \in \Reals^{|X|}] jsou vstupní vektory a stem:[\vec{d} \in \Reals^{|Y|}] jejich očekávané výstupy.
 +
 [stem]
 ++++
@@ -97,7 +97,7 @@ L(\params)
 
 Kde stem:[p] je hustota pravděpodobnosti, podle které byly očekávané hodnoty stem:[\color{green} d_1, ..., d_p] vygenerovány za předpokladu fixních stem:[\color{red} b, \vec{w}, \bar{\sigma}^2, \color{green} \vec{x}_1, ..., \vec{x}_p].
 
-Všimni si, že je tu podobné normální rozdělení jako u stem:[\color{purple} \varepsilon_k], ale střední hodnotu takovou, aby generovalo stem:[\color{green} d_k], pokud náš model funguje.
+Všimni si, že je tu podobné normální rozdělení jako u stem:[\color{purple} \varepsilon_k], ale se střední hodnotou takovou, aby generovalo stem:[\color{green} d_k], pokud náš model funguje.
 
 NOTE: Bez předpokladu normálnosti a vzájemné nezávislosti šumů by to nešlo.
 
@@ -187,14 +187,14 @@ Takže klasifikaci vstupu jako 0 nebo 1 (stem:[\hat{y}]) aproximujeme pomocí fu
 
 === Maximalizace likelihoodu
 
-Likelihood v případě binární klasifikace si můžeš představit na hodech mincí (se stranami 0 a 1). Nechť je stem:[y] je odhad pravděpodobnosti tvého logistic sigmoid modelu, že spadne 1, a stem:[\mathcal{T} = \{ 1, 1, 0, 0, 1 \}] tvůj dataset. Pak likelihood, že tvůj model vygeneruje právě tenhle data set je:
+Likelihood v případě binární klasifikace si můžeš představit na hodech mincí (se stranami 0 a 1). Nechť stem:[y] je odhad pravděpodobnosti tvého logistic sigmoid modelu, že spadne 1, a stem:[\mathcal{T} = \{ 1, 1, 0, 0, 1 \}] tvůj dataset. Pak likelihood, že tvůj model vygeneruje právě tenhle data set je:
 
 [stem]
 ++++
 L = y \cdot y \cdot (1 - y) \cdot (1 - y) \cdot y
 ++++
 
-Když upustíme od příkladu s mincí, pak pro obecnou binarní klasifikaci s datasetem stem:[\cal T]:
+Když upustíme od příkladu s mincí, pak pro obecnou binární klasifikaci s datasetem stem:[\cal T]:
 
 [stem]
 ++++
@@ -234,7 +234,7 @@ Gradient descent je algoritmus, který nám umožňuje najít váhy stem:[\vec{w
 \nabla E(\vec{w}) = \left( \frac{\partial E}{\partial w_0}(\vec{w}), ..., \frac{\partial E}{\partial w_n}(\vec{w}) \right)
 ++++
 
-Gradient descent funguje iterativně, přižemž v 0-té iteraci jsou váhy stem:[\vec{w}^{(0)}] inicializovány náhodnými čísly blízko 0. Pro následující iterace pak platí:
+Gradient descent funguje iterativně, přičemž v 0-té iteraci jsou váhy stem:[\vec{w}^{(0)}] inicializovány náhodnými čísly blízko 0. Pro následující iterace pak platí:
 
 [stem]
 ++++
@@ -287,12 +287,12 @@ ADALINE je jeden neuron ze 60. let, co dělá lineární regresi. Pokud za stem:
 ====
 *Věta* (Widrow & Hoff)
 
-Pokud stem:[\varepsilon(t) = \frac{1}{t}], pak posloupnost stem:[\vec{w}^{(0)}], stem:[\vec{w}^{(1)}], ... konverguje ke globálnímu minimum stem:[E].
+Pokud stem:[\varepsilon(t) = \frac{1}{t}], pak posloupnost stem:[\vec{w}^{(0)}], stem:[\vec{w}^{(1)}], ... konverguje ke globálnímu minimu stem:[E].
 ====
 
 === Multilayer Perceptron
 
-U feed-forward sítí jakou je MLP, se pro *výpočet gradientu* používá backpropagation:
+U feed-forward sítí, jako je MLP, se pro *výpočet gradientu* používá backpropagation:
 
 [stem]
 ++++
