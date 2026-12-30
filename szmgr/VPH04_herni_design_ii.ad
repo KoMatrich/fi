@@ -31,7 +31,7 @@ Obsahuje základní informace o hře v čitelné formě pro negamedesignery (tř
 ** How is this game unique? What differentiates it from other games?
 * feature set
 * competition - podobné hry
-* inovation - co hra přináší nového (art, design, technologie, ...)
+* innovation - co hra přináší nového (art, design, technologie, ...)
 * scope management - omezení rozsahu hry tak aby se zvládla vyrobit
 ** must have, should have, could have, won't have
 
@@ -84,7 +84,7 @@ Balanc mezi nudou a přílišnou obtížností.
 
 --
 * Hráč má jasný cíl.
-* Nic hráče nerozpytuje.
+* Nic hráče nerozptyluje.
 * Hráč má přímou zpětnou vazbu.
 * Hra je pro hráče stále výzvou.
 --
@@ -110,7 +110,7 @@ U nekooperativních her jsou hráči zodpovědní za dodržování vzájemných 
 Symetrická::
 V symetrických hrách mají všichni hráči stejné možnosti. Jinými slovy, nezáleží na tom, *kým* hráč je, ale jakou strategii zvolí. Většina symetrických her je krátká, jelikož při delším hraní mají hráči různé strategické možnosti, a tak se hra stává _de facto_ asymetrickou.
 +
-Příkladem symetrické hry jsou například kámen-nůžky-papír, prisoner's dilema.
+Příkladem symetrické hry jsou například kámen-nůžky-papír, prisoner's dilemma.
 +
 Z pohledu game designu stačí, že mají hráči stejné možnosti. Tedy například šachy jsou symetrické z pohledu game designéra, ale z pohledu teorie her ne, protože bílý začíná a má tedy výhodu.
 
@@ -147,7 +147,7 @@ V dobře vybalancované _Player-vs-Player_ (PvP) hře:
 
 == Narrative design
 
-Game desiner může využít libovolné herní elementy k tomu, aby komunikoval nějaký příběh. Vytváří ho mixováním game designových a narativních nástrojů. Jsou jimy například: <<pa215-2022>>
+Game designer může využít libovolné herní elementy k tomu, aby komunikoval nějaký příběh. Vytváří ho mixováním game designových a narativních nástrojů. Jsou jimi například: <<pa215-2022>>
 
 --
 * text,
@@ -175,7 +175,7 @@ Poselství (message)::
 Téma, obklopené lorem, které se posouvá ke konfliktu.
 
 Svět::
-Kontext zahrnující prostředí a objekty. Všechno spojoje.
+Kontext zahrnující prostředí a objekty. Všechno spojuje.
 
 Postavy::
 Osobnosti, jejich prezentace a akce. Spojují svět a události.
@@ -219,10 +219,10 @@ Lineární v některých místech, nelineární v jiných.
 
 Příběhy, které nenavrhl vývojář, ale vznikají z interakce mezi hráčem (či hráči) a hrou. Liší se tak od _embedded_ vyprávění, kde jsou momenty předem skriptované, i když se větví. <<rules-of-play>>
 
-V emergentním vyprávění je příběh důsledkem toho, že hra je dostatečně komplexní systém. V takovém systému jsou akce _coupled_ -- vzájemně propojené, rekurzivně se ovlinující. A jsou také závislé na kontextu: hráč se zachová jinak, když narazí na specifický druh nepřítele v závislosti na tom, co se mu stalo posledně.
+V emergentním vyprávění je příběh důsledkem toho, že hra je dostatečně komplexní systém. V takovém systému jsou akce _coupled_ -- vzájemně propojené, rekurzivně se ovlivňující. A jsou také závislé na kontextu: hráč se zachová jinak, když narazí na specifický druh nepřítele v závislosti na tom, co se mu stalo posledně.
 
 Content generation::
-Některé hry umožňují hráčům vytvářet nebo přidávat vlastní obsah. Toto velice často podporuje emergentní vyprávění. Možnost měnit věci, zvyšuje entropii / kreativní chaos a podporuje tak fandom, prosumerismus.
+Některé hry umožňují hráčům vytvářet nebo přidávat vlastní obsah. Toto velice často podporuje emergentní vyprávění. Možnost měnit věci zvyšuje entropii / kreativní chaos a podporuje tak fandom, prosumerismus.
 +
 NOTE: Prosumer = producer + consumer
 
@@ -342,4 +342,4 @@ ____
 * [[[pa215-2022,6]]] https://is.muni.cz/auth/el/fi/podzim2022/PA215/index.qwarp
 * [[[zagalo,7]]] https://www.slideshare.net/nzagalo/videogame-narrative
 * [[[pa215-2019,8]]] https://is.muni.cz/auth/el/fi/podzim2019/PA215/um/
-* [[[fuck-rules,9]]] link:https://static1.squarespace.com/static/579b8aa26b8f5b8f49605c96/t/5962a494bebafbc89ca001b6/1499636884792/A+Primer+for+Playtesting.pdf[Don't follow these rules!: A Primer for Playtesting, Nathalie Pozzi and Eric Zimmerman]
+* [[[fuck-rules,9]]] link:https://web.archive.org/web/20221219133405/https://static1.squarespace.com/static/579b8aa26b8f5b8f49605c96/t/5962a494bebafbc89ca001b6/1499636884792/A+Primer+for+Playtesting.pdf[Don't follow these rules!: A Primer for Playtesting, Nathalie Pozzi and Eric Zimmerman]
