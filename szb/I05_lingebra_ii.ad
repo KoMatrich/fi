@@ -74,7 +74,7 @@ Tedy vlastními čísly jsou stem:[\lambda_1 = -1, \lambda_2 = 2].
 
 === Výpočet vlastního vektoru
 
-Vlastní vektor je výsledkem řešení soustavy lineárních rovnic, kterou získám dosazením příslušného vlastního čísla do rovnice: stem:[A - \lambda \cdot E = \vec{0}]
+Vlastní vektor je výsledkem řešení soustavy lineárních rovnic, kterou získám dosazením příslušného vlastního čísla do rovnice: stem:[(A - \lambda \cdot E) \cdot u = \vec{0}]
 
 Příklad::
 +
@@ -89,7 +89,7 @@ A = \begin{pmatrix}
 +
 [stem]
 ++++
-A \cdot u = \begin{pmatrix}
+A - \lambda \cdot E = \begin{pmatrix}
     -3 & 2 \\
     -5 & 4
 \end{pmatrix}
@@ -101,7 +101,7 @@ A \cdot u = \begin{pmatrix}
     -3 & 2 \\
     -5 & 4
 \end{pmatrix}
-\cdot \begin{pmatrix}
+- \begin{pmatrix}
     2 & 0 \\
     0 & 2
 \end{pmatrix}
@@ -122,7 +122,7 @@ Po dosazení stem:[x = 2], je stem:[\binom{2}{5}] vlastní vektor matice stem:[A
 
 Matice stem:[A^{-1}] taková, že stem:[A \cdot A^{-1} = A^{-1} \cdot A = E], kde stem:[E] je jednotková matice.
 
-Platí stem:[(A \cdot B)^{-1} = A^{-1} \cdot B^{-1}].
+Platí stem:[(A \cdot B)^{-1} = B^{-1} \cdot A^{-1}].
 
 Výpočet inverzní matice::
 Z regulární matice stem:[A] (čtvercové, bez lineárně závislých řádků).
@@ -153,7 +153,7 @@ Afinní soustava souřadnic::
 Vznikne zafixováním jednoho bodu -- počátku afinní souřadné soustavy. Od tohoto bodu měříme vzdálenost.
 
 Afinní podprostor::
-Neprázdná podmnožina stem:[\mathcal{Q} \sube \mathcal{A}] afinního prostoru stem:[\mathcal{A}] se zaměřením stem:[V] je afinní podprostor v stem:[\mathcal{A}], pokud stem:[W = \{b - a | a, b \in \mathcal{Q}\} \in V] vektorovým podprostorem a pro libovolné stem:[a \in \mathcal{Q}, v \in W] je stem:[a + v \in \mathcal{Q}].
+Neprázdná podmnožina stem:[\mathcal{Q} \sube \mathcal{A}] afinního prostoru stem:[\mathcal{A}] se zaměřením stem:[V] je afinní podprostor v stem:[\mathcal{A}], pokud stem:[W = \{b - a | a, b \in \mathcal{Q}\} \sube V] je vektorovým podprostorem a pro libovolné stem:[a \in \mathcal{Q}, v \in W] je stem:[a + v \in \mathcal{Q}].
 +
 Afinní podprostory odpovídají množinám řešení systémů stem:[n-k] lineárně nezávislých rovnic v stem:[n] proměnných, kde stem:[n] je dimenze prostoru a stem:[k] je dimenze podprostoru.
 +
@@ -168,11 +168,11 @@ Zobrazení stem:[f : \mathcal{A} \to \mathcal{B}] mezi afinními prostory je _af
 
 Afinní zobrazení jsou právě ta, co zachovávají afinní kombinace bodů.
 
-Afinní transformace jsou afinní zobrazení afinního prostoru na sebe samý stem:[t : \mathcal{A} \to \mathcal{A}], která zachovává rovnoběžnost. Každou afinní transformaci lze chápat jako složení lineárních transformací (zvětšení/zmenšení, rotace, zkosení, ...) a posunutí (translace).
+Afinní transformace jsou afinní zobrazení afinního prostoru na sebe samý stem:[t : \mathcal{A} \to \mathcal{A}], která zachovávají rovnoběžnost. Každou afinní transformaci lze chápat jako složení lineárních transformací (zvětšení/zmenšení, rotace, zkosení, ...) a posunutí (translace).
 
 Jelikož obyčejné násobení matic zobrazí počátek soustavy souřadnic sám na sebe, používají afinní transformace homogenní souřadnice. Vylezou o dimenzi výš, aby pak mohly tvrdit, že původní afinní prostor je na stem:[(a_1, a_2, ..., a_n, 1)].
 
-Homogenní souřadnice n-dimenzionálního afinního prostoru tedy mají tvar stem:[(a_1, ..., a_2, w)], kde stem:[w \in \mathbb{K}]. Před aplikací zobrazení je vstupnímu bodu dáno stem:[w = 1]. Po aplikaci lze výsledek převést zpět z homogonenních souřadnic takto
+Homogenní souřadnice n-dimenzionálního afinního prostoru tedy mají tvar stem:[(a_1, ..., a_n, w)], kde stem:[w \in \mathbb{K}]. Před aplikací zobrazení je vstupnímu bodu dáno stem:[w = 1]. Po aplikaci lze výsledek převést zpět z homogenních souřadnic takto
 
 [stem]
 ++++
@@ -186,7 +186,7 @@ Zvětšení/zmenšení::
 \begin{pmatrix}
     s_x & 0   & 0 \\
     0   & s_y & 0 \\
-    0   & 0   & 0
+    0   & 0   & 1
 \end{pmatrix}
 ++++
 
@@ -207,7 +207,7 @@ Posunutí::
 ++++
 \begin{pmatrix}
     1 & 0 & t_x \\
-    0 & 0 & t_y \\
+    0 & 1 & t_y \\
     0 & 0 & 1
 \end{pmatrix}
 ++++
@@ -219,7 +219,7 @@ Standardní bodový euklidovský prostor stem:[\mathcal{E}_n] je afinní prostor
 NOTE: Zdá se, že ,,standardní euklidovský prostor'' je prostě konečně-rozměrný vektorový prostor stem:[\mathbb{R}^n].
 
 Kartézská souřadná soustava::
-Afinní souradná soustava stem:[(A_0, \underline{u})] s ortonormální bází stem:[\underline{u}].
+Afinní souřadná soustava stem:[(A_0, \underline{u})] s ortonormální bází stem:[\underline{u}].
 
 Vzdálenost bodů stem:[a, b \in \mathcal{E}_n]::
 Velikost vektoru stem:[\lVert b - a \rVert]. Píšeme stem:[\rho(a, b)].
