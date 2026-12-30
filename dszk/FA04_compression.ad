@@ -273,7 +273,7 @@ Wavefront decoding::
 Decoding as many block as parallel, provided block to the top and left have been processed. The effect looks like a diagonal "wave".
 
 MPEG::
-* _Moving Pictures Experts Group_
+* _Moving Picture Experts Group_
 * Relies on DCT and predictive coding.
 
 Advanced Video Coding (AVC, h.264, MPEG-4 Part 10)::
@@ -343,7 +343,7 @@ Explain the meaning of predictor and error in lossless predictive coding scheme.
 * If the _error_ -- difference between the prediction and the actual input -- is small, it can be encoded more efficiently.
 
 Explain the main idea of employing DCT into a transform coding compression scheme.::
-It allows compression through the removal of psychovisual/psychospatial redundancy. Using DCT we transform the signal into the frequency domain, remove near-imperceivable frequencies, and encode the data using the DCT coefficients (usually further compressed using e.g., arithmetic coding).
+It allows compression through the removal of psychovisual/psychoacoustic redundancy. Using DCT we transform the signal into the frequency domain, remove near-imperceivable frequencies, and encode the data using the DCT coefficients (usually further compressed using e.g., arithmetic coding).
 
 Why do we convert RGB into YCrCb in JPEG and JPEG2000 standard?::
 Because in YCrCb we can throw away some information about color. This works because human eyes are kinda crap and see color way worse than luminance.
