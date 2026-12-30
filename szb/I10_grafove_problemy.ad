@@ -79,7 +79,7 @@ def bellmanford(graph: List[List[Tuple[int, int]]], s: int) \
 
 === Dijkstrův algoritmus
 
-Varianta BFS s prioritní frontou. Funguje na na grafech s nezáporným ohodnocením hran.
+Varianta BFS s prioritní frontou. Funguje na grafech s nezáporným ohodnocením hran.
 
 Složitost závisí na implementaci prioritní fronty. Je to stem:[\Theta(V)] insertů, stem:[\Theta(V)] hledání nejmenšího prvku, stem:[\Theta(E)] snížení priority.
 

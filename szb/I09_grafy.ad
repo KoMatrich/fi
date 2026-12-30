@@ -47,7 +47,7 @@ Komponenta souvislosti::
 Třídy ekvivalence _souvislosti_, resp. podgrafy indukované těmito třídami. Maximální oblasti grafu, kde se dá dostat všude.
 
 Isomorfismus::
-Bijektivní zobrazení stem:[f : V(G) \to V(H)] takové, že každá dvojice vrcholů stem:[u, v \in V(G)] je spojena hranou v stem:[G], právě tehdy kdy stem:[f(u), f(v)] v stem:[H].
+Bijektivní zobrazení stem:[f : V(G) \to V(H)] takové, že každá dvojice vrcholů stem:[u, v \in V(G)] je spojena hranou v stem:[G], právě tehdy, když stem:[f(u), f(v)] v stem:[H].
 
 Podgraf grafu stem:[G]::
 Libovolný graf stem:[H] takový, že stem:[V(H) \sube V(G)], stem:[E(H) \sube E(G)] a stem:[E(H)] obsahuje hrany pouze mezi vrcholy z stem:[V(H)]. Píšeme stem:[H \sube G].
