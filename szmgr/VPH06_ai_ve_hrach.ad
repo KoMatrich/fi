@@ -608,8 +608,8 @@ kde:
 
 * [[[pa217, 1]]] PA217 AI for Games
 * [[[ai-for-games, 2]]] Ian Millington, John Funge: Artificial Intelligence for Games
-* [[[steering, 3]]] link:https://slsdo.github.io/steering-behaviors/[Steering Behaviors]
-* [[[navmesh, 4]]] link:https://docs.unity3d.com/Manual/nav-NavigationSystem.html[Navigation System in Unity]
+* [[[steering, 3]]] link:https://web.archive.org/web/20240419095023/https://slsdo.github.io/steering-behaviors/[Steering Behaviors]
+* [[[navmesh, 4]]] link:https://web.archive.org/web/20230318131357/https://docs.unity3d.com/Manual/nav-NavigationSystem.html[Navigation System in Unity]
 * [[[astar, 5]]] link:https://www.redblobgames.com/pathfinding/a-star/introduction.html[Introduction to the A* Algorithm]
 * [[[civ5, 6]]] link:https://store.steampowered.com/app/8930/Sid_Meiers_Civilization_V/[Sid Meier's Civilization V]
 * [[[monte-carlo, 7]]] link:https://en.wikipedia.org/wiki/Monte_Carlo_method[Wikipedia: Monte Carlo method]
