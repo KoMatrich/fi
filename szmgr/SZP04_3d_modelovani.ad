@@ -15,14 +15,14 @@ _PA010_
 === Základní pojmy
 
 Geometrie::
-* Mění jí deformace.
+* Mění ji deformace.
 * Např. to, kde jsou body.
 * Zahrnuje zakřivení (curvature), plochu (area), vzdálenosti mezi body, atd. <<pa010-2021>>
 
 Topologie::
 * Nemění ji deformace.
 * Např. to jak jsou body propojené.
-* Sousednost (neighborhood), souvislost (connectedness), adjacency. atd. <<pa010-2021>>
+* Sousednost (neighborhood), souvislost (connectedness), adjacency, atd. <<pa010-2021>>
 +
 .Topology <<topology>>
 image::./img/szp04_topology.png[Topology, 500]
@@ -36,7 +36,7 @@ Manifoldy jsou typicky fyzikálně validní a efektivní (např. pomocí half-ed
 +
 * Souřadnicový prostor stem:[\mathbb{R}^n] je stem:[n]-manifold.
 * Libovolný diskrétní prostor je 0-manifold.
-* Kruh je 1-manifold.
+* Kružnice je 1-manifold.
 * Torus (donut) a Kleinova láhev je 2-manifold (povrch).
 * Každý povrch je 2-manifold až na neuzavřené hrany. <<pa010-2021>>
 * stem:[n]-dimenzionální koule je stem:[n]-manifold.
@@ -56,10 +56,10 @@ ____
 ====
 Möbiova páska je neorientovatelná, protože po oběhnutí pásu se změní orientace.
 
-Kleinova láhev je orientovatelná, protože po oběhnutí láhve se orientace nezmění.
+Kleinova láhev je taky neorientovatelná, protože po oběhnutí láhve se orientace může změnit.
 
 image:./img/szp04_mobius_strip.jpg[Möbiova páska, 50%]
-image:./img/szp04_klein_bottle.jpg[Kleinova láev, 30%]
+image:./img/szp04_klein_bottle.jpg[Kleinova láhev, 30%]
 ====
 
 Elementy topologie::
@@ -90,7 +90,7 @@ Podle Wikipedie je _genus_ česky _rod plochy_.
 ====
 Je to *maximální* počet těch řezů.
 
-Následující povrch<<genus>> jde rozdělit podél červené křivky na dva, ale neuvažujeme ji, protože chceme *nejvyší možný* počet řezů, které povrch *nerozdělí*.
+Následující povrch<<genus>> jde rozdělit podél červené křivky na dva, ale neuvažujeme ji, protože chceme *nejvyšší možný* počet řezů, které povrch *nerozdělí*.
 
 image::./img/szp04_genus.png[width=500rem]
 ====
@@ -135,12 +135,12 @@ Z Euler-Poincaré plyne, že
 
 [stem]
 ++++
-V = 2 + E - F = 2 + \frac{3}{2} F - F = 2 + \frac{1}{2} F \sim \frac{1}{2}
+V = 2 + E - F = 2 + \frac{3}{2} F - F = 2 + \frac{1}{2} F \sim \frac{1}{2} F
 ++++
 
 --
 * Tedy platí poměr stem:[E:F:V = 3:2:1].
-* Tedy průmeřný vertex degree (počet hran, které vycházejí z vertexu) je stem:[2 \cdot \frac{E}{V} \sim 6].
+* Tedy průměrný vertex degree (počet hran, které vycházejí z vertexu) je stem:[2 \cdot \frac{E}{V} \sim 6].
 --
 
 [TIP]
@@ -170,12 +170,12 @@ Indexed face set::
 Vrcholy trojúhelníků jsou dány pomocí indexů do pole vertexů. Méně redundantní, ale neříká nic o sousednosti.
 
 Adjacency matrix::
-Matice vertexů říkající, zda-li je mezi vertexy hrana. Nijak nereprezentuje faces.
+Matice vertexů říkající, zdali je mezi vertexy hrana. Nijak nereprezentuje faces.
 +
 image::./img/szp04_adjacency_matrix.png[width=500]
 
 Corner table / tabulka rohů::
-Pro každý vertex udává sousední rohy. Fajn, pokud nás zajímá sousednost vertexů. Trochu redundantní. Použitelná jen pro trojúhelníkové sítě.
+Pro každý roh udává jeho vertex, trojúhelník a sousední rohy. Fajn, pokud nás zajímá sousednost vertexů. Trochu redundantní. Použitelná jen pro trojúhelníkové sítě.
 +
 --
 * stem:[c.v] -- vertex rohu,
@@ -213,7 +213,7 @@ image::./img/szp04_half_edge.png[width=500]
 
 === Modelování
 
-IMPORTANT: Tahle sekce má docela průnik s otázkou link:../modelovani-3d-postav/[Modelování 3D postav].
+IMPORTANT: Tahle sekce má docela průnik s otázkou link:../principy_3d_modelovani/[Principy 3D modelování].
 
 Boundary representation model (B-rep)::
 Modelování objektů pomocí jejich hranic -- boundaries (hrany, stěny, atd.).
@@ -280,7 +280,7 @@ Ač Eulerových operátorů se dá zadefinovat mnoho, v praxi stačí:
 |====
 
 Regularizované booleovské operátory / regularized boolean operators::
-Reprezentace těles pomocí booleovských operací. _Regularizované_ značí, že výsledek je vždy platné 2-manifold těleso.
+Reprezentace těles pomocí booleovských operací. _Regularizované_ značí, že výsledek je vždy platné těleso (bez "visících" stěn, hran a bodů). Nemusí to ale být 2-manifold.
 +
 --
 * `AND` - průnik stem:[\cap^*]
@@ -292,11 +292,11 @@ Regularizace vypadá tak, že nejprve je provedena booleovská operace, poté je
 +
 --
 * _Interior point_ stem:[p] tělesa stem:[S] je takový bod, že existuje stem:[r] takové, že otevřená koule s poloměrem stem:[r] a středem v stem:[p] obsahuje jen body z stem:[S].
-* _Exterior point_ stem:[p] tělesa stem:[S] je takový bod, že existuje stem:[r] takové, že otevřená koule s poloměrem stem:[r] a střem v stem:[p] *nemá žádný průnik* s stem:[S].
+* _Exterior point_ stem:[p] tělesa stem:[S] je takový bod, že existuje stem:[r] takové, že otevřená koule s poloměrem stem:[r] a středem v stem:[p] *nemá žádný průnik* s stem:[S].
 * _Interior_ tělesa stem:[S] je množina všech jeho interior pointů.
 * _Exterior_ tělesa stem:[S] je množina všech jeho exterior pointů.
 * _Boundary_ tělesa stem:[S] je množina bodů, které nejsou ani interior ani exterior tělesa stem:[S].
-* _Clusure_ tělesa stem:[S] je sjednocení jeho interior a boundary.
+* _Closure_ tělesa stem:[S] je sjednocení jeho interior a boundary.
 --
 +
 [TIP]
@@ -304,7 +304,7 @@ Regularizace vypadá tak, že nejprve je provedena booleovská operace, poté je
 _Otevřená koule_ je koule bez povrchu. Tedy právě ty body, které jsou jejím "vnitřkem".
 --
 +
-.Schéma interior and a boundary tělesa stem:[A \cap B] <<pa010-2021>>
+.Schéma interior a boundary tělesa stem:[A \cap B] <<pa010-2021>>
 image::./img/szp04_interior_boundary.png[width=200]
 +
 .Příklad regularizovaného průniku <<pa010-2021>>
@@ -375,7 +375,7 @@ image::./img/szp04_bilateral_filter.png[width=400]
 
 === Změna struktury sítě
 
-IMPORTANT: Modifikace meshů mají značný přesah do otázky link:../krivky-a-povrchy/[Křivky a povrchy] a taky link:../pokrocila-pocitacova-grafika/[Pokročilá počítačová grafika]
+IMPORTANT: Modifikace meshů mají značný přesah do otázky link:../krivky-a-povrchy/[Křivky a povrchy] a taky link:../principy_3d_modelovani/[Principy 3D modelování]
 
 Překlápění hrany / edge flip::
 Lokální změna, která nahradí hranu stem:[(b,c)] hranou stem:[(a,d)]. Trojúhelníky stem:[(a,b,c)] a stem:[(b,d,c)] se stanou stem:[(a,d,c)] a stem:[(a,b,d)]. <<pa010-2021>>
@@ -387,7 +387,7 @@ Lokální změna přidávající další vertex a hrany mezi dva trojúhelníky,
 +
 image::./img/szp04_edge_split.png[width=400]
 
-Zhroucení grany / edge collapse::
+Zhroucení hrany / edge collapse::
 Lokální změna, která nahrazuje hranu vrcholem. <<pa010-2021>>
 +
 image::./img/szp04_edge_collapse.png[width=400]
@@ -401,7 +401,7 @@ Downsampling / decimation / simplification::
 Globální redukce množství primitiv. Často využívá edge collapse.
 
 Regularization / mesh resampling::
-Globální upráva s cílem zlepšit kvalitu meshe, např.: tvar trojúhelníků a četnost vertexů. <<pa010-2021>>
+Globální úprava s cílem zlepšit kvalitu meshe, např.: tvar trojúhelníků a četnost vertexů. <<pa010-2021>>
 +
 image::./img/szp04_mesh_regularization.png[width=400]
 
@@ -438,7 +438,7 @@ Kvadriky / kvadratické plochy::
 .An ellipsoid by link:https://commons.wikimedia.org/w/index.php?curid=18447750[Sam Derbyshire]
 image::./img/szp04_ellipsoid.png[width=200]
 
-* _Hyperboloid_ (třeba kužel): stem:[\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1],
+* _Hyperboloid_ (třeba chladicí věž): stem:[\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1],
 +
 .A one-sheeted hyperboloid by link:https://commons.wikimedia.org/w/index.php?curid=18447776[Sam Derbyshire]
 image::./img/szp04_hyperboloid.png[width=200]
@@ -474,7 +474,7 @@ Tělesa lze definovat pomocí vzdálenosti od jiných entit:
 kde stem:[d(x, A)] je nejmenší vzdálenost bodu stem:[x] od entity stem:[A]. <<pa010-2020>>
 
 Constructive solid geometry (CSG)::
-Umožňuje kombinovat implicitní objekty pomocí logických operací. Předpokládáme, že pokud stem:[f(x, y, z) < 0] pak je bod uvnitř objektu daném stem:[f]. Tato metoda nezachovává stem:[C^1] spojitost. Pro dva objekty stem:[f] a stem:[g]: <<pa010-2020>>
+Umožňuje kombinovat implicitní objekty pomocí logických operací. Předpokládáme, že pokud stem:[f(x, y, z) < 0] pak je bod uvnitř objektu daného stem:[f]. Tato metoda nezachovává stem:[C^1] spojitost. Pro dva objekty stem:[f] a stem:[g]: <<pa010-2020>>
 +
 --
 * _Sjednocení_: stem:[\min(f, g)],
@@ -540,11 +540,11 @@ image::./img/szp04_metaballs.png[width=100%]
 
 * [[[pa010-2021,1]]] Byška, Furmanová, Kozlíková, Trtík: PA010 Intermediate Computer Graphics (podzim 2021)
 * [[[pa010-2020,2]]] Sochor: PA010 Intermediate Computer Graphics (podzim 2020)
-* [[[notes-pa010,3]]] link:/fi/pa010/[Moje poznámky z PA010 (podzim 2020)]
+* [[[notes-pa010,3]]] link:/pa010/[Moje poznámky z PA010 (podzim 2020)]
 * [[[manifold-wiki,4]]] link:https://en.wikipedia.org/wiki/Topological_manifold[Wikipedia: Topological manifold]
 * [[[klein-bottle,5]]] link:https://plus.maths.org/content/imaging-maths-inside-klein-bottle[Konrad Polthier: Imaging maths - Inside the Klein bottle ]
 * [[[genus,6]]] link:https://www.researchgate.net/publication/228393582_Notes_on_the_complex_of_curves[Saul Schleimer: Notes on the complex of curves]
-* [[[topology, 7]]] link:https://www.austincc.edu/herbling/shape-of-space.pdf[Topology vs. Geometry]
+* [[[topology, 7]]] link:https://web.archive.org/web/20240423200430/https://www.austincc.edu/herbling/shape-of-space.pdf[Topology vs. Geometry]
 * [[[boundaries, 8]]] link:https://link.springer.com/book/10.1007/978-1-84628-616-2[Ian Stroud: Boundary Representation Modelling Techniques]
 * [[[rbo, 9]]] link:https://pages.mtu.edu/~shene/COURSES/cs3621/NOTES/model/closure.html[Interior, Exterior and Closure]
 * [[[validity,10]]] link:https://www.sciencedirect.com/science/article/pii/S0010448500000476[Representational validity of boundary representation models]
