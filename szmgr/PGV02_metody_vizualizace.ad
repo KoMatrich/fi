@@ -49,7 +49,7 @@ image::./img/pgv02_treemap.png[width=600]
 
 === Sunburst
 
-Způsob zobrazení hierarchie, kde uprostřed jsou kořenové prvky a okolo nich jsou zanořené prvky. Každé úroveň je zobrazena jako nezikruží rozsekané na menší kousky. "Tloušťka" každé výseče určuje hodnotu parametru.
+Způsob zobrazení hierarchie, kde uprostřed jsou kořenové prvky a okolo nich jsou zanořené prvky. Každá úroveň je zobrazena jako mezikruží rozsekané na menší kousky. "Tloušťka" každé výseče určuje hodnotu parametru.
 
 image::./img/pgv02_sunburst.png[width=400]
 
@@ -75,7 +75,7 @@ Rekonfigurace::
 změna mapování dat na grafické atributy (řazení sloupců); snížení počtu dimenzí pomocí PCA (principal component analysis), MDS (multidimensional scaling), ...; Snaha zachovat vztahy mezi daty při snížení dimenzí
 
 Změna kódování::
-tweaking grafických atributů atributů (barvy, velikosti, tvaru, ...); více pohledů na stejná data
+tweaking grafických atributů (barvy, velikosti, tvaru, ...); více pohledů na stejná data
 
 Spojení::
 interakce napříč více pohledy (společný výběr pro více vizualizací, filtrování napříč vizualizacemi, ...)
@@ -90,7 +90,7 @@ Tyto interakce můžeme aplikovat na různé operandy. Operand interakce je pros
 
 [TIP]
 ====
-Rozdělení mi není úplně 100% jasné, takže budu rád za opravy. Celé slidy čerpají z knihy Interactive Data Visualization: Foundations, Techniques, and Applications, Second Edition (dostupné z link:https://annas-archive.org/md5/0bf49e061a8b82167d0e05a5d2b50476[Anna's Archive])
+Rozdělení mi není úplně 100% jasné, takže budu rád za opravy. Celé slidy čerpají z knihy Interactive Data Visualization: Foundations, Techniques, and Applications, Second Edition (viz link:https://www.idvbook.com/[stránky knihy])
 ====
 
 === Techniky pro prostor obrazovky (Pixely)
@@ -111,7 +111,7 @@ image::./img/pgv02_fisheye.png[width=300]
 Aplikujeme transformaci hodnot na jednotlivé proměnné.
 
 Filtrování::
-Skrývání některých datovách záznamů, nebo celých dimenzí.
+Skrývání některých datových záznamů, nebo celých dimenzí.
 
 Řazení::
 
