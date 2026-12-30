@@ -65,7 +65,7 @@ Hyperbolic tangens (tanh)::
 +
 [stem]
 ++++
-\sigma(\xi) = \frac{1 - e^{-\xi}}{1 + e^{-\xi}}
+\sigma(\xi) = \frac{1 - e^{-2\xi}}{1 + e^{-2\xi}}
 ++++
 
 Rectified Linear Unit (ReLU)::
@@ -86,7 +86,7 @@ Důkaz::
 Pro každý vstup stem:[\vec{v} = (v_1, ... v_n) \in \{0, 1\}^n] takový, že stem:[F(\vec{v}) = 1], zkonstruujeme neuron stem:[N_v] jehož výstup bude 1, právě když jeho vstup je stem:[\vec{v}]:
 
 * stem:[w_0 = -\sum_{i = 1}^n v_i]
-* stem:[w_i = \begin{cases} 1 & v_i = 1 \\ -1 & v_1 = 0 \end{cases}]
+* stem:[w_i = \begin{cases} 1 & v_i = 1 \\ -1 & v_i = 0 \end{cases}]
 +
 Všechny neurony stem:[N_v] zapojíme do jednoho neuronu, jenž počítá OR.
 
@@ -124,7 +124,7 @@ stem:[A \sube \lbrack 0, 1 \rbrack^n] -- tedy pro "většinu" vektorů stem:[\ve
 === Libovolná spojitá funkce (3 vrstvy)
 
 Věta::
-*Třívrstvý* MLP, kde každý output neuron má lineární (pass-through) stem:[\sigma] a ostatní mají za stem:[\sigma] logistic sigmoid, dovede "spočítat" libovolnou funkci stem:[f : \lbrack 0, 1 \rbrack^n \to \lbrack 0, 1 \rbrack]. "Spočítat" zde znamená, že pro každé stem:[\vec{v} \in \lbrack 0, 1 \rbrack^n] platí stem:[|F(\vec{v}) - f(\vec{v})| < \varepsilon], kde stem:[F] je výstup sítě a stem:[\varepsilon] je povolená chyba.
+*Třívrstvý* MLP, kde každý output neuron má lineární (pass-through) stem:[\sigma] a ostatní mají za stem:[\sigma] logistic sigmoid, dovede "spočítat" libovolnou spojitou funkci stem:[f : \lbrack 0, 1 \rbrack^n \to \lbrack 0, 1 \rbrack]. "Spočítat" zde znamená, že pro každé stem:[\vec{v} \in \lbrack 0, 1 \rbrack^n] platí stem:[|F(\vec{v}) - f(\vec{v})| < \varepsilon], kde stem:[F] je výstup sítě a stem:[\varepsilon] je povolená chyba.
 
 Důkaz::
 image:./img/mlp-any-function.png[]
@@ -148,7 +148,7 @@ Uvažme neuronové sítě, které:
 * mají aktivační funkci stem:[\sigma(\xi) =
 \begin{cases}
     1 & \xi > 1 ;\\
-    \xi & 0 \ge \xi \ge 1; \\
+    \xi & 0 \le \xi \le 1; \\
     0 & \xi < 0.
 \end{cases}]
 

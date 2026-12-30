@@ -52,7 +52,7 @@ Neuronky upozaděny ve prospěch support vector machines (SVM).
 Neuronky jsou cool. Mají spoustu vrstev a beží na GPU.
 
 2012::
-Google natrénoval NN s 1.7 biliony vah a 9 vrstvami a 16 000 CPU jádry.
+Google natrénoval NN s 1.7 miliardy vah a 9 vrstvami a 16 000 CPU jádry.
 
 2014::
 To samé udělal někdo na třech grafikách.
@@ -60,11 +60,11 @@ To samé udělal někdo na třech grafikách.
 MNIST::
 Databáze obrázků ručně psaných číslic.
 
-LeNet1 (1998)::
+LeNet-5 (1998)::
 CNN, co řeší MNIST.
 
 AlexNet (2012)::
-Výherce ILVSCR. Zlepšila classification error z 28 % na 16 %. CNN trénovaná na dvou GPU.
+Výherce ILSVRC. Zlepšila classification error z 26 % na 16 %. CNN trénovaná na dvou GPU.
 
 [#sw]
 == SW knihovny
