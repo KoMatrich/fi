@@ -22,7 +22,7 @@ Zabývá se sbíráním, organizací, analýzou, interpretací a prezentací dat
 * _Inferenční / inferential_: předpokládá, že data která máme jsou jen součástí celku; pracuje s modely celé populace a hypotézami o ní.
 
 Základní prostor stem:[\Omega]::
-Konečná množina možných jevů. Např stem:[\{1, 2, 3, 4, 5, 6\}] pro možné hody šestistěnkou.
+Množina všech možných výsledků. Např. stem:[\{1, 2, 3, 4, 5, 6\}] pro možné hody šestistěnkou.
 
 Možný výsledek (elementární náhodný jev) stem:[\omega_k]::
 Prvek základního prostoru stem:[\Omega].
@@ -65,7 +65,7 @@ P(x_i) > 0
 +
 [stem]
 ++++
-\sum_{x} P(x_i) = 1
+\sum_{i} P(x_i) = 1
 ++++
 --
 
@@ -80,17 +80,17 @@ Příklad: doba čekání na šalinu, analogový signál, výška člověka (pok
 Jinými slovy, NV stem:[X : \Omega \to \R] je _spojitá_, pokud se prvky stem:[\Omega] zobrazí do stem:[\R] jako interval stem:[\lbrack a, b \rbrack].
 
 Hustota pravděpodobnosti / probability density function (PDF)::
-Funkce stem:[f(x) : \mathbb{E} \to \R], která každé hodnotě popsané veličinou stem:[X] přiřazuje pravděpodobnost jejího výskytu.
+Funkce stem:[f(x) : \mathbb{E} \to \R], která každé hodnotě popsané veličinou stem:[X] přiřazuje hustotu pravděpodobnosti v daném bodě. Samotná hodnota stem:[f(x)] není pravděpodobnost.
 
 --
 * Každý bod tohoto intervalu má *nulovou* pravděpodobnost:
 +
 [stem]
 ++++
-f(x) = 0
+P(X = x) = 0
 ++++
 
-* Nicméně integrál pravděpodobnostní funkce stem:[f(x)] je stem:[1]:
+* Nicméně integrál hustoty pravděpodobnosti stem:[f(x)] je stem:[1]:
 +
 [stem]
 ++++
@@ -111,7 +111,7 @@ Distribuční funkce / cumulative distribution function (CDF)::
 +
 --
 
-Funkce stem:[F(X) : \mathbb{E} \to \R] udává pravděpodobnost, že NV stem:[X] nabývá hodnoty menší než stem:[x].
+Funkce stem:[F(x) : \mathbb{E} \to \R] udává pravděpodobnost, že NV stem:[X] nabývá hodnoty menší nebo rovné stem:[x].
 
 [stem]
 ++++
@@ -125,7 +125,7 @@ F(x) &= \int_{-\infty}^{x} f(x) dx & \text{pro spojité NV}
 
 Charakterizuje rozdělení, kterému náhodná veličina stem:[X] podléhá.
 
-Pro spojité NV je to plocha pod křivkou pravděpodobnostní funkce. A taky se dá použít k vyjádření pravdepodobnosti:
+Pro spojité NV je to plocha pod křivkou hustoty pravděpodobnosti. A taky se dá použít k vyjádření pravdepodobnosti:
 
 [stem]
 ++++
@@ -145,7 +145,7 @@ P(a \leq X \leq b) = F(b) - F(a)
 | Bernoulliho / alternativní
 | stem:[
     P(x) = \begin{cases}
-        1 - p & x \ne 1 \\
+        1 - p & x = 0 \\
         p & x = 1 \\
     \end{cases}
 ]
@@ -154,7 +154,7 @@ P(a \leq X \leq b) = F(b) - F(a)
 
 | Binomické
 | stem:[
-    P(x, n, p) = \binom{n}{x} p^x (1-p)^{n-k}
+    P(x, n, p) = \binom{n}{x} p^x (1-p)^{n-x}
 ]
 | Sekvence stem:[n] pokusů. Popisuje pravděpodobnost, že stem:[x] bude úspěšných.
 | Hod mincí stem:[n] krát.
@@ -223,7 +223,7 @@ P(a \leq X \leq b) = F(b) - F(a)
                 {2\sigma^2}
         }
 ]
-| Používá se jako default, když nevíš, jakou má proměnná distribuci, kvůli centrální limitní větě. (stem:[\mu] je mean, stem:[\sigma^2] je rozptyl). (95% obsahu je v intervalu stem:[\mu \pm \sigma] of stem:[\mu])
+| Používá se jako default, když nevíš, jakou má proměnná distribuci, kvůli centrální limitní větě. (stem:[\mu] je mean, stem:[\sigma^2] je rozptyl). (95 % obsahu je v intervalu stem:[\mu \pm 2\sigma])
 | Výška lidí.
 
 | Standardní normální
@@ -269,7 +269,7 @@ a| Je fajn, protože má standardní odchylku rovnu jedné, takže člověku sta
             \frac{
                 x^{\frac{n}{2} - 1} e^{-\frac{x}{2}}
             }{
-                2^\frac{n}{2} \Gamma\left( \frac{k}{2} \right)
+                2^\frac{n}{2} \Gamma\left( \frac{n}{2} \right)
             }
         }
         & x > 0 \\
@@ -336,7 +336,7 @@ Vyjadřuje, jak moc se NV odchyluje od své střední hodnoty. Značí se stem:[
 +
 [stem]
 ++++
-\text{var}(X) = E\left((x_i - E(X))^2\right)
+\text{var}(X) = E\left((X - E(X))^2\right)
 ++++
 +
 NOTE: Taky někdy označovaný jako _centrální moment druhého řádu / druhý centrální moment_. <<moment>>
@@ -364,7 +364,7 @@ Ze vzorce výše plyne
 ++++
 
 Korelace::
-Míra podobnosti stem:[\rho_{X, Y}] náhodných veličin stem:[X] a stem:[Y]. Pokud stem:[X = X], pak stem:[\rho_{X, X} = 1]. Pokud jsou stem:[X] a stem:[Y] nezávislé, pak stem:[\rho_{X, Y} = 0].
+Míra podobnosti stem:[\rho_{X, Y}] náhodných veličin stem:[X] a stem:[Y]. Pokud stem:[X = Y], pak stem:[\rho_{X, X} = 1]. Pokud jsou stem:[X] a stem:[Y] nezávislé, pak stem:[\rho_{X, Y} = 0].
 +
 [stem]
 ++++
@@ -383,7 +383,7 @@ Jak vysoký je peak? Jak moc je to rozpláclé.
 == Centrální limitní věta (CLV) / Central limit theorem (CLT)
 
 [quote]
-S rostoucím počtem sample výsledků stem:[X_i] se jejich distribuce blíží normálnímu rozdělení bez ohledu na jejich původní rozdělení.
+S rostoucím počtem sample výsledků stem:[X_i] se distribuce jejich průměru blíží normálnímu rozdělení bez ohledu na jejich původní rozdělení.
 
 Popisuje chování _výběrového průměru_ pro velké soubory vzorků a umožňuje tak sestrojení intervalových odhadů.
 
@@ -423,7 +423,7 @@ Pak například pravděpodobnost, že šestka padne méně než 16krát je:
 \begin{aligned}
 
 P(X < 16) &\doteq P(X \leq 16) = 0.429 \\
-P(X < 16) = P(X \leq 15) &\doteq F(X \leq 15) = 0.327 \\
+P(X < 16) = P(X \leq 15) &\doteq F(15) = 0.327 \\
 
 \end{aligned}
 ++++
@@ -474,8 +474,8 @@ Náhodná veličina dána funkcí, která bere výběrový soubor a vrací čís
 +
 --
 * _Výběrový průměr / sample mean_,
-* _Výběrový rozptyl / sample variance_, unbiased varianta:\
-    stem:[\frac{1}{1-n} \sum_{i = 0}^{n}(x_i - \bar{x})^2]
+* _Výběrový rozptyl / sample variance_, unbiased varianta: +
+    stem:[\frac{1}{n-1} \sum_{i = 1}^{n}(x_i - \bar{x})^2]
 * _Výběrovou směrodatnou odchylku / sample standard deviation_,
 * _Výběrovou (empirickou) distribuční funkci / sample distribution function_.
 --
@@ -515,7 +515,7 @@ Hladina významnosti a spolehlivosti / significance and confidence level::
 Levostranný, pravostranný a oboustranný interval / left-tailed, right-tailed and two-tailed interval::
 * _Levostranný (dolní)_: stem:[P(\theta_L \le \theta) = 1 - \alpha].
 * _Pravostranný (horní)_: stem:[P(\theta_U \ge \theta) = 1 - \alpha].
-* _Oboustranný_: stem:[P(\theta_L < \theta) = P(\theta < \theta) = \frac{\alpha}{2}].
+* _Oboustranný_: stem:[P(\theta < \theta_L) = P(\theta_U < \theta) = \frac{\alpha}{2}].
 
 .Tvorba intervalového odhadu
 ====
@@ -542,7 +542,7 @@ t_{0.025}(n - 1) &= -t_{0.975}(n - 1) \\
 
 P(t_{0.025}(n - 1) < T(X) < -t_{0.025}(n-1)) &= 0.95 \\
 
-P(\overline{X} - t_{0.025}(n - 1) \frac{S}{\sqrt{n}} < \textcolor{red}{\mu} < \overline{X} + t_{0.025}(n - 1) \frac{S}{\sqrt{n}}) &= 0.95
+P(\overline{X} - t_{0.975}(n - 1) \frac{S}{\sqrt{n}} < \textcolor{red}{\mu} < \overline{X} + t_{0.975}(n - 1) \frac{S}{\sqrt{n}}) &= 0.95
 
 \end{aligned}
 ++++
@@ -611,16 +611,16 @@ _Positive_ = zamítnutí stem:[H_0], tedy potvrzení stem:[H_1].
 _Negative_ = nezamítnutí stem:[H_0], tedy o stem:[H_1] nevíme nic.
 ====
 
-stem:[p]-hodnota (hladina významnosti)::
+stem:[p]-hodnota (dosažená hladina významnosti)::
 Nejmenší hladina významnosti stem:[\alpha], při které ještě zamítáme stem:[H_0]. <<p-value>>
 +
-Pravděpodobnost, že došlo k chybě typu I -- zavrhnuli jsme stem:[H_0], ačkoli platí.
+Pravděpodobnost, že za platnosti stem:[H_0] vyjde testovací statistika alespoň tak extrémní jako ta, kterou jsme napozorovali.
 +
 stem:[
-    p = P(\text{type I error}) = P(\text{we reject } H_0 \;|\; H_0)
+    p = P(T_n \text{ is at least as extreme as } t_n \;|\; H_0)
 ]
 +
-TIP: Pokud stem:[p]-value vyjde menší než požadovaná hladina významnosti stem:[\alpha], pak pravděpodobnost, že došlo k chybě typu I je dostatečně malá na to, abychom mohli tvrdit, že zavrhujeme stem:[H_0], protože stem:[H_0] neplatí, a tedy akceptujeme stem:[H_1].
+TIP: Pokud stem:[p]-value vyjde menší než požadovaná hladina významnosti stem:[\alpha], pak je pravděpodobnost, že by za platnosti stem:[H_0] vyšla takhle extrémní data, dostatečně malá na to, abychom mohli tvrdit, že zavrhujeme stem:[H_0], protože stem:[H_0] neplatí, a tedy akceptujeme stem:[H_1].
 
 === Parametrické testy
 
@@ -630,14 +630,14 @@ Studentův T-test::
 Umožňuje ověřit zda normální rozdělení má danou střední hodnotu. Taky umožňuje ověřit zda dvě normální rozdělení mají stejnou střední hodnotu, za předpokladu, že mají stejný (byť neznámý) rozptyl. <<t-test>>
 
 Analysis of variance (ANOVA)::
-Testuje rozdíly mezi středními hodnotami dvou a více skupin. Používá se k ověření, zda rozptyly dvou nebo více množin dat jsou stejné až na konstantní posun a škálování. <<anova>> Je to alternativa k dělání testů _každý s každým_.
+Testuje rozdíly mezi středními hodnotami dvou a více skupin. Předpokládá, že rozptyly všech skupin jsou stejné. <<anova>> Je to alternativa k dělání testů _každý s každým_.
 
 === Neparametrické testy
 
 Neparametrické testy nejsou založené (jen) na parametrech pravděpodobnostních rozdělení. Používají se, když neznáme rozdělení dat, nebo je těžké splnit předpoklady parametrických testů.
 
 Sign test::
-Testuje, zda se dvě náhodné veličiny (= párový test!) při pozorování liší konzistentně. Jinými slovy, zda střední hodnota jejich rozdílu má nulový medián.
+Testuje, zda se dvě náhodné veličiny (= párový test!) při pozorování liší konzistentně. Jinými slovy, zda jejich rozdíl má nulový medián.
 
 One-sample Wilcoxon signed-rank test::
 Testuje, zda vzorky patří do symetrického rozdělení s daným mediánem.
