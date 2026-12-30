@@ -13,7 +13,7 @@ _PA166_
 include::./PGV_zpracovani_obrazu_intro.ad[]
 
 == Variační filtrování
-Variační filtrování neřeší lokálně jednotlivé pixely, ale snaží se minimalizovat enetgii celého obrázku.
+Variační filtrování neřeší lokálně jednotlivé pixely, ale snaží se minimalizovat energii celého obrázku.
 
 Typickým předpisem takovéhle funkce je
 
@@ -131,7 +131,7 @@ Potenciál určuje vztah křivky k obrázku. Může být definován různými zp
 - *Linie po rozmazání* - stem:[P(x, y) = -G_{\sigma}(x, y) * f(x, y)]
 --
 
-Minimalizaci funkcionálu chceme opět udělat Euler-Lagraneovou rovnicí, tedy:
+Minimalizaci funkcionálu chceme opět udělat Euler-Lagrangeovou rovnicí, tedy:
 
 [stem]
 ++++
@@ -230,7 +230,7 @@ Normálně, když počítáme délku mezi dvěma body, počítáme ji, jako stem
 - *Anizotropní vzdálenost* - stem:[M = g(\lvert \nabla I(\cdot) \rvert) \cdot E + (1 - g(\lvert \nabla I(\cdot) \rvert)) \cdot u \cdot u^T] (kde stem:[u = \frac{\nabla I}{\lvert \nabla I \rvert}] jednotkový vektor ve směru gradientu a stem:[E] je identita)
 --
 
-Pro aproximaxi vah hran v našem grafu můžeme použít Riemannovu metriku:
+Pro aproximaci vah hran v našem grafu můžeme použít Riemannovu metriku:
 
 [stem]
 ++++
@@ -238,13 +238,13 @@ w_k^R = w_k^{\epsilon} \cdot \frac{\text{det} M}{(u_k^T \cdot M \cdot u_k)^{p}}
 ++++
 
 === Geodetická segmentace
-Můžeme rozdělit obrázek na dvě části pomocí minimálního řezu na dvě části podle geodetické vzdálenosti.
+Můžeme rozdělit obrázek na dvě části pomocí minimálního řezu podle geodetické vzdálenosti.
 
-- *t-linky (hrany do _s_ nebo do _t_)* - nastavíme váhy na 0 vyjma pixelů s omezením (víme, že jsou popředí, nebo pozadí), které nastavíme na nekonečno (nebo velkou konstantu), čímž zabráníme výběr do minimálního řezu
+- *t-linky (hrany do _s_ nebo do _t_)* - nastavíme váhy na 0 vyjma pixelů s omezením (víme, že jsou popředí, nebo pozadí), které nastavíme na nekonečno (nebo velkou konstantu), čímž zabráníme výběru do minimálního řezu
 - *n-linky (mezi sousedními pixely)* - podle Riemannovy metriky
 
 === Chan-Vese pomocí minimálního řezu
-Můžeme rozdělit obrázek na dvě části, přičemž o některých pixelech víme, jestli patří do popředí, nebo do pozadí. Podobně, jako u Chan-Vese křivkami máme odhad stem:[c_1, c_2] pro popředí a pozadí. Nastavme tedy váhy:
+Můžeme rozdělit obrázek na dvě části, přičemž o některých pixelech víme, jestli patří do popředí, nebo do pozadí. Podobně, jako u Chan-Vese křivek máme odhad stem:[c_1, c_2] pro popředí a pozadí. Nastavme tedy váhy:
 
 - *t-linky* - stem:[w_{si} = \lambda_2(f(i) - c_2)^2 \text{, } w_{it} = \lambda_1(f(i) - c_1)^2]
 - *n-linky* - podle Riemannovy metriky
@@ -278,7 +278,7 @@ image:./img/pgv09_nonuniqueness.svg[width=500]
 Taky protože stem:[f_x u+f_y v + f_t = 0  \sim  \nabla f \cdot (u,v) + f_t = 0] , tedy máme projekci reálného směru na gradient +
 -> Nonuniqueness = Můžeme libovolně přidat část toku kolmou na gradient, aniž bychom změnili výsledek
 
-=== Lukas a Kanade (Lokální metoda)
+=== Lucas a Kanade (Lokální metoda)
 Přidává 3. předpoklad:
 
 - Zachování jasu
@@ -349,7 +349,7 @@ Nevýhody
 
 === Horn-Schunck (Globální metoda)
 
-Pouze dva přepoklady:
+Pouze dva předpoklady:
 
 - Zachování jasu - stem:[f_x u+f_y v + f_t = 0]
 - Malé změny (Gradient vektorového pole je malý) - stem:[\int_{\Omega} ( \lvert \nabla u \rvert^2 + \lvert \nabla v \rvert^2) dx dy] je malé
