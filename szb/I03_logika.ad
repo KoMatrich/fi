@@ -57,7 +57,7 @@ Splnitelná formule::
 Formule stem:[\varphi] je splnitelná, jestliže existuje valuace, při níž je pravdivá.
 
 Tautologie::
-Formule, které je pravdivá při každé valuaci.
+Formule, která je pravdivá při každé valuaci.
 
 Ekvivalentní formule::
 Formule stem:[\varphi, \psi] jsou ekvivalentní, psáno stem:[\varphi \approx \psi], jestliže pro každou valuaci stem:[v] platí stem:[v(\varphi) = v(\psi)].
@@ -92,7 +92,7 @@ Formule stem:[\psi] je dokazatelná z předpokladů stem:[T], psáno stem:[T \vd
 
 == Predikátová logika
 
-Zabývá se pravdivostí a dokazetelností vlastností objektů -- predikátů.
+Zabývá se pravdivostí a dokazatelností vlastností objektů -- predikátů.
 
 === Syntax
 
@@ -102,7 +102,7 @@ Abecedu predikátové logiky pro jazyk stem:[\L] tvoří
 
 --
 * spočetně mnoho znaků pro proměnné: stem:[\s{x_1}, \s{x_2}, ...],
-* mimologické symboly, t.j. predikátové a funkční symboly stem:[\L],
+* mimologické symboly, tj. predikátové a funkční symboly stem:[\L],
 * logické spojky,
 * kvantifikátory: stem:[\s{\forall}, \s{\exists}],
 * závorky a čárka.
@@ -129,7 +129,7 @@ Formule jazyka stem:[\L] je slovo stem:[\varphi] nad abecedou predikátové logi
 Realizace stem:[\M] jazyka stem:[\L] je zadána
 --
 * neprázdným souborem stem:[M] -- univerzem (nosičem), jehož prvky jsou individua,
-* přiřazením, které každému stem:[n]-árnímu predikátovém symbolu stem:[P] přiřadí relaci stem:[P_\M \sube M^n],
+* přiřazením, které každému stem:[n]-árnímu predikátovému symbolu stem:[P] přiřadí relaci stem:[P_\M \sube M^n],
 * přiřazením, které každému stem:[m]-árnímu funkčnímu symbolu stem:[f] přiřadí funkci stem:[f_\M : M^m \to M].
 --
 
@@ -163,13 +163,13 @@ Disjunkce klauzulí obsahujících konjunkce.
 Příklad: stem:[(D \land E) \lor (B \land C) \lor \neg A]
 
 Úplná konjunktivní/disjunktivní forma::
-Každá klazule obsahuje všechny proměnné.
+Každá klauzule obsahuje všechny proměnné.
 
 Prenexní normální forma::
 Kvantifikátory má pouze na začátku a vnitřek je v KNF (resp. DNF).
 +
 1. Eliminuj zbytečné kvantifikátory.
-2. Přejmenuj proměnné tak, aby u každé kvantifikátoru byla jiná.
+2. Přejmenuj proměnné tak, aby u každého kvantifikátoru byla jiná.
 3. Eliminuj spojky jiné než stem:[\s\land, \s\lor, \s\neg].
 4. Přesuň negace dovnitř.
 ** Zaměň stem:[\s{\neg\forall x} \varphi] za stem:[\s{\exists x \neg} \varphi].
