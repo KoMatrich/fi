@@ -31,7 +31,7 @@ Generalized high-level interaction concept. Describes a common approach usable a
 +
 --
 * Described from the user's point of view.
-* Largely implementation dependent.
+* Largely implementation independent.
 * Thinking about high-level concepts allows us to consider more design possibilities than if we locked ourselves down with a technology-dependent technique.
 * Not to be confused with software architecture patterns!
 --
