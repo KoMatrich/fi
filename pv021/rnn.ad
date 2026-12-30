@@ -47,7 +47,7 @@ h_{tk} &= \sigma
 \vec{y_t} &= (y_{t1}, ..., y_{tN}) \\
 y_{tk} &= \sigma
     \left(
-        \sum_{k'=1}^H V_{kk} \cdot h_{tk'}
+        \sum_{k'=1}^H V_{kk'} \cdot h_{tk'}
     \right) \\
 \end{aligned}
 ++++
@@ -71,7 +71,7 @@ Pro output sekvenci pak:
 ++++
 \begin{aligned}
 
-\bold{y} &= \vec{h}_1, ..., \vec{h}_T \\
+\bold{y} &= \vec{y}_1, ..., \vec{y}_T \\
 \vec{y_t} &= \sigma(V \cdot \vec{h}_t) \\
 
 \end{aligned}
@@ -96,7 +96,7 @@ Squared error samplu stem:[(\bold{x}, \bold{d})]:
 E_{(\bold{x}, \bold{d})} = \sum_{t=1}^T \sum_{k=1}^N \frac{1}{2} (y_{tk} - d_{tk})^2
 ++++
 
-Gradient descent je podobný. Na začátku jsou všechny váhy inicalizovány poblíž 0 a pak iterativně přepočítávány:
+Gradient descent je podobný. Na začátku jsou všechny váhy inicializovány poblíž 0 a pak iterativně přepočítávány:
 
 [stem]
 ++++
@@ -148,7 +148,7 @@ Za předpokladu squared error:
 [#lstm]
 == Long Short-Term Memory (LSTM)
 
-RNN popsané výše mají dost problém s vanishing (nebo exploding) gradientem, pokud se stem:[\color{red} \sum_{k'=1}^H \sigma' \cdot W_{k'k}] nepohybuje blízko 1. Napamatují si dost kontextu. LSTM tento problém řeší.
+RNN popsané výše mají dost problém s vanishing (nebo exploding) gradientem, pokud se stem:[\color{red} \sum_{k'=1}^H \sigma' \cdot W_{k'k}] nepohybuje blízko 1. Nepamatují si dost kontextu. LSTM tento problém řeší.
 
 Buňka v klasické RNN bere aktuální prvek sekvence a hidden výstup z minulé iterace a prohání ho skrz *jednu* tanh vrstvu:
 
@@ -174,7 +174,7 @@ Matrix product.
 Operace stem:[\circ]::
 Component-wise product.
 
-Forget gate stem:[\vec{f}_t = \sigma(W_f \cdot \vec{h}_{t-1} + U_o \cdot \vec{x}_t)]::
+Forget gate stem:[\vec{f}_t = \sigma(W_f \cdot \vec{h}_{t-1} + U_f \cdot \vec{x}_t)]::
 Umožňuje si něco z minulého stavu stem:[\vec{C}_{t-1}] ponechat nebo zapomenout.
 
 Input gate stem:[\vec{i}_t = \sigma(W_i \cdot \vec{h}_{t-1} + U_i \cdot \vec{x}_t)]::
@@ -184,12 +184,12 @@ Kandidátní stav stem:[\tilde{C}_t = \tanh(W_C \cdot \vec{h}_{t-1} + U_C \cdot 
 tanh vrstva z původního RNN vytváří kandidátní stav.
 
 Stav stem:[\vec{C}_t = \vec{f}_t \circ \vec{C}_{t-1} + \vec{i}_t \circ \tilde{C}_t]::
-Nový stav vznikne aplikací input gate a forget gate na kandidátní stav.
+Nový stav vznikne aplikací forget gate na minulý stav a input gate na kandidátní stav.
 
 Output gate stem:[\vec{o}_t = \sigma(W_o \cdot \vec{h}_{t-1} + U_o \cdot \vec{x}_t)]::
 Rozhoduje, co ze stavu stem:[\vec{C}_t] si záslouží dostat se ven z buňky.
 
-Output stem:[\vec{h}_t = \vec{o}_t \circ tanh(\vec{C}_t)]::
+Output stem:[\vec{h}_t = \vec{o}_t \circ \tanh(\vec{C}_t)]::
 Použití output gate obohacené o tanh, který hodnoty stavu vměstná do intervalu stem:[\lbrack -1, 1 \rbrack].
 
 NOTE: Obrázky ukradeny z výborného článku link:https://colah.github.io/posts/2015-08-Understanding-LSTMs/[Understanding LSTM Networks], který napsal Christopher Olah.

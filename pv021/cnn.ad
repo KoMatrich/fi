@@ -37,14 +37,14 @@ Nemají váhy. Slouží ke snížení počtu parametrů. Každý neuron počít�
 * stem:[x_0 = 1] -- hodnota formálního jednotkového vstupu (kvůli biasům)
 * stem:[w_{ji}] -- váha spojení *z* neuronu stem:[i] *do* neuronu stem:[j] (dst <- src)
 * stem:[w_{j0} = -b_j] -- bias -- váha z formální jednotky do neuronu stem:[j]
-* stem:[j_{\leftarrow}] -- množina neuronů stem:[i], jenž mají spojení *do* stem:[j] (j <- i)
+* stem:[j_{\leftarrow}] -- množina neuronů stem:[i], které mají spojení *do* stem:[j] (j <- i)
 * stem:[j^{\rightarrow}] -- množina neuronů stem:[i], do nichž vede spojení *z* stem:[j] (j -> i)
 * stem:[\color{red}\bf \lbrack ji \rbrack] -- množina spojení (dvojic neuronů) sdílících váhu stem:[w_{ji}]
 
 [#training]
 == Trénink
 
-Stochastic gradient descent můžeme mírně upravit a použit i na konvoluční sítě.Zvolme náhodně minibatch stem:[T \sube \{1, ..., p\}] z trénovacího setu stem:[\cal T]. Za error function si volíme _mean squared error_:
+Stochastic gradient descent můžeme mírně upravit a použít i na konvoluční sítě. Zvolme náhodně minibatch stem:[T \sube \{1, ..., p\}] z trénovacího setu stem:[\cal T]. Za error function si volíme _mean squared error_:
 
 [stem]
 ++++
