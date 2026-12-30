@@ -108,14 +108,14 @@ E(p) = \int_0^1 E_{int}(p(s)) + E_{ext}(p(s)) ds
 ++++
 
 Kde stem:[E_{int}] je *vnitřní energie*, kde stem:[\alpha] a stem:[\beta] jsou váhy pro délku (stem:[\alpha]) a křivost (stem:[\beta]) křivky:
-+
+
 [stem]
 ++++
 E_{int}(p(s)) = \alpha(s) \lvert p'(s) \rvert^2 + \beta(s) \lvert p''(s) \rvert^2
 ++++
 
 A stem:[E_{ext}] je *vnější energie*, kde stem:[P] je potenciální funkce:
-+
+
 [stem]
 ++++
 E_{ext}(p(s)) = P(p(s))
@@ -138,7 +138,7 @@ Minimalizaci funkcionálu chceme opět udělat Euler-Lagraneovou rovnicí, tedy:
 2 \alpha p''(s) - 2 \beta p''''(s) - \nabla P = 0 \text{, kde } p(0), p'(0), p(1), p'(1) \text{ jsou zadané}.
 ++++
 
-Na derivace můžeme použít finite differences a přepíšeme výsledek do matice stem:[AX = F_{ext}]. Blbý ale je, že F_{ext} závisí na p a p závisí na F_{ext}. Proto se to řeší iterativně stem:[\frac{\partial p}{\partial t} = F_{int}(p) + F_{ext}(p)\\p(s, 0) = p_0(s)]
+Na derivace můžeme použít finite differences a přepíšeme výsledek do matice stem:[AX = F_{ext}]. Blbý ale je, že stem:[F_{ext}] závisí na stem:[p] a stem:[p] závisí na stem:[F_{ext}]. Proto se to řeší iterativně stem:[\frac{\partial p}{\partial t} = F_{int}(p) + F_{ext}(p)\\p(s, 0) = p_0(s)]
 
 Problémy::
 - Reparametrizace
@@ -162,13 +162,13 @@ image::./img/pgv09_fixing_active.png[width=400]
     * K externím silám přidáme tzv. balonovou sílu ve směru normály křivky
 +
 stem:[$F_{ext} = k_1 n(s) - k \frac{\nabla P}{|\nabla P|}$]
-    * Parametr $k_1$ ovlivňuje, jestli se křivka “nafukuje”, nebo “vyfukuje”, můžeme měnit během iterování
+    * Parametr stem:[k_1] ovlivňuje, jestli se křivka “nafukuje”, nebo “vyfukuje”, můžeme měnit během iterování
 - GVF Snakes
-    - Kontury mají problém opsat “tvar rohlíku” a nic je nenutí dostávat se do úzkých prostor
+    * Kontury mají problém opsat “tvar rohlíku” a nic je nenutí dostávat se do úzkých prostor
 +
 image::./img/pgv09_gvf.png[width=600]
-    - Převedeme externí síly na nové pole sil, kterému říkáme Gradient Vector Flow
-    - Chceme v podstatě přidat síly tam, kde nejsou hrany, aby celý prostor k hranám směřoval
+    * Převedeme externí síly na nové pole sil, kterému říkáme Gradient Vector Flow
+    * Chceme v podstatě přidat síly tam, kde nejsou hrany, aby celý prostor k hranám směřoval
 +
 image::./img/pgv09_gvf2.png[width=600]
 
@@ -256,6 +256,7 @@ Bohužel stem:[w_{si}, w_{it}] jsou závislé na stem:[c_1, c_2]. Typicky řeš�
 Pro sekvenci obrázků stem:[f(x,y,t)] chceme získat vektor posunutí stem:[(u(x,y,t),v(x,y,t))^T] každého místa obrázku.
 
 Máme **2 předpoklady**, které platí pro všechny metody:
+
 - Zachování jasu (mezi snímky se nám nemění jas obrázku) = **BCA** - stem:[f(x+u, y+v, t+1)=f(x,y,t)] (posunutý pixel se rovná neposunutému)
 - Malé změny (objekty se posouvají jen o několik málo (třeba 5) pixelů) - Abychom mohli provést linearizaci Taylorovým rozvojem
 
