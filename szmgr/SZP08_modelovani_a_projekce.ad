@@ -69,13 +69,13 @@ kde:
 +
 * stem:[\color{red}{R}] je vektor, který ukazuje doprava od kamery.
 * stem:[\color{green}{U}] je vektor, který ukazuje nahoru od kamery.
-* stem:[\color{blue}{D}] je vektor, který ukazuje dopředu od kamery.
+* stem:[\color{blue}{D}] je vektor, který ukazuje dozadu od kamery (proti směru pohledu).
 * stem:[\color{purple}{P}] je pozice kamery.
 +
 NOTE: Všimni si, že levá matice je transponovaná a poziční vektor v pravé matici je negovaný. Je to proto, že otáčíme a posouváme celým světem tak, aby kamera byla v počátku, musíme proto provést inverzní operace vůči těm, které chceme provést s kamerou. <<camera>>
 
 Frustum::
-Část 3D tělesa (nejčastěji pyramidy nebo jehlanu) mezi dvěma rovnoběžnými rovinami.
+Část 3D tělesa (nejčastěji kuželu nebo jehlanu) mezi dvěma rovnoběžnými rovinami.
 
 Projekční matice / projection matrix stem:[P]::
 Převádí souřadnice z prostoru před kamerou (camera space) do clip space.
@@ -136,7 +136,7 @@ P_\text{ortho} &= C \cdot S \cdot T \\
 \begin{bmatrix}
     1 & 0 & 0 & -\frac{\text{right+left}}{2} \\
     0 & 1 & 0 & -\frac{\text{top+bottom}}{2} \\
-    0 & 0 & 1 & -\frac{\text{far+near}}{2} \\
+    0 & 0 & 1 & \frac{\text{far+near}}{2} \\
     0 & 0 & 0 & 1 \\
 \end{bmatrix} \\
 &=
@@ -288,11 +288,11 @@ M_\text{depth} = \begin{bmatrix}
 
 ---
 
-Výsledná matice je:
+Výsledná matice (kde stem:[D'] je stem:[D] s posledním řádkem stem:[(0, 0, 0, 1)], jelikož stem:[w = -z] už nastavuje stem:[M_\text{depth}]) je:
 
 [stem]
 ++++
-P_\text{persp} =  M_\text{depth} \cdot S \cdot D \cdot T =
+P_\text{persp} = S \cdot D' \cdot M_\text{depth} \cdot T =
 
 \begin{bmatrix}
     \textcolor{green}{\frac{2 \cdot \text{near}}{\text{right} - \text{left}}}
