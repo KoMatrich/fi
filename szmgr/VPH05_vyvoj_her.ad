@@ -220,7 +220,7 @@ Posílání dat přes TCP::
 Posílání dat přes UDP::
 * Data jsou posílána bez záruky doručení.
 * Data mohou dorazit v jiném pořadí, než byla odeslána.
-* Nemá žádnou kontrolu chyb.
+* Základní kontrola chyb (checksum), ale poškozená data se jen zahodí.
 
 Přenosová rychlost::
 Maximální množství dat, které může být přeneseno za jednotku času. Měří se v bit/s a odvozených jednotkách (kbit/s, Mbit/s, Gbit/s).
@@ -366,7 +366,7 @@ TIP: Víš, že sem spadá třeba link:https://github.com/id-Software/Quake[Quak
 Games as a service (GaaS)::
 Různé taktiky, jak hru monetizovat i po té, co si ji hráč koupil, aby za ni platil kontinuálně. Mezi tyto taktiky patří např. subscripce, mikrotransakce, reklamy, atd.
 
-Subscription model / předplatné / pay-to-pay::
+Subscription model / předplatné / pay-to-play::
 Hráči platí pravidelně (měsíčně, ročně) za přístup k hře. Hra je poté hráči k dispozici po celou dobu, kdy platí.
 
 Freemium::
@@ -388,7 +388,7 @@ Noise::
 Množina funkcí generujících pseudo-náhodné hodnoty, které jsou spojité. Používá se při generování terénu, obláčků, všemožných textur, zkrátka všude.
 
 Perlin noise::
-Noise, který vymyslel Ken Perlin, když pracoval na filmu Tron (1982) v Disney. Má tu krásnou vlastnost, že není patentovaný. <<perlin>>
+Noise, který vymyslel Ken Perlin, když měl za sebou práci na filmu Tron (1982) pro Disney. Má tu krásnou vlastnost, že není patentovaný. <<perlin>>
 
 Simplex noise::
 Vylepšený Perlin noise, který taky vymyslel Ken Pelin. Tenhle už si patentovat nechal. <<perlin>>
