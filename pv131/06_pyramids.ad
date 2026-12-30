@@ -10,7 +10,7 @@ Gaussovská pyramida::
 Na obrázky je při downsamplování aplikován Gaussián. Je low-pass filtering (LPF) pyramidou.
 
 Laplaceova pyramida::
-Pyramida map hran. Typicky vzniká aplikací Laplacián na Gaussovskou pyramidu, tedy operace při downsaplovaní je ve
+Pyramida map hran. Typicky vzniká aplikací Laplaciánu na Gaussovskou pyramidu, tedy operace při downsamplování je ve
 finále Laplacian of Gaussian (LoG). Je high-pass filtering (HPF) pyramidou.
 
 Reprezentace obrázku pomocí pyramidy::
@@ -45,9 +45,9 @@ až do úrovně stem:[j_0=6]. Určete, kolik bude ve výsledném transformované
 ++++
 
 [.question]
-Je dán dvourozměrný diskrétní obraz I o velikosti 512x512 pixelůa na něm provedená 2D-DWT s Haarovou bázovou funkcí
+Je dán dvourozměrný diskrétní obraz I o velikosti 512x512 pixelů a na něm provedená 2D-DWT s Haarovou bázovou funkcí
 až do úrovně, kdy je ve výsledném obraze přítomen jen 1 aproximační koeficient. Určete, kolik bylo třeba provést
-rozkladů na nízkofrekvenčních a vysokofrekvenční složky.
+rozkladů na nízkofrekvenční a vysokofrekvenční složky.
 
 Jelikož nejnižší úroveň je stem:[j_0 = 0] a stem:[J = 9], je třeba 9 rozkladů.
 
