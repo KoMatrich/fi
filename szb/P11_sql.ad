@@ -43,7 +43,7 @@ Na SQL serveru je to GUID.
 == Dotazovací a aktualizační příkazy
 
 FROM::
-Vybere všechny záznamy z dané relace (případně kartézského součinu daných relací). Odpovídá kartézskému součinu (stem:[\bowtie]) z relační algebry.
+Vybere všechny záznamy z dané relace (případně kartézského součinu daných relací). Odpovídá kartézskému součinu (stem:[\times]) z relační algebry.
 
 SELECT::
 Vybírá sloupce z tabulky. Odpovídá projekci (stem:[\pi]) z relační algebry.
@@ -172,7 +172,7 @@ Třeba, aby se aktualizovaly kredity při složení zkoušky:
 [source,sql]
 ----
 CREATE TRIGGER FixCreditsOnExam
-AFTER UPDATE OF Exam
+AFTER UPDATE ON Exam
 BEGIN
     UPDATE Student
     SET Credits = (SELECT SUM(CourseCredits) FROM Exam

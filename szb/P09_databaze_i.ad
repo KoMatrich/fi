@@ -85,9 +85,9 @@ Výsledek obsahuje řádky, které se nachází v stem:[x], ale ne v stem:[y]. R
 
 Přiřazení stem:[x \leftarrow y]::
 Dá se použít k
-* přidání řádku stem:[E]: stem:[r \to r \cup E],
-* smazání řádku stem:[E]: stem:[r \to r \setminus E],
-* aktualizace záznamů, přidání/odebrání sloupců: stem:[r \to \pi_{E_1, E_2, ..., E_n}(r)].
+* přidání řádku stem:[E]: stem:[r \leftarrow r \cup E],
+* smazání řádku stem:[E]: stem:[r \leftarrow r \setminus E],
+* aktualizace záznamů, přidání/odebrání sloupců: stem:[r \leftarrow \pi_{E_1, E_2, ..., E_n}(r)].
 
 Kartézský součin stem:[x \times y]::
 Spojí každý řádek z stem:[x] ke každému řádku z stem:[y]. Nové relační schéma vznikne zřetězením schématu stem:[x] a stem:[y]. Pokud mají relační schémata neprázdný průnik, je nutné nejdříve přejmenovat kolidující atributy.
