@@ -10,18 +10,18 @@ Datové a řídicí struktury programovacích jazyků, datové typy. Kompilace, 
 _IB111, PB071, PB161/PB162_
 ====
 
-Programovací jazyk je prostředek zápisu algoritmů -- posloupností příkazů, jenž lze provést na počítači.
+Programovací jazyk je prostředek zápisu algoritmů -- posloupností příkazů, jež lze provést na počítači.
 
 == Typy programovacích jazyků
 
 Netypovaný::
 Nemá typy. Např.: `bash`, kde je všechno řetězec.
 
-Slabě typované::
+Dynamicky typované::
 Překladač / runtime přiděluje proměnné typ až při použití. Proměnná navíc mnohdy smí měnit typ. Např.: Python, JavaScript.
 
-Silně typované::
-Striktní pravidla pro deklaraci proměnných včetně typů. Obsahují malé množství implicitních konverzí mezi typy. Např.: C, C#, Haskell.
+Staticky typované::
+Striktní pravidla pro deklaraci proměnných včetně typů. Typy se kontrolují už při překladu. Např.: C, C#, Haskell.
 
 Imperativní::
 Kladou důraz na přesné instrukce a jejich pořadí.
@@ -41,7 +41,7 @@ Více se podobají Assembleru. Mají tendenci vyžadovat kompilaci pro specifick
 
 == Řídicí struktury
 
-Řídící struktury ovlivňují pořadí vykonávání příkazů. V jazyce C jde o syntaktické kostrukce:
+Řídicí struktury ovlivňují pořadí vykonávání příkazů. V jazyce C jde o syntaktické konstrukce:
 
 if a else-if::
 Podmíněný skok.
@@ -72,7 +72,7 @@ Znakové::
 Char, Wide char
 
 Ukazatele::
-Obvykle s pojí s datovým typem hodnoty, na kterou ukazují -- např.: `char*` nebo `struct time_t*`. Obecný ukazatel do paměti se v C značí `void*`.
+Obvykle se pojí s datovým typem hodnoty, na kterou ukazují -- např.: `char*` nebo `struct tm*`. Obecný ukazatel do paměti se v C značí `void*`.
 
 Definované uživatelem::
 Struktury (`struct`), uniony, výčtové typy (`enum`), funkční ukazatele, ...
@@ -101,9 +101,9 @@ Proces převodu programu z programovacího jazyka na strojový kód.
 
 === Kompilace
 
-Technicky vzato je to synonymum pro "Překlad", ale v zde je míněna pouze ahead-of-time kompilace.
+Technicky vzato je to synonymum pro "Překlad", ale zde je míněna pouze ahead-of-time kompilace.
 
-Kompilátor (překladač) je program, který vezme jako vstup kód v daném programovacím jazyce a vyplyvne binární, platformově závislý, spustitelný soubor.
+Kompilátor (překladač) je program, který vezme jako vstup kód v daném programovacím jazyce a vyplivne binární, platformově závislý, spustitelný soubor.
 
 Kompilátor mívá řadu podčástí:
 

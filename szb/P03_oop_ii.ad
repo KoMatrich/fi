@@ -14,7 +14,7 @@ OOP se převážně používá právě v imperativních jazycích. OOP imperativ
 
 == Spolupráce objektů
 
-Objekty si předávají zprávy. Tyto zprávy jsou převážně implementovány pomocí volání metod. Zprávy jsou také přijímany jako vstupy od uživatele.
+Objekty si předávají zprávy. Tyto zprávy jsou převážně implementovány pomocí volání metod. Zprávy jsou také přijímány jako vstupy od uživatele.
 
 == Rozhraní
 
@@ -22,11 +22,11 @@ Specifikuje, jaké proměnné a metody se musí nacházet ve třídě, která to
 
 V Javě se používají klíčová slova `interface` a `implements`. Třída může implementovat vícero rozhraní.
 
-V {cpp} jsou rohraní abstraktní třídy, které nemají žádnou neabstraktní metodu. V {cpp} už stejně multidědičnost je.
+V {cpp} jsou rozhraní abstraktní třídy, které nemají žádnou neabstraktní metodu. V {cpp} už stejně multidědičnost je.
 
 == Událostmi řízené programování
 
-Programovací paradigma, kde je pořadí volání dáno událostmi, které vyvolá uživatel: kliknutí myší, stisk tlačítka na klávesnici, atd. Má využítí především v aplikacích s GUI.
+Programovací paradigma, kde je pořadí volání dáno událostmi, které vyvolá uživatel: kliknutí myší, stisk tlačítka na klávesnici, atd. Má využití především v aplikacích s GUI.
 
 Event-driven aplikace obvykle využívají více vláken (pokud nejsou napsány v JavaScriptu).
 
